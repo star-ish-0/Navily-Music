@@ -141,7 +141,7 @@ abstract class CopyChangelog : DefaultTask() {
 }
 
 val copyChangelog = tasks.register<CopyChangelog>("copyChangelog") {
-    changelog.set(rootProject.layout.projectDirectory.file("../CHANGELOG.md"))
+    changelog.set(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
 }
 
 androidComponents {
