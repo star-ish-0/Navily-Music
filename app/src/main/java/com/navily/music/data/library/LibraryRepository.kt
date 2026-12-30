@@ -1,0 +1,20 @@
+package com.navily.music.data.library
+
+import com.navily.music.data.streaming.SavedSong
+import com.navily.music.data.streaming.StreamingServerConfig
+
+class LibraryLoad(val songs: List<Song>, val missingAlbums: Int = 0)
+
+interface LibraryRepository {
+    suspend fun getSongs(): List<Song>
+    suspend fun load(): LibraryLoad = LibraryLoad(getSongs())
+    /** False when nothing was sent, as there's no usable sign-in or it isn't [account]'s any more. */
+    suspend fun setFavorite(songId: String, favorite: Boolean, account: StreamingServerConfig? = null): Boolean
+
+    suspend fun lyrics(songId: String): String? = null
+
+    suspend fun streamUrl(songId: String): String? = null
+
+    /** Songs saved at the last load, with links signed in with the account as it is now. */
+    suspend fun fromSaved(saved: List<SavedSong>): List<Song> = emptyList()
+}

@@ -1,0 +1,777 @@
+package com.navily.music.ui.screens.library
+
+import androidx.annotation.DrawableRes
+import androidx.compose.ui.semantics.Role
+import com.navily.music.ui.util.tapScaleChoice
+import com.navily.music.data.library.FavoritesRepository
+import com.navily.music.ui.playback.PlaybackViewModel
+import com.navily.music.ui.util.shareSongs
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.navily.music.data.device.DesktopRemoteRepository
+import com.navily.music.data.library.MusicSource
+import com.navily.music.data.library.isFromAnotherDevice
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.R
+import com.navily.music.R as AppR
+import com.navily.music.data.library.Playlist
+import com.navily.music.data.library.Song
+import com.navily.music.ui.components.AlbumArt
+import com.navily.music.ui.components.rememberLocalFileCoverBitmap
+import com.navily.music.ui.screens.nowplaying.FullOpenBottomSheet
+import com.navily.music.ui.util.tapScale
+
+@Composable
+internal fun <T : SortOption> LibraryRefineSheet(
+    filter: SongFilter,
+    onFilterSelect: (SongFilter) -> Unit,
+    sortOptions: List<T>,
+    selectedSort: T,
+    sortDirection: SortDirection,
+    onSortSelect: (T) -> Unit,
+    sourceFilter: LibrarySourceFilter = LibrarySourceFilter.ALL,
+    availableSources: List<LibrarySourceFilter> = emptyList(),
+    onSourceFilterSelect: (LibrarySourceFilter) -> Unit = {},
+    onDismiss: () -> Unit
+) {
+    FullOpenBottomSheet(onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 20.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(AppR.string.library_refine_and_sort),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+                )
+                val isCustomized = filter != SongFilter.ALL ||
+                    sourceFilter != LibrarySourceFilter.ALL ||
+                    selectedSort != sortOptions.firstOrNull() ||
+                    sortDirection != SortDirection.ASCENDING
+                if (isCustomized) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .tapScale {
+                                onFilterSelect(SongFilter.ALL)
+                                onSourceFilterSelect(LibrarySourceFilter.ALL)
+                                if (selectedSort != sortOptions.firstOrNull() || sortDirection != SortDirection.ASCENDING) {
+                                    sortOptions.firstOrNull()?.let { onSortSelect(it) }
+                                }
+                            }
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.lucide_ic_rotate_ccw),
+                            contentDescription = stringResource(AppR.string.library_reset),
+                            tint = MaterialTheme.colorScheme.tertiary,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Text(
+                            stringResource(AppR.string.library_reset),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(4.dp))
+
+            if (availableSources.size > 1) {
+                Text(
+                    stringResource(AppR.string.library_section_source),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp)
+                )
+
+                RefineChips {
+                    availableSources.forEach { source ->
+                        RefineChip(source.displayName(), source == sourceFilter, { onSourceFilterSelect(source) })
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+            }
+
+            Text(
+                stringResource(AppR.string.library_section_filter_by),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp)
+            )
+
+            RefineChips {
+                SongFilter.entries.forEach { option ->
+                    RefineChip(stringResource(option.labelRes), option == filter, { onFilterSelect(option) }, option.iconRes())
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+            )
+
+            Text(
+                stringResource(AppR.string.library_section_sort_by),
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp)
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                sortOptions.forEach { option ->
+                    SortOptionCard(
+                        option = option,
+                        selected = option == selectedSort,
+                        direction = sortDirection,
+                        onClick = { onSortSelect(option) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RefineChips(content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        content = content
+    )
+}
+
+@Composable
+private fun RefineChip(label: String, selected: Boolean, onClick: () -> Unit, @DrawableRes icon: Int? = null) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier = Modifier
+            .clip(shape)
+            .background(if (selected) colors.surfaceContainerHighest else colors.surfaceContainerLow)
+            .border(1.dp, if (selected) colors.tertiary else colors.outlineVariant.copy(alpha = 0.35f), shape)
+            .tapScaleChoice(selected, Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        if (icon != null) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                tint = if (selected) colors.tertiary else colors.onSurfaceVariant,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+            ),
+            color = if (selected) colors.onSurface else colors.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+fun <T : SortOption> SortOptionsSheet(
+    options: List<T>,
+    selected: T,
+    direction: SortDirection,
+    onSelect: (T) -> Unit,
+    onDismiss: () -> Unit
+) {
+    FullOpenBottomSheet(onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 20.dp)
+        ) {
+            Text(
+                stringResource(AppR.string.library_sort_by),
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
+            )
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                options.forEach { option ->
+                    SortOptionCard(
+                        option = option,
+                        selected = option == selected,
+                        direction = direction,
+                        onClick = {
+                            onSelect(option)
+                            onDismiss()
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SortOptionCard(
+    option: SortOption,
+    selected: Boolean,
+    direction: SortDirection,
+    onClick: () -> Unit
+) {
+    val bg = if (selected) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
+    val border = if (selected) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f)
+    val textTint = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(bg)
+            .border(1.dp, border, RoundedCornerShape(16.dp))
+            .tapScaleChoice(selected, Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(option.kind.iconRes),
+            contentDescription = null,
+            tint = if (selected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(Modifier.width(14.dp))
+        Text(
+            stringResource(option.labelRes),
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+            ),
+            color = textTint,
+            modifier = Modifier.weight(1f)
+        )
+        if (selected) {
+            val ascending = direction == SortDirection.ASCENDING
+            val directionText = stringResource(
+                if (option.kind.numeric) {
+                    if (ascending) AppR.string.library_sort_low_high else AppR.string.library_sort_high_low
+                } else {
+                    if (ascending) AppR.string.library_sort_a_z else AppR.string.library_sort_z_a
+                }
+            )
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .border(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f), RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    directionText,
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+                Icon(
+                    painter = painterResource(
+                        if (direction == SortDirection.ASCENDING) R.drawable.lucide_ic_chevron_up
+                        else R.drawable.lucide_ic_chevron_down
+                    ),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.size(14.dp)
+                )
+            }
+        }
+    }
+}
+
+private fun SongFilter.iconRes(): Int = when (this) {
+    SongFilter.ALL -> R.drawable.lucide_ic_music
+    SongFilter.FAVORITES -> R.drawable.lucide_ic_heart
+    SongFilter.DOWNLOADED -> R.drawable.lucide_ic_download
+    SongFilter.RECENTLY_ADDED -> R.drawable.lucide_ic_clock
+}
+
+@Composable
+internal fun PlaylistPickerSheet(playlists: List<Playlist>, onSelect: (Playlist) -> Unit, onDismiss: () -> Unit) =
+    NamedPlaylistPickerSheet(
+        title = stringResource(AppR.string.library_add_to_playlist),
+        emptyText = stringResource(AppR.string.library_no_playlists),
+        playlists = playlists.filterNot { it.isSmart },
+        name = { it.name },
+        songCount = { it.songIds.size },
+        onSelect = onSelect,
+        onDismiss = onDismiss
+    )
+
+@Composable
+internal fun <T> NamedPlaylistPickerSheet(
+    title: String,
+    emptyText: String,
+    playlists: List<T>,
+    name: (T) -> String,
+    songCount: (T) -> Int,
+    onSelect: (T) -> Unit,
+    onDismiss: () -> Unit
+) {
+    FullOpenBottomSheet(onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 20.dp)
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
+            )
+            if (playlists.isEmpty()) {
+                Text(
+                    emptyText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
+                )
+            } else {
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                playlists.forEach { playlist ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .tapScale { onSelect(playlist) }
+                            .padding(horizontal = 24.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.lucide_ic_list_music),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.secondary
+                        )
+                        Spacer(Modifier.width(16.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(name(playlist), style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                pluralStringResource(AppR.plurals.library_songs, songCount(playlist), songCount(playlist)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SongOptionsSheet(
+    song: Song,
+    playbackViewModel: PlaybackViewModel,
+    onAddToPlaylist: () -> Unit,
+    onSearchCoverOnline: (() -> Unit)? = null,
+    onRemoveCustomCover: (() -> Unit)? = null,
+    onEditTags: (() -> Unit)? = null,
+    onDismiss: () -> Unit,
+    onRemoveFromPlaylist: (() -> Unit)? = null,
+    onDelete: (() -> Unit)? = null
+) {
+    // Share's chooser needs the screen's context.
+    val activityContext = LocalContext.current
+    val context = activityContext.applicationContext
+    val desktop = remember { DesktopRemoteRepository.getInstance(context) }
+    val desktopState by desktop.state.collectAsStateWithLifecycle()
+    val controlledDesktop by playbackViewModel.controlledDesktop.collectAsStateWithLifecycle()
+    // While controlling the computer, Play Next itself goes there.
+    val canSendToDesktop = desktopState.address != null && !desktopState.offlineBlackout && controlledDesktop == null &&
+        song.source != MusicSource.Radio && song.source != MusicSource.Desktop
+    val favoriteIds by remember { FavoritesRepository(context) }.favoriteIds.collectAsStateWithLifecycle(initialValue = emptySet())
+    val isFavorite = song.isFavorite || song.id in favoriteIds
+    FullOpenBottomSheet(onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 24.dp)
+        ) {
+            OptionsSheetHeader(title = song.title, subtitle = song.artist) {
+                AlbumArt(song = song, modifier = Modifier.fillMaxSize())
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                SongActionPill(
+                    iconRes = R.drawable.lucide_ic_heart,
+                    label = stringResource(if (isFavorite) AppR.string.library_liked else AppR.string.library_favorite),
+                    highlighted = isFavorite,
+                    onClick = { playbackViewModel.setFavorite(song, !isFavorite); onDismiss() }
+                )
+                SongActionPill(R.drawable.lucide_ic_play, stringResource(AppR.string.library_play_next)) {
+                    playbackViewModel.addToUpNext(listOf(song))
+                    onDismiss()
+                }
+                SongActionPill(R.drawable.lucide_ic_share_2, stringResource(AppR.string.library_share)) {
+                    shareSongs(activityContext, listOf(song))
+                    onDismiss()
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                if (canSendToDesktop) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_monitor,
+                        title = stringResource(AppR.string.library_play_next_on_computer),
+                        subtitle = stringResource(AppR.string.library_play_next_on_computer_description),
+                        onClick = {
+                            playbackViewModel.queueOnDesktop(listOf(song), last = false)
+                            onDismiss()
+                        }
+                    )
+                }
+                SongOptionCardRow(
+                    iconRes = R.drawable.lucide_ic_list_plus,
+                    title = stringResource(AppR.string.library_add_to_queue),
+                    onClick = { playbackViewModel.addToEndOfQueue(listOf(song)); onDismiss() }
+                )
+                if (song.source != MusicSource.Radio && !song.isFromAnotherDevice) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_audio_lines,
+                        title = stringResource(AppR.string.library_instant_mix),
+                        onClick = { playbackViewModel.playInstantMix(song); onDismiss() }
+                    )
+                }
+                SongOptionCardRow(
+                    iconRes = R.drawable.lucide_ic_list_music,
+                    title = stringResource(AppR.string.library_add_to_playlist),
+                    onClick = onAddToPlaylist
+                )
+                if (onEditTags != null) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_pencil,
+                        title = stringResource(AppR.string.library_edit_details),
+                        onClick = { onDismiss(); onEditTags() }
+                    )
+                }
+                if (onSearchCoverOnline != null) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_image,
+                        title = stringResource(AppR.string.library_search_cover),
+                        onClick = { onDismiss(); onSearchCoverOnline() }
+                    )
+                }
+                if (onRemoveCustomCover != null) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_rotate_ccw,
+                        title = stringResource(AppR.string.library_reset_cover),
+                        onClick = { onDismiss(); onRemoveCustomCover() }
+                    )
+                }
+                if (onRemoveFromPlaylist != null) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_list_minus,
+                        title = stringResource(AppR.string.playlist_remove_song),
+                        destructive = true,
+                        onClick = { onRemoveFromPlaylist(); onDismiss() }
+                    )
+                }
+                if (onDelete != null) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_trash_2,
+                        title = stringResource(AppR.string.library_delete_from_device),
+                        destructive = true,
+                        onClick = { onDelete(); onDismiss() }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OptionsSheetHeader(title: String, subtitle: String, art: @Composable BoxScope.() -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f), RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+            content = art
+        )
+        Spacer(Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun RowScope.SongActionPill(iconRes: Int, label: String, highlighted: Boolean = false, onClick: () -> Unit) {
+    val accent = MaterialTheme.colorScheme.tertiary
+    Row(
+        modifier = Modifier
+            .weight(1f)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (highlighted) accent.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(
+                1.dp,
+                if (highlighted) accent.copy(alpha = 0.4f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+                RoundedCornerShape(12.dp)
+            )
+            .tapScale(onClick)
+            .padding(vertical = 12.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            tint = if (highlighted) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp)
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = if (highlighted) accent else MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+
+@Composable
+private fun SongOptionCardRow(
+    iconRes: Int,
+    title: String,
+    subtitle: String? = null,
+    destructive: Boolean = false,
+    onClick: () -> Unit
+) {
+    val tint = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+    val textColor = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .tapScale(onClick)
+            .padding(horizontal = 8.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                color = textColor
+            )
+            if (subtitle != null) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        if (!destructive) {
+            Icon(
+                painter = painterResource(R.drawable.lucide_ic_chevron_right),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+}
+
+@Composable
+internal fun FolderOptionsSheet(
+    folder: FolderGroup,
+    onPlayAll: () -> Unit,
+    onShuffleAll: () -> Unit,
+    onChangeCover: () -> Unit,
+    onRemoveCustomCover: (() -> Unit)? = null,
+    onDismiss: () -> Unit
+) {
+    FullOpenBottomSheet(onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(bottom = 24.dp)
+        ) {
+            OptionsSheetHeader(
+                title = folder.folderName,
+                subtitle = pluralStringResource(AppR.plurals.library_songs, folder.songs.size, folder.songs.size) +
+                    (folder.parentName?.let { " · in $it" } ?: "")
+            ) {
+                val customCover = rememberLocalFileCoverBitmap(folder.customCoverPath)
+                val sampleSong = folder.songs.firstOrNull()
+                if (customCover != null) {
+                    Image(
+                        bitmap = customCover.asImageBitmap(),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
+                } else if (sampleSong != null) {
+                    AlbumArt(song = sampleSong, modifier = Modifier.fillMaxSize())
+                } else {
+                    Icon(
+                        painter = painterResource(R.drawable.lucide_ic_folder),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                SongOptionCardRow(
+                    iconRes = R.drawable.lucide_ic_play,
+                    title = stringResource(AppR.string.library_play_all),
+                    subtitle = pluralStringResource(AppR.plurals.library_songs, folder.songs.size, folder.songs.size),
+                    onClick = { onDismiss(); onPlayAll() }
+                )
+                SongOptionCardRow(
+                    iconRes = R.drawable.lucide_ic_shuffle,
+                    title = stringResource(AppR.string.library_shuffle_all),
+                    subtitle = stringResource(AppR.string.home_shuffle_library),
+                    onClick = { onDismiss(); onShuffleAll() }
+                )
+                SongOptionCardRow(
+                    iconRes = R.drawable.lucide_ic_image_plus,
+                    title = stringResource(AppR.string.library_change_cover),
+                    subtitle = stringResource(AppR.string.cover_choose_from_photos),
+                    onClick = { onDismiss(); onChangeCover() }
+                )
+                if (onRemoveCustomCover != null) {
+                    SongOptionCardRow(
+                        iconRes = R.drawable.lucide_ic_rotate_ccw,
+                        title = stringResource(AppR.string.library_remove_custom_cover),
+                        destructive = true,
+                        onClick = { onDismiss(); onRemoveCustomCover() }
+                    )
+                }
+            }
+        }
+    }
+}
+

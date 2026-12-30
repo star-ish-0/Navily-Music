@@ -1,0 +1,29 @@
+package com.navily.music.ui.util
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+
+@Composable
+fun hapticClick(onClick: () -> Unit): () -> Unit {
+    val haptics = LocalHapticFeedback.current
+    val hapticEnabled = LocalAppPreferences.current.hapticFeedbackEnabled
+    return {
+        if (hapticEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+        }
+        onClick()
+    }
+}
+
+@Composable
+fun hapticToggle(onCheckedChange: (Boolean) -> Unit): (Boolean) -> Unit {
+    val haptics = LocalHapticFeedback.current
+    val hapticEnabled = LocalAppPreferences.current.hapticFeedbackEnabled
+    return { checked ->
+        if (hapticEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+        }
+        onCheckedChange(checked)
+    }
+}

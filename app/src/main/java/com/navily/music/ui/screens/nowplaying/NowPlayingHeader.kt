@@ -1,0 +1,273 @@
+package com.navily.music.ui.screens.nowplaying
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import com.navily.music.ui.util.LocalAppPreferences
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.R
+import com.navily.music.R as AppR
+import com.navily.music.data.library.MusicSource
+import com.navily.music.data.library.Song
+import com.navily.music.data.playback.AudioTrackFormat
+import com.navily.music.ui.components.SourceTag
+import com.navily.music.ui.components.AlbumArt
+import com.navily.music.ui.components.PressDepthIconButton
+import com.navily.music.ui.theme.IbmPlexMonoFontFamily
+import com.navily.music.ui.util.BluetoothOutputLabel
+import com.navily.music.ui.util.hapticClick
+import com.navily.music.ui.util.tapScale
+
+@Composable
+internal fun AudioQualityBadge(audioFormat: AudioTrackFormat, modifier: Modifier = Modifier) {
+    var showSheet by remember { mutableStateOf(false) }
+
+    Text(
+        text = audioFormat.badgeLabel,
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.clickable(onClick = hapticClick { showSheet = true })
+    )
+
+    if (showSheet) {
+        AudioDetailsSheet(audioFormat = audioFormat, onDismiss = { showSheet = false })
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AudioDetailsSheet(
+    audioFormat: AudioTrackFormat,
+    onDismiss: () -> Unit
+) {
+    FullOpenBottomSheet(onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+        ) {
+            Text(
+                text = stringResource(
+                    when {
+                        audioFormat.isHiRes -> AppR.string.audio_quality_hires
+                        audioFormat.isLossless -> AppR.string.audio_quality_lossless
+                        else -> AppR.string.audio_quality_title
+                    }
+                ),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = audioFormat.label,
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = IbmPlexMonoFontFamily),
+                color = MaterialTheme.colorScheme.tertiary
+            )
+            Spacer(Modifier.height(16.dp))
+
+            AudioDetailItem(stringResource(AppR.string.audio_quality_format), audioFormat.codecName)
+            if (audioFormat.sampleRateHz > 0) {
+                AudioDetailItem(
+                    stringResource(AppR.string.audio_quality_sample_rate),
+                    stringResource(
+                        AppR.string.audio_quality_sample_rate_value,
+                        audioFormat.sampleRateHz,
+                        audioFormat.sampleRateHz / 1000f
+                    )
+                )
+            }
+            if (audioFormat.bitDepth > 0) {
+                AudioDetailItem(
+                    stringResource(AppR.string.audio_quality_bit_depth),
+                    stringResource(AppR.string.audio_quality_bit_depth_value, audioFormat.bitDepth)
+                )
+            }
+            if (audioFormat.bitrateKbps > 0) {
+                AudioDetailItem(
+                    stringResource(AppR.string.audio_quality_bitrate),
+                    stringResource(AppR.string.audio_quality_bitrate_value, audioFormat.bitrateKbps)
+                )
+            }
+            AudioDetailItem(
+                stringResource(AppR.string.audio_quality_encoding),
+                stringResource(
+                    if (audioFormat.isLossless) AppR.string.audio_quality_lossless_encoding
+                    else AppR.string.audio_quality_lossy_encoding
+                )
+            )
+
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun AudioDetailItem(label: String, value: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}
+
+@Composable
+internal fun TitleRow(
+    song: Song,
+    isFavorite: Boolean,
+    showThumbnail: Boolean,
+    onToggleFavorite: (() -> Unit)?,
+    onShowMenu: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    audioFormat: AudioTrackFormat? = null,
+    onArtistClick: () -> Unit = {},
+    onThumbnailClick: () -> Unit = {},
+    onCollapseRequest: () -> Unit = {},
+    enableHeaderDrag: Boolean = false
+) {
+    val density = LocalDensity.current
+    val haptics = LocalHapticFeedback.current
+    val currentOnCollapseRequest by rememberUpdatedState(onCollapseRequest)
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(
+                if (enableHeaderDrag) {
+                    Modifier.pointerInput(Unit) {
+                        val thresholdPx = with(density) { HEADER_COLLAPSE_DRAG_THRESHOLD.toPx() }
+                        val flingThresholdPx = with(density) { HEADER_COLLAPSE_FLING_VELOCITY.toPx() }
+                        val velocityTracker = VelocityTracker()
+                        var totalDragPx = 0f
+                        detectVerticalDragGestures(
+                            onDragStart = {
+                                totalDragPx = 0f
+                                velocityTracker.resetTracking()
+                            },
+                            onVerticalDrag = { change, dragAmount ->
+                                if (dragAmount > 0f || totalDragPx > 0f) {
+                                    change.consume()
+                                    totalDragPx += dragAmount
+                                    velocityTracker.addPointerInputChange(change)
+                                }
+                            },
+                            onDragEnd = {
+                                val flingVelocity = velocityTracker.calculateVelocity().y
+                                if (totalDragPx > thresholdPx || flingVelocity > flingThresholdPx) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    currentOnCollapseRequest()
+                                }
+                            }
+                        )
+                    }
+                } else {
+                    Modifier
+                }
+            ),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (showThumbnail) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable(onClick = hapticClick(onThumbnailClick))
+            ) {
+                AlbumArt(song = song, modifier = Modifier.fillMaxSize(), thumbnail = false)
+            }
+            Spacer(Modifier.width(12.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                song.title,
+                style = if (showThumbnail) MaterialTheme.typography.titleMedium else MaterialTheme.typography.headlineSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                song.artist,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.tertiary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.tapScale(onArtistClick)
+            )
+            Row(
+                modifier = Modifier.padding(top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                val showDetails = LocalAppPreferences.current.showAudioQualityBadge
+                if (showDetails) {
+                    audioFormat?.let { AudioQualityBadge(audioFormat = it) }
+                }
+                if (song.source != MusicSource.Local && song.source != MusicSource.Desktop) {
+                    SourceTag(song.source)
+                }
+                if (showDetails) BluetoothOutputLabel()
+            }
+        }
+        if (onToggleFavorite != null) {
+            PressDepthIconButton(
+                iconRes = R.drawable.lucide_ic_heart,
+                contentDescription = stringResource(
+                    if (isFavorite) AppR.string.now_playing_unfavorite else AppR.string.now_playing_favorite
+                ),
+                tint = if (isFavorite) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
+                onClick = onToggleFavorite
+            )
+        }
+        if (onShowMenu != null) {
+            PressDepthIconButton(
+                iconRes = R.drawable.lucide_ic_ellipsis_vertical,
+                contentDescription = stringResource(AppR.string.now_playing_more),
+                onClick = onShowMenu
+            )
+        }
+    }
+}

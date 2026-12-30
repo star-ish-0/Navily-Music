@@ -1,0 +1,2219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CassetteCat</string>
+    <string name="download_channel_name">Downloads</string>
+    <string name="notification_channel_rewind">Rewind</string>
+    <string name="notification_channel_rewind_description">When the month’s or the year’s Rewind is ready</string>
+    <string name="notification_channel_weekly">Weekly recap</string>
+    <string name="notification_channel_weekly_description">Your minutes and most played song, on Sunday evenings</string>
+    <string name="notification_rewind_title">Your %1$s Rewind is ready</string>
+    <string name="notification_weekly_title">Your week in music</string>
+    <string name="notification_channel_updates">App updates</string>
+    <string name="notification_channel_updates_description">When a new version of CassetteCat is out</string>
+    <string name="notification_channel_room_description">When someone joins a room you’re hosting</string>
+    <string name="notification_room_joined">Someone joined your Listening Room</string>
+    <plurals name="notification_weekly_text">
+        <item quantity="one">%1$s minute this week. Most played: %2$s</item>
+        <item quantity="other">%1$s minutes this week. Most played: %2$s</item>
+    </plurals>
+    <plurals name="notification_downloads_finished">
+        <item quantity="one">%1$d song downloaded</item>
+        <item quantity="other">%1$d songs downloaded</item>
+    </plurals>
+    <plurals name="notification_downloads_failed">
+        <item quantity="one">%1$d song couldn’t be downloaded</item>
+        <item quantity="other">%1$d songs couldn’t be downloaded</item>
+    </plurals>
+    <string name="notification_downloading">Downloading %1$d of %2$d</string>
+    <string name="notification_downloads_ready">Ready to play offline</string>
+    <string name="notification_downloads_waiting">Waiting for a connection</string>
+    <string name="notification_most_played">Most played: %1$s by %2$s</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_description">Rewind, recap, downloads and rooms</string>
+    <string name="settings_notifications_off">Off for CassetteCat</string>
+    <string name="widget_description">The current song, with play, pause and skip</string>
+    <string name="widget_not_playing">Not playing</string>
+    <string name="widget_previous">Previous</string>
+    <string name="widget_play_pause">Play/Pause</string>
+    <string name="widget_next">Next</string>
+    <string name="shortcut_shuffle_all">Shuffle all</string>
+    <string name="shortcut_play_favorites">Play favorites</string>
+    <string name="shortcut_radio_favorites">Radio favorites</string>
+    <string name="poster_plays">PLAYS</string>
+    <string name="close">Close</string>
+    <string name="share_whatsapp" translatable="false">WhatsApp</string>
+    <string name="share_stories">Stories</string>
+    <string name="share_more">More</string>
+
+    <string name="action_back">Back</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_ok">OK</string>
+    <string name="action_done">Done</string>
+    <string name="action_save">Save</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_add_folder">Add folder</string>
+    <string name="action_remove_folder">Remove folder</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_delete">Delete</string>
+    <string name="duplicates_title">Duplicates</string>
+    <string name="duplicates_description">Find songs saved more than once</string>
+    <string name="duplicates_empty">No duplicate songs found.</string>
+    <string name="duplicates_bitrate">%1$d kbps</string>
+    <string name="duplicates_delete_title">Delete this file?</string>
+    <string name="duplicates_delete_message">%1$s will be permanently deleted from this device.</string>
+    <string name="fix_tags_title">Fix Tags</string>
+    <string name="fix_tags_description">Check song details with MusicBrainz</string>
+    <string name="fix_tags_not_started">Not checked yet</string>
+    <plurals name="customization_lyrics_for_search_left">
+        <item quantity="one">%d song left to check</item>
+        <item quantity="other">%d songs left to check</item>
+    </plurals>
+    <plurals name="fix_tags_checking">
+        <item quantity="one">Checking %1$d of %2$d song</item>
+        <item quantity="other">Checking %1$d of %2$d songs</item>
+    </plurals>
+    <plurals name="fix_tags_paused">
+        <item quantity="one">Paused at %1$d of %2$d song</item>
+        <item quantity="other">Paused at %1$d of %2$d songs</item>
+    </plurals>
+    <string name="fix_tags_finished">Check finished</string>
+    <string name="fix_tags_start_hint">Checks every song you haven\'t checked before, about a song a second.</string>
+    <string name="fix_tags_running_hint">Keeps going if you leave this screen.</string>
+    <string name="fix_tags_review_hint">Turn off anything that looks wrong, then apply.</string>
+    <string name="fix_tags_nothing_hint">These songs already match MusicBrainz, or have no sure match.</string>
+    <string name="fix_tags_all_checked_hint">Every song in your library has been checked already.</string>
+    <string name="fix_tags_off">MusicBrainz is off. Turn it on in External Services.</string>
+    <string name="fix_tags_busy">MusicBrainz is busy. Continue in a few minutes.</string>
+    <string name="fix_tags_start">Start</string>
+    <string name="fix_tags_stop">Stop</string>
+    <string name="fix_tags_continue">Continue</string>
+    <string name="fix_tags_check_again">Check All Again</string>
+    <string name="fix_tags_turn_all_off">Turn All Off</string>
+    <string name="fix_tags_turn_all_on">Turn All On</string>
+    <plurals name="fix_tags_apply">
+        <item quantity="one">Apply %d Change</item>
+        <item quantity="other">Apply %d Changes</item>
+    </plurals>
+    <string name="fix_tags_change">%1$s: %2$s → %3$s</string>
+    <string name="fix_tags_empty_value">(empty)</string>
+    <string name="action_share">Share</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="home_continue_from">Continue from %1$s</string>
+    <string name="home_continue_play_here">Play here</string>
+    <string name="action_later">Later</string>
+    <string name="action_download">Download</string>
+
+    <string name="whats_new_title">What’s New</string>
+    <string name="whats_new_version">CassetteCat %1$s</string>
+
+    <string name="onboarding_welcome_headline">Make your library feel like yours.</string>
+    <string name="onboarding_welcome_body">Your music, without a subscription.</string>
+    <string name="onboarding_private_label">WHAT STAYS ON YOUR PHONE</string>
+    <string name="onboarding_private_body">• Your listening record stays on this phone\n• Covers, lyrics and artist details are looked up online\n• You can turn that off during setup</string>
+    <string name="onboarding_setup_library">Set up my library</string>
+
+    <string name="onboarding_permissions_title">Let CassetteCat find your music</string>
+    <string name="onboarding_permissions_body">Only what’s needed to play your music.</string>
+    <string name="onboarding_permission_music_title">Music and audio</string>
+    <string name="onboarding_permission_music_description">To find and play songs on this phone</string>
+    <string name="onboarding_permission_notifications_title">Notifications</string>
+    <string name="onboarding_permission_notifications_description">For playback controls outside the app</string>
+
+    <string name="onboarding_library_title">Where’s your music?</string>
+    <string name="onboarding_library_subtitle">On this phone, on a server, or both.</string>
+    <string name="onboarding_library_all_music_title">All music</string>
+    <string name="onboarding_library_selected_folders_title">Only these folders</string>
+    <string name="onboarding_library_excluded_folders_title">Everything except these folders</string>
+    <string name="onboarding_library_no_phone_title">Nothing from this phone</string>
+    <string name="onboarding_library_no_phone_description">Play only from a server</string>
+    <string name="onboarding_library_phone_label">On this phone</string>
+    <string name="onboarding_library_server_label">On a server</string>
+    <string name="onboarding_library_folder_required">Add at least one folder to continue.</string>
+
+    <string name="onboarding_history_title">Keep your listening history</string>
+    <string name="onboarding_history_subtitle">See what you play most, here and on your computer.</string>
+    <string name="onboarding_lookups_title">Online lookups</string>
+    <string name="onboarding_lookups_body">• Covers, lyrics and artist details come from Deezer, TheAudioDB, LrcLib, MusicBrainz and Wikipedia\n• Turn any of them off in Settings, External Services</string>
+    <string name="onboarding_scrobbling_label">Scrobbling</string>
+    <string name="onboarding_scrobbling_body">Connect Last.fm, ListenBrainz or Libre.fm later in Settings, Scrobbling.</string>
+
+    <string name="onboarding_customization_title">Make it yours</string>
+    <string name="onboarding_customization_subtitle">You can change all of this later.</string>
+    <string name="onboarding_restore_title">Coming from another phone?</string>
+    <string name="onboarding_restore_subtitle">Bring your playlists, likes and settings from a backup.</string>
+    <string name="onboarding_restore_choose">Choose backup file</string>
+    <string name="onboarding_restore_failed">Restore failed: the file may not be a valid CassetteCat backup.</string>
+    <string name="onboarding_accent_label">Accent</string>
+    <string name="onboarding_typography_title">Font</string>
+    <string name="onboarding_start_screen_title">Start screen</string>
+    <string name="onboarding_finish">Start listening</string>
+    <string name="onboarding_gestures_label">Gestures</string>
+    <string name="onboarding_shake_skip_title">Shake to skip</string>
+    <string name="onboarding_flip_pause_title">Flip to pause</string>
+    <string name="onboarding_wave_skip_title">Wave to skip</string>
+
+    <string name="pairing_player_title">CassetteCat Player</string>
+    <string name="pairing_companion_label">Companion Hardware Sync</string>
+    <string name="pairing_companion_description">Pair and monitor your standalone ESP32 audio player device.</string>
+    <string name="pairing_connection_mode">CONNECTION MODE</string>
+    <string name="pairing_direct_hotspot_title">Direct Hotspot</string>
+    <string name="pairing_direct_hotspot_subtitle">Connect directly to the player’s Wi-Fi network (192.168.4.1)</string>
+    <string name="pairing_local_network_title">Local Network (mDNS)</string>
+    <string name="pairing_local_network_subtitle">Discover player connected to the same home Wi-Fi router</string>
+    <string name="pairing_discovery">DISCOVERY</string>
+    <string name="pairing_searching_hotspot">Searching for CassetteCat hotspot…</string>
+    <string name="pairing_searching_local">Looking for devices on local Wi-Fi…</string>
+    <string name="pairing_power_hint">Make sure player is powered on</string>
+    <string name="pairing_device_found">DEVICE FOUND</string>
+    <string name="pairing_connecting">CONNECTING</string>
+    <string name="pairing_establishing_session">Establishing session with %1$s…</string>
+    <string name="pairing_connection_status">CONNECTION STATUS</string>
+    <string name="pairing_connection_failed">Could not connect</string>
+    <string name="pairing_connected_companion">CONNECTED COMPANION</string>
+    <string name="pairing_connected_at">Connected at %1$s:%2$d</string>
+    <string name="pairing_control_panel">CONTROL PANEL</string>
+    <string name="pairing_now_playing_title">Now Playing</string>
+    <string name="pairing_now_playing_subtitle">Remote play, pause, skip, and volume</string>
+    <string name="pairing_sync_songs_title">Sync Songs</string>
+    <string name="pairing_sync_songs_subtitle">Push local songs to the player’s SD card</string>
+    <string name="pairing_storage_title">Storage</string>
+    <string name="pairing_storage_subtitle">Browse and manage files on the SD card</string>
+    <string name="pairing_firmware_title">Firmware</string>
+    <string name="pairing_firmware_installed">v%1$s installed</string>
+    <string name="pairing_device_settings_title">Device Settings</string>
+    <string name="pairing_device_settings_subtitle">Rename, Wi-Fi mode, factory reset</string>
+    <string name="pairing_hardware_telemetry">HARDWARE TELEMETRY</string>
+    <string name="pairing_firmware_version">Firmware Version</string>
+    <string name="pairing_battery_level">Battery Level</string>
+    <string name="pairing_battery_value">%1$d%%</string>
+    <string name="pairing_battery_charging_value">%1$d%% (Charging)</string>
+    <string name="pairing_sd_storage">SD Card Storage</string>
+    <string name="pairing_protocol">Protocol</string>
+    <string name="pairing_protocol_hotspot">Direct SoftAP Hotspot</string>
+    <string name="pairing_protocol_local">Local Network (mDNS)</string>
+
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_listening_record">Listening Record</string>
+    <string name="privacy_collect_listening_activity">Collect listening activity</string>
+    <string name="privacy_collect_listening_activity_description">Keep play times and counts on this phone</string>
+    <string name="privacy_delete_listening_record">Delete listening record</string>
+    <string name="settings_reset_title">Some settings were reset</string>
+    <string name="settings_reset_message">A settings file on this phone was damaged, so it had to start over.</string>
+    <string name="settings_reset_services">Offline Blackout Mode is on. Nothing goes online until you turn it off.</string>
+    <string name="settings_reset_preferences">• Your look and playback choices are back to default\n• Listening stats are off</string>
+    <string name="settings_reset_likes">• Likes saved only on this phone are gone\n• Likes from your server or computer come back when they connect</string>
+    <string name="settings_reset_open_services">Open External Services</string>
+    <string name="open_settings_failed">Settings couldn’t be opened on this phone.</string>
+    <string name="open_link_no_app">No app on this phone can open the link.</string>
+    <string name="privacy_delete_listening_record_paired">This can’t be undone. %1$s keeps its own copy, so clear it there too.</string>
+    <string name="privacy_delete_listening_record_failed">Couldn\'t delete all of your listening record. Try again.</string>
+    <string name="privacy_server_credentials">Server credentials</string>
+    <string name="privacy_server_credentials_description">Server sign-ins are encrypted on this phone</string>
+    <string name="privacy_remove_credentials">Disconnect all servers and remove credentials</string>
+    <string name="privacy_diagnostics">Diagnostics</string>
+    <string name="privacy_crash_log">Crash Log</string>
+    <string name="privacy_crash_recorded">A crash was recorded on this device</string>
+    <string name="privacy_no_crashes">No crashes recorded</string>
+    <string name="privacy_online_policy">Online Policy</string>
+    <string name="privacy_web_policy">Web Privacy Policy</string>
+    <string name="privacy_remove_credentials_title">Remove server credentials?</string>
+    <string name="privacy_remove_credentials_message">Signs you out of Subsonic and Jellyfin on this phone.</string>
+    <string name="privacy_share_crash_log">Share Crash Log</string>
+    <string name="privacy_crash_log_empty">No crashes recorded. Nothing is ever sent off this device.</string>
+    <string name="privacy_crash_log_help">Stays on this phone unless you share it.</string>
+
+    <string name="backup_title">Backup &amp; Restore</string>
+    <string name="backup_description">• Saves playlists, likes, plays and settings\n• Sign in to servers again after a restore</string>
+    <string name="backup_section">BACKUP</string>
+    <string name="backup_create_title">Create Backup</string>
+    <string name="backup_restore_title">Restore from Backup</string>
+    <string name="backup_restore_subtitle">Replaces what’s in the app now</string>
+    <string name="backup_restore_confirm_title">Restore backup?</string>
+    <string name="backup_restore_confirm_message">Replaces your playlists, favorites and settings. This can’t be undone.</string>
+    <string name="backup_created">Backup created.</string>
+    <string name="backup_create_failed">Backup failed: couldn’t open the destination file.</string>
+    <string name="backup_restore_success">Backup restored.</string>
+    <string name="backup_restore_blackout_kept">Backup restored. Offline Blackout Mode is still on.</string>
+    <string name="backup_restore_needs_music">This backup has songs from your phone. Allow access to your music, then restore it again.</string>
+    <string name="backup_restore_other_server">This backup uses a different server. Songs downloaded from your current one will be removed.</string>
+    <string name="backup_restore_put_back">Restore failed. Your previous data was put back.</string>
+    <string name="backup_restore_put_back_without_downloads">Restore failed. Your data was put back, but songs from your last server need downloading again.</string>
+    <string name="backup_restore_not_put_back">Restore failed, and some of your data couldn’t be put back. Free up some space, then restore again.</string>
+    <string name="backup_restore_failed">Restore failed: the file may not be a valid CassetteCat backup.</string>
+    <string name="backup_listening_section">LISTENING RECORD</string>
+    <string name="backup_export_csv_title">Export as CSV</string>
+    <string name="backup_export_csv_subtitle">For spreadsheets</string>
+    <string name="backup_export_listenbrainz_title">Export for ListenBrainz</string>
+    <string name="backup_export_done">Listening record exported.</string>
+    <string name="backup_export_failed">Export failed: couldn’t open the destination file.</string>
+    <string name="backup_computer_section">COMPUTER</string>
+    <string name="desktop_remote_tap_to_connect">Tap to connect</string>
+    <string name="desktop_remote_not_allowed_short">Not allowed. Tap to ask again</string>
+    <string name="desktop_remote_not_allowed">%1$s didn’t allow this phone. Tap it to ask again, or enter its code.</string>
+    <string name="backup_computer_create_title">Back Up to Computer</string>
+    <string name="backup_computer_never">Daily, when you open the app</string>
+    <string name="backup_auto_section">Automatic backup</string>
+    <string name="backup_auto_title">Auto Backup</string>
+    <string name="backup_auto_subtitle">Each backup replaces the last one</string>
+    <string name="backup_auto_off">Off</string>
+    <string name="backup_auto_daily">Every day</string>
+    <string name="backup_auto_weekly">Every week</string>
+    <string name="backup_auto_monthly">Every month</string>
+    <string name="backup_auto_custom">Custom</string>
+    <string name="backup_auto_days_title">How often</string>
+    <plurals name="backup_auto_days">
+        <item quantity="one">Every %d day</item>
+        <item quantity="other">Every %d days</item>
+    </plurals>
+    <string name="backup_auto_place_title">Save to</string>
+    <string name="backup_auto_place_none">Choose phone or cloud storage</string>
+    <string name="backup_auto_now_title">Back up now</string>
+    <string name="backup_auto_never">No automatic backup yet</string>
+    <string name="backup_auto_last">Last backup %s</string>
+    <string name="backup_auto_failed">The last backup didn’t finish.</string>
+    <string name="backup_auto_place_gone">Can’t reach the chosen file. Choose it again.</string>
+    <string name="backup_auto_no_music">Couldn’t read your music, so the last backup was kept.</string>
+    <string name="backup_auto_offline">Kept on this phone only while Offline Blackout Mode is on.</string>
+    <string name="backup_auto_nothing_yet">Nothing to back up yet, so the earlier backup was kept.</string>
+    <string name="backup_auto_restore_title">Restore the copy on this phone</string>
+    <string name="backup_auto_restore_subtitle">Your newest automatic backup</string>
+    <string name="backup_computer_last">Last backup: %1$s</string>
+    <string name="backup_computer_restore_title">Restore from Computer</string>
+    <string name="backup_computer_restore_subtitle">Replaces what’s in the app now</string>
+    <string name="backup_computer_done">Backed up to your computer.</string>
+    <string name="backup_computer_failed">Couldn’t reach your computer. Open CassetteCat on it and use the same Wi-Fi.</string>
+    <string name="backup_computer_restore_unavailable">Couldn’t get a backup. Open CassetteCat on your computer and check this phone has backed up to it.</string>
+
+    <string name="server_connect_subsonic">Connect to Subsonic</string>
+    <string name="server_connect_jellyfin">Connect to Jellyfin</string>
+    <string name="server_subsonic_subtitle">For Navidrome, gonic and others</string>
+    <string name="server_jellyfin_subtitle">Connect to your Jellyfin server</string>
+    <string name="server_connected_as">Connected as %1$s</string>
+    <string name="server_switch_title">Switch to this server?</string>
+    <string name="server_switch_message">This is a different server or account.\n\n• Your likes, playlists and play counts are matched by title and artist\n• Your likes are added on this server</string>
+    <string name="server_switch_found">%1$d of your %2$d liked and playlist songs are here. The rest are kept, but hidden on this server.</string>
+    <plurals name="server_switch_downloads">
+        <item quantity="one">%1$d download from the last server is removed from this phone.</item>
+        <item quantity="other">%1$d downloads from the last server are removed from this phone.</item>
+    </plurals>
+    <string name="server_switch_cancel">Cancel to leave everything as it is.</string>
+    <string name="server_switch_confirm">Switch</string>
+    <string name="server_disconnect_title">Disconnect %1$s?</string>
+    <string name="server_disconnect_message">• Its songs leave your library\n• Likes, playlists and downloads are kept\n• Downloads won’t play until you connect again</string>
+    <string name="server_connected_description">Your library is ready to play</string>
+    <string name="server_url">Server URL</string>
+    <string name="server_away_url">Away address (optional)</string>
+    <string name="server_away_url_placeholder">https://music.example.com</string>
+    <string name="server_away_url_description">For when you’re away from home</string>
+    <string name="server_username">Username</string>
+    <string name="server_username_placeholder">Your username</string>
+    <string name="server_password">Password</string>
+    <string name="server_hide_password">Hide password</string>
+    <string name="server_show_password">Show password</string>
+    <string name="server_credentials_encrypted">Credentials are encrypted on-device via Android KeyStore.</string>
+    <string name="server_quick_connect_sign_in">Sign in with Quick Connect</string>
+    <string name="server_use_app_key">Sign in with an app key</string>
+    <string name="server_use_password">Sign in with a password</string>
+    <string name="server_app_key">App key</string>
+    <string name="server_app_key_description">Make a key in your server’s settings. The app never sees your password, and you can revoke the key any time.</string>
+    <string name="server_away_no_answer">The away address didn’t answer. It’ll be tried when you’re away.</string>
+    <string name="server_away_untrusted_title">Away address certificate not trusted</string>
+    <string name="server_away_untrusted_subtitle">CassetteCat can’t use %1$s until you trust its certificate.</string>
+    <string name="server_trust">Trust</string>
+    <string name="server_untrusted_certificate_title">Untrusted certificate</string>
+    <string name="server_untrusted_certificate_message">This server’s certificate isn’t from a known authority, which is common for home servers. Continue only if this fingerprint is your server’s:\n\n%1$s</string>
+    <string name="server_trust_and_connect">Trust &amp; Connect</string>
+    <string name="server_quick_connect_title">Quick Connect</string>
+    <string name="server_quick_connect_instructions">In Jellyfin, open your profile’s Quick Connect page and enter:</string>
+    <string name="server_http_warning_title">Use HTTPS if possible</string>
+    <string name="server_http_warning_message">HTTP can expose your login. Continue only for a server you trust on a private network.</string>
+
+    <string name="device_now_playing_title">Now Playing on Device</string>
+    <string name="device_now_playing_waiting">Waiting for the player to report its status.</string>
+    <string name="desktop_remote_title">Desktop Remote</string>
+    <string name="desktop_remote_description">Control your computer’s music</string>
+    <string name="desktop_remote_devices">Devices</string>
+    <string name="desktop_remote_connect_title">Connect</string>
+    <string name="desktop_remote_this_phone">This phone</string>
+    <string name="desktop_remote_your_computer">Your computer</string>
+    <string name="desktop_remote_paired">Paired. Tap to control it</string>
+    <string name="desktop_remote_controlling">Controlling it. Tap to stop</string>
+    <string name="desktop_remote_disconnected">Disconnected. Tap to control it</string>
+    <string name="desktop_remote_disconnect">Disconnect</string>
+    <string name="desktop_remote_set_up">Set up a computer</string>
+    <string name="desktop_remote_found">Computers on this Wi-Fi</string>
+    <string name="desktop_remote_search_again">Search again</string>
+    <string name="desktop_remote_search_hint">Turn on Phone Remote on your computer, on the same Wi-Fi</string>
+    <string name="desktop_remote_code">Pairing code</string>
+    <string name="desktop_remote_code_hint">On %1$s, the code is in Settings, Phone Remote.</string>
+    <string name="desktop_remote_pair_hint">• On your computer, turn on Phone Remote in Settings\n• Enter the address shown under Pair Manually</string>
+    <string name="desktop_remote_address">Address</string>
+    <string name="desktop_remote_address_invalid">Enter the address exactly as shown, including the part after #.</string>
+    <string name="desktop_remote_code_changed">The code on %1$s has changed. Enter the new one from Settings, Phone Remote.</string>
+    <string name="desktop_remote_waiting">Asking the computer…</string>
+    <string name="desktop_remote_waiting_with_number">On %1$s, click Allow only if it shows %2$s</string>
+    <string name="desktop_remote_waiting_without_number">• On %1$s, click Allow\n• If it shows a number, click Deny\n• Update CassetteCat there to check it’s the right computer</string>
+    <string name="desktop_remote_other_computer">That code doesn’t match this computer, so it wasn’t sent. If this keeps happening, another device on this Wi-Fi may be answering instead.</string>
+    <string name="desktop_remote_unchecked_title">Connect without a check?</string>
+    <string name="desktop_remote_unchecked_message">• If the computer shows four more characters after a dash, cancel and type those too. They prove it’s your computer\n• If it doesn’t, update CassetteCat there, or connect anyway on a Wi-Fi you trust</string>
+    <string name="desktop_remote_unchecked_confirm">Connect anyway</string>
+    <string name="desktop_remote_wrong_code">That code doesn’t match the one on the computer.</string>
+    <string name="desktop_remote_unreachable">Couldn’t reach the computer. Check the Wi-Fi, or wait a minute after several wrong codes.</string>
+    <string name="desktop_remote_not_saved">Couldn’t save the pairing on this phone. Try again.</string>
+    <string name="desktop_remote_forget">Forget this computer</string>
+    <string name="desktop_remote_forget_title">Forget this computer?</string>
+    <string name="desktop_remote_forget_message">You’ll have to pair again. Nothing on the phone or computer is deleted.</string>
+    <string name="desktop_remote_forget_confirm">Forget</string>
+    <string name="desktop_remote_offline">Desktop Remote is off while Offline Blackout Mode is on.</string>
+    <string name="device_storage_title">Player Storage</string>
+    <string name="device_storage_empty_title">Nothing here</string>
+    <string name="device_storage_empty_message">The player didn’t respond, or this folder is empty.</string>
+    <string name="device_storage_delete_title">Delete “%1$s”?</string>
+    <string name="device_storage_delete_message">Deletes it from the player’s SD card. This can’t be undone.</string>
+
+    <string name="device_settings_name_section">DEVICE NAME</string>
+    <string name="device_settings_wifi_section">WI-FI MODE</string>
+    <string name="device_settings_hotspot_description">Switch the player back to broadcasting its own Wi-Fi hotspot.</string>
+    <string name="device_settings_maintenance_section">MAINTENANCE</string>
+    <string name="device_settings_restart_title">Restart Player</string>
+    <string name="device_settings_restart_description">Soft reboot. Nothing is erased.</string>
+    <string name="device_settings_rescan_title">Rescan SD Card</string>
+    <string name="device_settings_rescan_description">Re-index songs copied on outside the app.</string>
+    <string name="device_settings_sync_time_title">Sync Phone Time</string>
+    <string name="device_settings_sync_time_description">The player has no clock battery, so this resets on every power cycle.</string>
+    <string name="device_settings_danger_section">DANGER ZONE</string>
+    <string name="device_settings_factory_reset_title">Factory Reset</string>
+    <string name="device_settings_factory_reset_description">Erases all songs and settings on the player.</string>
+    <string name="device_settings_renamed">Renamed to “%1$s”.</string>
+    <string name="device_settings_rename_failed">Couldn’t rename the player.</string>
+    <string name="device_settings_wifi_changed">Wi-Fi mode changed.</string>
+    <string name="device_settings_wifi_change_failed">Couldn’t change Wi-Fi mode.</string>
+    <string name="device_settings_rescan_started">Rescan started.</string>
+    <string name="device_settings_rescan_failed">Couldn’t start a rescan.</string>
+    <string name="device_settings_time_updated">Player clock updated.</string>
+    <string name="device_settings_time_update_failed">Couldn’t update the player’s clock.</string>
+    <string name="device_settings_restart_confirm_title">Restart the player?</string>
+    <string name="device_settings_restart_confirm_message">Playback will stop while it reboots.</string>
+    <string name="device_settings_restarting">Restarting…</string>
+    <string name="device_settings_restart_failed">Couldn’t restart the player.</string>
+    <string name="device_settings_reset_confirm_title">Factory reset the player?</string>
+    <string name="device_settings_reset_confirm_message">Erases every song and setting on the player. This can’t be undone.</string>
+    <string name="device_settings_reset_done">Player reset.</string>
+    <string name="device_settings_reset_failed">Couldn’t reset the player.</string>
+    <string name="home_drive_mode">Drive Mode</string>
+    <string name="home_empty_title">Nothing here yet</string>
+    <string name="home_empty_message">Scan your device or connect a streaming source to get started.</string>
+    <string name="home_empty_action">Scan Library</string>
+    <string name="home_empty_secondary_action">Manage Scan Folders</string>
+    <string name="home_start_somewhere_new">Start somewhere new</string>
+    <plurals name="home_shuffle_songs">
+        <item quantity="one">Shuffle %1$d song</item>
+        <item quantity="other">Shuffle all %1$d songs</item>
+    </plurals>
+    <string name="home_shuffle_library">Shuffle library</string>
+    <string name="home_for_right_now">For right now</string>
+    <string name="home_section_heavy_rotation_desc">Your most played songs</string>
+    <string name="home_section_forgotten_favorites_desc">Liked songs you haven’t played lately</string>
+    <string name="home_section_on_this_day_desc">Played on %1$s before</string>
+    <string name="home_favorites">Favorites</string>
+    <string name="home_rewind_title">Your %1$s Rewind</string>
+    <plurals name="home_rewind_minutes">
+        <item quantity="one">%1$s minute of music</item>
+        <item quantity="other">%1$s minutes of music</item>
+    </plurals>
+
+    <string name="greeting_good_morning">Good morning</string>
+    <string name="greeting_early_rise">Early rise soundtrack</string>
+    <string name="greeting_morning_coffee">Morning coffee &amp; tape</string>
+    <string name="greeting_start_day">Start your day</string>
+    <string name="greeting_morning_focus">Morning focus</string>
+    <string name="greeting_daily_rotation">The daily rotation</string>
+    <string name="greeting_morning_soundscape">Morning soundscape</string>
+    <string name="greeting_weekend_morning">Weekend morning</string>
+    <string name="greeting_workday_soundtrack">Workday soundtrack</string>
+    <string name="greeting_good_afternoon">Good afternoon</string>
+    <string name="greeting_afternoon_session">Afternoon session</string>
+    <string name="greeting_midday_rhythm">Midday rhythm</string>
+    <string name="greeting_afternoon_groove">Afternoon groove</string>
+    <string name="greeting_weekend_afternoon">Weekend afternoon</string>
+    <string name="greeting_afternoon_flow">Afternoon flow</string>
+    <string name="greeting_good_evening">Good evening</string>
+    <string name="greeting_golden_hour">Golden hour grooves</string>
+    <string name="greeting_evening_listening">Evening listening</string>
+    <string name="greeting_winding_down">Winding down</string>
+    <string name="greeting_saturday_night">Saturday night session</string>
+    <string name="greeting_evening_unwind">Evening unwind</string>
+    <string name="greeting_late_night_session">Late night session</string>
+    <string name="greeting_midnight_frequencies">Midnight frequencies</string>
+    <string name="greeting_night_owl">Night owl tunes</string>
+    <string name="greeting_low_light">Low-light listening</string>
+    <string name="greeting_late_night_rotation">Late night rotation</string>
+    <string name="greeting_deep_night">Deep night vibes</string>
+    <string name="greeting_midnight_tape">Midnight tape</string>
+    <string name="greeting_insomnia_session">Insomnia session</string>
+    <string name="greeting_quiet_hours">Quiet hours</string>
+    <string name="greeting_after_hours_rotation">After-hours rotation</string>
+    <string name="like_not_saved">Couldn’t save that on your server. Try again.</string>
+    <string name="toast_nothing_to_play">Nothing to play yet</string>
+    <string name="toast_queue_saved">Queue saved to %1$s</string>
+    <string name="instant_mix_from">Instant Mix from %1$s</string>
+    <plurals name="resume_picking_up">
+        <item quantity="one">Picking up %1$d minute in</item>
+        <item quantity="other">Picking up %1$d minutes in</item>
+    </plurals>
+    <string name="tile_playing">Playing</string>
+    <string name="tile_paused">Paused</string>
+    <string name="bluetooth_device_fallback">Bluetooth device</string>
+    <string name="notification_favorite">Favorite</string>
+    <string name="notification_unfavorite">Unfavorite</string>
+    <string name="notification_shuffle_on">Shuffle on</string>
+    <string name="notification_shuffle_off">Shuffle off</string>
+    <string name="auto_liked_songs">Liked Songs</string>
+    <string name="auto_playlists">Playlists</string>
+    <string name="auto_albums">Albums</string>
+    <string name="auto_artists">Artists</string>
+    <string name="auto_all_songs">All Songs</string>
+    <string name="auto_radio">Radio</string>
+    <string name="auto_radio_favorites">Favorites</string>
+    <string name="auto_top_stations">Top Stations</string>
+    <string name="auto_no_radio_favorites">No favorite radio stations yet</string>
+    <string name="auto_finish_setup">Open CassetteCat on your phone to finish setup</string>
+    <string-array name="empty_state_cat_taps">
+        <item>(=^･ω･^=) Meow!</item>
+        <item>🐾 Purrrrr…</item>
+        <item>CassetteCat loves music 🎵</item>
+        <item>🎧 Turn up the tape deck!</item>
+        <item>✨ Secret Cat Lounge unlocked!</item>
+    </string-array>
+    <string-array name="empty_state_cat_more">
+        <item>(=^･ω･^=)</item>
+        <item>Purr… 🐾</item>
+        <item>Meow! 🐱</item>
+        <item>CassetteCat 🎵</item>
+        <item>Hi friend! 🐾</item>
+    </string-array>
+    <string name="nav_home">Home</string>
+    <string name="nav_listening_record">Record</string>
+    <string name="fast_scroll_none">none</string>
+
+    <!-- Settings home -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_search_placeholder">Search settings</string>
+    <string name="settings_search_empty">No settings match “%1$s”</string>
+    <string name="settings_sleep_timer">Sleep timer</string>
+    <string name="settings_equalizer">Equalizer</string>
+    <string name="settings_listening_record">Listening Record</string>
+    <string name="settings_scan_folders">Scan Folders</string>
+    <string name="settings_scan_all_music">All music</string>
+    <plurals name="settings_scan_folders_included">
+        <item quantity="one">%d folder included</item>
+        <item quantity="other">%d folders included</item>
+    </plurals>
+    <plurals name="settings_scan_folders_excluded">
+        <item quantity="one">%d folder excluded</item>
+        <item quantity="other">%d folders excluded</item>
+    </plurals>
+    <string name="settings_player_name" translatable="false">CassetteCat Player</string>
+    <string name="settings_player_description">Pair, sync music, and hardware telemetry</string>
+
+    <string name="settings_customisation">Customisation</string>
+    <string name="settings_customisation_description">Theme, sound, lyrics and gestures</string>
+    <string name="customization_title">Customisation</string>
+    <string name="settings_personalise_section">Look &amp; Sound</string>
+    <string name="settings_library_section">Library</string>
+    <string name="settings_offline_blackout">Offline Blackout Mode</string>
+    <string name="settings_offline_blackout_enabled">All online features are off</string>
+    <string name="settings_offline_blackout_disabled">Turn off everything online</string>
+    <string name="settings_subsonic_name" translatable="false">Subsonic</string>
+    <string name="settings_subsonic_description">Navidrome, gonic and others</string>
+    <string name="settings_jellyfin_name" translatable="false">Jellyfin</string>
+    <string name="settings_external_services">External Services</string>
+    <plurals name="settings_external_services_count">
+        <item quantity="one">%1$d of %2$d enabled (Lyrics, Metadata, Radio)</item>
+        <item quantity="other">%1$d of %2$d enabled (Lyrics, Metadata, Radio)</item>
+    </plurals>
+    <string name="settings_scrobbling_description">ListenBrainz, Libre.fm and Last.fm</string>
+    <string name="settings_listening_room">Listening Room</string>
+    <plurals name="settings_listening_room_hosting">
+        <item quantity="one">Hosting · %d connected</item>
+        <item quantity="other">Hosting · %d connected</item>
+    </plurals>
+    <string name="settings_listening_room_following">Following %1$s</string>
+    <string name="settings_listening_room_following_room">Following a room</string>
+    <string name="settings_listening_room_inactive">Listen together on this Wi-Fi</string>
+
+    <string name="settings_servers_section">Servers &amp; Accounts</string>
+    <string name="settings_devices_section">Devices</string>
+    <string name="settings_privacy_data_section">Privacy &amp; Data</string>
+    <string name="settings_clean_up_library">Clean Up Library</string>
+    <string name="settings_clean_up_library_description">Fix tags and find duplicate songs</string>
+    <string name="settings_support_cassettecat">Support CassetteCat</string>
+    <string name="settings_privacy_security">Privacy &amp; Security</string>
+    <string name="settings_backup_restore">Backup &amp; Restore</string>
+
+    <string name="settings_support_about_section">Support &amp; About</string>
+    <string name="settings_about_legal">About &amp; Legal</string>
+    <string name="settings_credits">Credits &amp; Attribution</string>
+    <string name="settings_github_sponsors" translatable="false">GitHub Sponsors</string>
+    <string name="settings_kofi" translatable="false">Ko-fi</string>
+    <string name="settings_buy_me_a_coffee" translatable="false">Buy Me a Coffee</string>
+
+    <string name="settings_service_deezer" translatable="false">Deezer</string>
+    <string name="settings_service_audiodb" translatable="false">TheAudioDB</string>
+    <string name="settings_service_lrclib" translatable="false">LrcLib</string>
+    <string name="settings_service_cover_art_archive" translatable="false">MusicBrainz</string>
+    <string name="settings_service_wikipedia" translatable="false">Wikipedia</string>
+    <string name="settings_service_github" translatable="false">GitHub</string>
+    <string name="settings_service_radio_browser" translatable="false">Radio Browser</string>
+    <string name="settings_service_deezer_description">Artist photos and album covers</string>
+    <string name="settings_service_audiodb_description">More artist photos</string>
+    <string name="settings_service_lrclib_description">Lyrics</string>
+    <string name="settings_service_cover_art_archive_description">Album covers and song details</string>
+    <string name="settings_service_wikipedia_description">About artists and albums</string>
+    <string name="settings_service_github_description">App updates</string>
+    <string name="settings_service_radio_browser_description">Radio stations</string>
+    <string name="settings_service_paused">%1$s · Paused by Offline Blackout Mode</string>
+
+    <string name="settings_server_paused">Paused by Offline Blackout Mode</string>
+    <string name="settings_server_checking">Checking connection…</string>
+    <string name="settings_server_unavailable">Unavailable · %1$s</string>
+    <string name="settings_server_unavailable_checked">Unavailable · %1$s · checked %2$s</string>
+    <plurals name="settings_server_songs">
+        <item quantity="one">%1$s · %2$d song</item>
+        <item quantity="other">%1$s · %2$d songs</item>
+    </plurals>
+    <plurals name="settings_server_songs_refreshed">
+        <item quantity="one">%1$s · %2$d song · refreshed %3$s</item>
+        <item quantity="other">%1$s · %2$d songs · refreshed %3$s</item>
+    </plurals>
+    <string name="settings_server_retry">Retry %1$s</string>
+
+    <string name="settings_check_updates">Check for Updates</string>
+    <string name="settings_updates_disabled">Disabled above</string>
+    <string name="settings_updates_tap">Tap to check</string>
+    <string name="settings_updates_current">You’re up to date</string>
+    <string name="settings_updates_available">Version %1$s available, tap to view</string>
+    <string name="update_prompt_title">Update available</string>
+    <string name="update_remind_later">Remind me later</string>
+    <string name="update_prompt_message">CassetteCat %1$s is ready. Your library, playlists and settings stay.</string>
+    <string name="settings_updates_failed">Couldn’t check, tap to retry</string>
+    <string name="connect_error_unknown_host">Couldn\'t find that server. Check the URL.</string>
+    <string name="connect_error_unreachable">Couldn\'t reach the server. Check the URL and that it\'s running.</string>
+    <string name="connect_error_timeout">The server took too long. Check the URL and your connection.</string>
+    <string name="connect_error_generic">Couldn\'t connect</string>
+    <string name="connect_error_no_app_keys">This server doesn’t support app keys. Use your password.</string>
+    <string name="connect_error_app_key_invalid">This app key doesn’t work. Make a new one in your server’s settings.</string>
+    <string name="connect_error_quick_connect_expired">The Quick Connect code expired. Try again.</string>
+
+    <!-- Customisation -->
+    <string name="customization_theme">Look &amp; Feel</string>
+    <string name="customization_theme_summary">%1$s · %2$s</string>
+    <string name="customization_startup_library">Navigation &amp; Bottom Bar</string>
+    <string name="customization_startup_summary">%1$s · %2$s tab</string>
+    <string name="customization_now_playing">Now Playing &amp; Mini-Player</string>
+    <string name="customization_audio_engine">Sound</string>
+    <string name="customization_gestures">Gestures</string>
+    <string name="customization_playback">Playback</string>
+    <string name="customization_lyrics">Lyrics</string>
+    <string name="customization_lyrics_summary">%1$s size · %2$s</string>
+    <string name="customization_storage">Storage &amp; Cache</string>
+    <string name="customization_storage_summary">Cache, favourites and covers</string>
+    <string name="customization_lists">Lists &amp; Covers</string>
+    <string name="customization_home_feed">Home Feed</string>
+    <string name="customization_off">off</string>
+    <string name="customization_crossfade_summary">%1$ds crossfade</string>
+
+    <string name="customization_accent_palette">Accent Palette</string>
+    <string name="customization_custom_accent">Custom</string>
+    <string name="customization_app_theme">Theme</string>
+    <string name="customization_theme_wallpaper">Wallpaper</string>
+    <string name="app_theme_system">System</string>
+    <string name="app_theme_midnight">Midnight</string>
+    <string name="app_theme_dark">Dark</string>
+    <string name="app_theme_light">Light</string>
+    <string name="customization_match_computer_look">Match Computer’s Look</string>
+    <string name="customization_artwork_accent">Artwork Accent</string>
+    <string name="customization_artwork_accent_description">Match the playing album’s cover</string>
+    <string name="customization_mini_progress">Mini-Player Progress</string>
+    <string name="customization_player_controls">Player Style</string>
+    <string name="customization_player_controls_classic">Classic</string>
+    <string name="customization_player_controls_click_wheel">Click Wheel</string>
+    <string name="customization_section_look">Look</string>
+    <string name="customization_section_layout">Layout</string>
+    <string name="customization_section_listening">Listening</string>
+    <string name="customization_section_colours">Colours</string>
+    <string name="customization_section_general">General</string>
+    <string name="customization_section_between_songs">Between Songs</string>
+    <string name="customization_section_volume">Volume</string>
+    <string name="customization_section_streaming">Streaming</string>
+    <string name="customization_section_touch">Touch</string>
+    <string name="customization_section_motion">Motion</string>
+    <string name="customization_section_queue">Queue</string>
+    <string name="customization_section_background_devices">Background &amp; Devices</string>
+    <string name="customization_section_display">Display</string>
+    <string name="customization_section_lyrics_sources">Sources</string>
+    <string name="customization_section_player">Player</string>
+    <string name="customization_section_background">Background</string>
+    <string name="customization_section_mini_player">Mini-Player</string>
+    <string name="customization_section_mini_player_buttons">Mini-Player Buttons</string>
+    <string name="customization_seek_bar">Seek Bar</string>
+    <string name="customization_seek_bar_fader">Fader</string>
+    <string name="customization_seek_bar_line">Line</string>
+    <string name="customization_seek_bar_wavy">Wavy</string>
+    <string name="customization_seek_bar_waveform">Waveform</string>
+    <string name="customization_seek_bar_waveform_description">Only for songs on this phone</string>
+    <string name="customization_app_typography">App Typography</string>
+    <string name="customization_custom_colour_title">Custom Accent Colour</string>
+    <string name="customization_hex_colour">Hex colour</string>
+    <string name="customization_hex_placeholder" translatable="false">C23B30</string>
+    <string name="customization_apply">Apply</string>
+
+    <string name="customization_start_screen">Start Screen</string>
+    <string name="customization_default_library_tab">Default Library Tab</string>
+    <string name="customization_library_tabs">Library Tabs</string>
+    <string name="customization_nav_tabs">Bottom Bar</string>
+    <plurals name="customization_library_tabs_summary">
+        <item quantity="one">%1$d of %2$d shown · Reorder and visibility</item>
+        <item quantity="other">%1$d of %2$d shown · Reorder and visibility</item>
+    </plurals>
+    <string name="customization_grid_columns">Grid Columns</string>
+    <plurals name="customization_columns">
+        <item quantity="one">%1$d Column</item>
+        <item quantity="other">%1$d Columns</item>
+    </plurals>
+    <string name="customization_song_density">Song Row Density</string>
+    <string name="customization_default_sort">Default Sort Order</string>
+    <string name="customization_effects">Effects</string>
+    <string name="customization_effects_auto_now">Automatic · %1$s now</string>
+    <string name="customization_effects_automatic">Automatic</string>
+    <string name="customization_effects_lite">Lite</string>
+    <string name="customization_effects_balanced">Balanced</string>
+    <string name="customization_effects_full">Full</string>
+    <string name="customization_effects_automatic_description">Lite on Battery Saver or low memory</string>
+    <string name="customization_effects_lite_description">No blur, very little motion</string>
+    <string name="customization_effects_balanced_description">No blur, some motion</string>
+    <string name="customization_effects_full_description">Everything on</string>
+    <string name="customization_app_language">App language</string>
+    <string name="customization_app_language_system">System default</string>
+    <string name="customization_format_badges">Show Audio Format Badges</string>
+
+    <string name="customization_album_corner">Album Art Corner Style</string>
+    <string name="customization_backdrop">Backdrop Style</string>
+    <string name="customization_blurred_background">Blurred Background</string>
+    <string name="customization_now_playing_visualizer">Now Playing Visualizer</string>
+    <string name="customization_visualizer_meter">Tape Deck Meter</string>
+    <string name="customization_visualizer_dots">Mirrored Dots</string>
+    <string name="customization_visualizer_lines">Layered Lines</string>
+    <string name="customization_remaining_time">Show Remaining Time</string>
+    <string name="customization_mini_swipe">Mini-Player Swipe to Skip</string>
+    <string name="customization_swipe_lyrics">Swipe Up on Art for Lyrics</string>
+    <string name="customization_flip_pause">Flip to Pause</string>
+    <string name="customization_wave_skip">Wave to Skip</string>
+    <string name="customization_shake_skip">Shake to Skip</string>
+    <string name="customization_shake_sensitivity">Shake Sensitivity</string>
+    <string name="customization_shake_gentle">Gentle</string>
+    <string name="customization_shake_light">Light</string>
+    <string name="customization_shake_medium">Medium</string>
+    <string name="customization_shake_firm">Firm</string>
+    <string name="customization_shake_strong">Strong</string>
+
+    <string name="customization_crossfade_duration">Crossfade Duration</string>
+    <string name="customization_seconds_short">%1$ds</string>
+    <string name="customization_stream_quality_wifi">Stream Quality on Wi-Fi</string>
+    <string name="customization_stream_quality_mobile">Stream Quality on Mobile Data</string>
+    <string name="customization_stream_quality_mobile_description">Lower uses less data</string>
+    <string name="customization_stream_quality_original">Original</string>
+    <string name="customization_stream_quality_kbps">%1$d kbps</string>
+    <string name="customization_skip_silence">Skip Silence</string>
+    <string name="customization_replaygain">Volume Normalisation (ReplayGain)</string>
+    <string name="customization_replaygain_description">Keeps songs at a similar volume</string>
+    <string name="customization_replaygain_preamp">ReplayGain Pre-Amp Gain</string>
+    <string name="customization_replaygain_preamp_description">For songs without loudness info</string>
+    <string name="customization_mono_audio">Mono Audio Downmix</string>
+    <string name="customization_mono_audio_description">For using one earbud</string>
+    <string name="customization_volume_limit">Volume Limit (Ear Protection)</string>
+    <string name="customization_max_volume">Maximum Volume</string>
+    <string name="customization_percent">%1$d%%</string>
+    <string name="customization_resume_queue">Resume Queue on Launch</string>
+    <string name="customization_autoplay">Autoplay</string>
+    <string name="customization_autoplay_description">Adds similar songs at the end</string>
+    <string name="customization_similar_from">Similar Songs From</string>
+    <string name="customization_similar_from_description">For Autoplay and Instant Mix</string>
+    <string name="customization_similar_from_same">Same Source</string>
+    <string name="customization_similar_from_everything">Everything</string>
+    <string name="customization_keep_playing">Keep Playing When Closed</string>
+    <string name="customization_pause_disconnect">Pause on Disconnect</string>
+    <string name="customization_pause_for_other_apps">Pause for Other Apps</string>
+    <string name="customization_drive_mode">Auto Drive Mode</string>
+    <string name="customization_drive_mode_description">Opens when car Bluetooth connects</string>
+    <string name="customization_haptics">Tactile Haptic Feedback</string>
+
+    <string name="customization_lyrics_font_size">Lyrics Font Size</string>
+    <string name="customization_lyrics_font_family">Lyrics Font Family</string>
+    <string name="customization_lyrics_alignment">Lyrics Text Alignment</string>
+    <string name="customization_lyrics_active_style">Active Line Focus Style</string>
+    <string name="customization_keep_awake">Keep Screen Awake for Lyrics</string>
+    <string name="customization_local_lrc">Prioritize Local .lrc Sidecars</string>
+    <string name="customization_local_lrc_description">Uses your own lyrics files first</string>
+    <string name="customization_lyrics_for_search">Find Songs by Their Lyrics</string>
+    <string name="customization_lyrics_for_search_description">Downloads lyrics over Wi-Fi</string>
+    <string name="customization_lyrics_for_search_paused">Paused while LRCLIB is off or Offline mode is on</string>
+    <string name="customization_lyrics_for_search_starting">Looking up lyrics…</string>
+    <string name="customization_lyrics_for_search_wifi">Waiting for Wi-Fi</string>
+    <string name="customization_lyrics_for_search_mobile_data">Use Mobile Data Too</string>
+    <string name="customization_lyrics_for_search_done">%1$d of %2$d songs have lyrics</string>
+
+    <string name="customization_gb">%1$d GB</string>
+    <string name="download_rules_liked">Liked Songs</string>
+    <string name="download_rules_liked_description">Download server songs you like</string>
+    <string name="download_rules_most_played">Most Played</string>
+    <string name="download_rules_most_played_description">Download the server songs you play most</string>
+    <string name="download_rules_recently_played">Recently Played</string>
+    <string name="download_rules_recently_played_description">Download the last server songs you played</string>
+    <string name="download_rules_off">Off</string>
+    <string name="download_rules_top">Top %1$d</string>
+    <string name="download_rules_last">Last %1$d</string>
+    <string name="download_rules_quality">Download Quality</string>
+    <string name="download_rules_space">Space</string>
+    <string name="download_rules_space_description">Songs you download yourself are never removed</string>
+    <string name="download_rules_on_this_phone">On This Phone</string>
+    <plurals name="download_rules_on_phone">
+        <item quantity="one">%1$d song · %2$s</item>
+        <item quantity="other">%1$d songs · %2$s</item>
+    </plurals>
+    <string name="download_rules_to_download">%1$d to download</string>
+    <string name="download_rules_held_offline">Waiting for Offline Blackout to end</string>
+    <string name="download_rules_held_metered">Waiting for Wi-Fi</string>
+    <string name="download_rules_remove_all_message">Removes every downloaded song and turns off Liked Songs, Most Played and Recently Played.</string>
+    <string name="customization_ignore_short">Ignore Short Audio Clips</string>
+    <string name="customization_ignore_short_description">Hide clips under 30 seconds</string>
+    <string name="customization_custom_covers">Custom Album Covers</string>
+    <string name="customization_no_custom_covers">No custom covers applied</string>
+    <plurals name="customization_custom_cover_summary">
+        <item quantity="one">%1$d cover (%2$s) · Tap to reset</item>
+        <item quantity="other">%1$d covers (%2$s) · Tap to reset all</item>
+    </plurals>
+    <string name="customization_reset_covers_title">Reset all custom covers?</string>
+    <plurals name="customization_reset_covers_message">
+        <item quantity="one">This will delete the custom cover and return to the artwork in the media file.</item>
+        <item quantity="other">This will delete all %1$d custom covers and return to the artwork in the media files.</item>
+    </plurals>
+    <string name="customization_reset_all">Reset All</string>
+
+    <string name="customization_reorder">Reorder %1$s</string>
+    <string name="customization_move_up">Move up</string>
+    <string name="customization_move_down">Move down</string>
+
+    <string name="customization_theme_record_red">Record Red</string>
+    <string name="customization_theme_cassette_amber">Cassette Amber</string>
+    <string name="customization_theme_electric_cyan">Electric Cyan</string>
+    <string name="customization_theme_neon_emerald">Neon Emerald</string>
+    <string name="customization_theme_tape_magenta">Tape Magenta</string>
+    <string name="customization_theme_monochrome">Monochrome</string>
+
+    <string name="customization_library_songs">Songs</string>
+    <string name="customization_library_artists">Artists</string>
+    <string name="customization_library_albums">Albums</string>
+    <string name="customization_library_genres">Genres</string>
+    <string name="customization_library_playlists">Playlists</string>
+    <string name="customization_library_folders">Folders</string>
+
+    <string name="customization_home_heavy_rotation">Heavy Rotation</string>
+    <string name="customization_home_recently_played">Recently Played</string>
+    <string name="customization_home_recently_added">Recently Added</string>
+    <string name="customization_home_forgotten_favorites">Forgotten Favorites</string>
+    <string name="customization_home_on_this_day">On This Day</string>
+
+    <string name="customization_mini_next">Next track</string>
+    <string name="customization_mini_previous">Previous track</string>
+    <string name="customization_mini_favorite">Favorite</string>
+    <string name="customization_mini_queue">Queue</string>
+    <string name="customization_mini_repeat">Repeat mode</string>
+
+    <string name="customization_corner_curved">Curved</string>
+    <string name="customization_corner_curved_full">Curved (16dp)</string>
+    <string name="customization_corner_soft">Soft</string>
+    <string name="customization_corner_soft_full">Soft (8dp)</string>
+    <string name="customization_corner_square">Square</string>
+    <string name="customization_corner_square_full">Vinyl / Square (0dp)</string>
+
+    <string name="customization_start_home">Home</string>
+    <string name="customization_start_library">Library</string>
+    <string name="customization_start_last">Last active tab</string>
+
+    <string name="customization_size_small">Small</string>
+    <string name="customization_size_standard">Standard</string>
+    <string name="customization_size_large">Large</string>
+    <string name="customization_density_detailed">Detailed</string>
+    <string name="customization_density_compact">Compact</string>
+    <string name="customization_sort_title">Title</string>
+    <string name="customization_sort_artist">Artist</string>
+    <string name="customization_sort_album">Album</string>
+    <string name="customization_alignment_center">Centre (Karaoke)</string>
+    <string name="customization_alignment_left">Left (Editorial)</string>
+    <string name="customization_active_accent">Accent Glow</string>
+    <string name="customization_active_white">Pure White</string>
+
+    <string name="customization_font_space_grotesk" translatable="false">Space Grotesk</string>
+    <string name="customization_font_space_grotesk_full">Space Grotesk (Default)</string>
+    <string name="customization_font_ibm_sans" translatable="false">IBM Plex Sans</string>
+    <string name="customization_font_ibm_sans_full">IBM Plex Sans (Clean UI)</string>
+    <string name="customization_font_ibm_mono" translatable="false">IBM Plex Mono</string>
+    <string name="customization_font_ibm_mono_full">IBM Plex Mono (Retro Tech)</string>
+    <string name="customization_font_silkscreen" translatable="false">Silkscreen</string>
+    <string name="customization_font_silkscreen_full">Silkscreen (8-bit Arcade)</string>
+    <string name="customization_font_vt323" translatable="false">VT323</string>
+    <string name="customization_font_vt323_full">VT323 (Retro CRT Terminal)</string>
+    <string name="customization_font_monocraft" translatable="false">Monocraft</string>
+    <string name="customization_font_monocraft_full">Monocraft (Pixel Monospace)</string>
+    <string name="customization_font_system_sans">System Sans</string>
+    <string name="customization_font_system_sans_full">System Default (Sans-serif)</string>
+    <string name="customization_font_system_serif">System Serif</string>
+    <string name="customization_font_system_serif_full">System Serif (Editorial)</string>
+    <string name="customization_font_system_mono">System Mono</string>
+    <string name="customization_font_system_mono_full">System Monospace</string>
+
+    <string name="customization_lyrics_font_silkscreen">Silkscreen (8-bit)</string>
+    <string name="customization_lyrics_font_vt323">VT323 (CRT)</string>
+    <string name="customization_lyrics_font_monocraft">Monocraft (Pixel)</string>
+    <string name="customization_lyrics_font_system_sans">System Sans-serif</string>
+    <string name="customization_lyrics_font_system_serif">System Serif</string>
+    <string name="customization_lyrics_font_system_mono">System Monospace</string>
+
+    <string name="customization_backdrop_atmosphere">Atmosphere Blur</string>
+    <string name="customization_backdrop_atmosphere_description">Blurred cover</string>
+    <string name="customization_backdrop_liquid">Liquid Gradient</string>
+    <string name="customization_backdrop_liquid_description">Moving colours from the cover</string>
+    <string name="customization_backdrop_glow">Ambient Glow</string>
+    <string name="customization_backdrop_glow_description">A soft glow behind the cover</string>
+    <string name="customization_backdrop_oled">Obsidian</string>
+    <string name="customization_backdrop_oled_description">Pure black background</string>
+
+    <!-- Accent colours -->
+    <string name="customization_theme_record_red_short">Record</string>
+    <string name="customization_theme_cassette_amber_short">Cassette</string>
+    <string name="customization_theme_electric_cyan_short">Electric</string>
+    <string name="customization_theme_neon_emerald_short">Neon</string>
+    <string name="customization_theme_tape_magenta_short">Tape</string>
+    <string name="customization_theme_monochrome_short">Monochrome</string>
+
+    <!-- Library -->
+    <string name="library_title">Library</string>
+    <string name="library_cancel_selection">Cancel selection</string>
+    <string name="library_import_playlist">Import playlist</string>
+    <string name="library_new_playlist">New playlist</string>
+    <string name="library_play_all">Play all</string>
+    <string name="library_shuffle_all">Shuffle all</string>
+    <string name="library_refine">Refine library</string>
+    <string name="library_empty_message">Try switching sources or clearing filters.</string>
+    <string name="library_no_songs">No songs found</string>
+    <string name="library_no_favorite_songs">No favorite songs found</string>
+    <string name="library_no_downloaded_songs">No downloaded songs found</string>
+    <string name="library_no_recent_songs">No recently added songs found</string>
+    <string name="library_no_artists">No artists found</string>
+    <string name="library_no_albums">No albums found</string>
+    <string name="library_no_genres">No genres found</string>
+    <string name="library_no_folders">No folders found</string>
+    <string name="library_song_options">Song options</string>
+    <string name="library_play">Play</string>
+    <string name="library_add_to_queue">Add to Queue</string>
+    <string name="library_instant_mix">Instant Mix</string>
+    <string name="library_add_to_playlist">Add to Playlist</string>
+    <string name="library_edit_details">Edit Details</string>
+    <string name="library_search_cover">Search Album Cover Online</string>
+    <string name="library_reset_cover">Reset to Original Cover</string>
+    <string name="library_delete_from_device">Delete from Device</string>
+    <plurals name="library_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="library_songs">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <plurals name="library_artists">
+        <item quantity="one">%1$d artist</item>
+        <item quantity="other">%1$d artists</item>
+    </plurals>
+    <plurals name="library_albums">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+    <plurals name="library_genres">
+        <item quantity="one">%1$d genre</item>
+        <item quantity="other">%1$d genres</item>
+    </plurals>
+    <plurals name="library_folders">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="library_collections">
+        <item quantity="one">%1$d collection</item>
+        <item quantity="other">%1$d collections</item>
+    </plurals>
+    <string name="library_offline">Offline</string>
+    <string name="library_use_list_layout">Use list layout</string>
+    <string name="library_use_artwork_layout">Use artwork layout</string>
+    <string name="library_change_cover">Change cover</string>
+    <string name="library_remove_custom_cover">Remove custom cover</string>
+    <string name="library_playlist_imported">Playlist imported</string>
+    <plurals name="library_playlist_imported_message">
+        <item quantity="one">Imported “%1$s”: %2$d of %3$d song matched.</item>
+        <item quantity="other">Imported “%1$s”: %2$d of %3$d songs matched.</item>
+    </plurals>
+    <string name="library_refine_and_sort">Refine &amp; Sort</string>
+    <string name="library_reset">Reset</string>
+    <string name="library_section_source">SOURCE</string>
+    <string name="library_section_filter_by">FILTER BY</string>
+    <string name="library_section_sort_by">SORT BY</string>
+    <string name="library_sort_by">Sort By</string>
+    <string name="library_no_playlists">No playlists yet.</string>
+    <string name="library_liked">Liked</string>
+    <string name="library_favorite">Favorite</string>
+    <string name="library_play_next">Play Next</string>
+    <string name="library_play_next_on_computer">Play Next on Computer</string>
+    <string name="library_play_next_on_computer_description">If the computer has this song</string>
+    <string name="toast_playing_next">%1$s plays next</string>
+    <string name="toast_added_to_queue">Added %1$s to the queue</string>
+    <string name="toast_playing_next_on_computer">Sent to your computer</string>
+    <string name="toast_added_to_computer_queue">Added to your computer’s queue</string>
+    <string name="toast_not_queued_on_computer">Your computer can’t queue this song</string>
+    <string name="toast_some_queued_on_computer">Added %1$d of %2$d songs to your computer’s queue</string>
+    <string name="toast_computer_unreachable">Couldn’t reach your computer</string>
+    <string name="library_get_from_computer">Get a playlist from your computer</string>
+    <string name="library_browse_computer">Browse your computer’s music</string>
+    <string name="computer_library_title">Music on %1$s</string>
+    <string name="computer_library_title_fallback">Music on Your Computer</string>
+    <string name="computer_library_plays_on_computer">Tap a song to play it on your computer.</string>
+    <string name="computer_library_plays_here">Tap a song to stream it to this phone over Wi-Fi.</string>
+    <string name="computer_library_search">Search songs, artists, albums</string>
+    <string name="computer_library_empty">Your computer’s library is empty.</string>
+    <string name="computer_library_no_match">No songs match your search.</string>
+    <string name="computer_library_needs_update">Update CassetteCat on your computer to browse its music from here.</string>
+    <string name="computer_library_play_here">Play on This Phone</string>
+    <string name="computer_library_play_here_description">Stream it from your computer over Wi-Fi</string>
+    <string name="computer_library_play_on_computer">Play on Computer</string>
+    <string name="computer_library_play_on_computer_description">Play it on your computer’s speakers</string>
+    <string name="toast_playing_on_computer">Playing on your computer</string>
+    <string name="library_computer_playlists">Playlists on Your Computer</string>
+    <string name="library_computer_playlists_loading">Looking on your computer…</string>
+    <string name="library_computer_playlists_empty">Your computer has no playlists yet.</string>
+    <string name="playlist_action_send_to_computer">Send to Computer</string>
+    <string name="playlist_action_send_to_computer_desc">Copy it to your computer, replacing one with the same name</string>
+    <plurals name="toast_playlist_sent">
+        <item quantity="one">Sent to your computer: %1$d of %2$d song</item>
+        <item quantity="other">Sent to your computer: %1$d of %2$d songs</item>
+    </plurals>
+    <string name="playlist_action_save_to_listenbrainz">Save to ListenBrainz</string>
+    <string name="playlist_action_save_to_listenbrainz_desc">Makes a new private playlist there</string>
+    <string name="toast_listenbrainz_saving">Saving to ListenBrainz…</string>
+    <plurals name="toast_listenbrainz_saved">
+        <item quantity="one">Saved %1$d of %2$d song to ListenBrainz</item>
+        <item quantity="other">Saved %1$d of %2$d songs to ListenBrainz</item>
+    </plurals>
+    <plurals name="toast_listenbrainz_partial">
+        <item quantity="one">Saving stopped partway. The playlist on ListenBrainz has at least %1$d of %2$d song.</item>
+        <item quantity="other">Saving stopped partway. The playlist on ListenBrainz has at least %1$d of %2$d songs.</item>
+    </plurals>
+    <string name="toast_listenbrainz_none_found">ListenBrainz doesn’t know any of these songs, so nothing was saved.</string>
+    <string name="toast_listenbrainz_sign_in">Not saved. Sign in to ListenBrainz again in Settings, Scrobbling.</string>
+    <string name="toast_listenbrainz_unreachable">Couldn’t reach ListenBrainz, so nothing was saved.</string>
+    <string name="toast_listenbrainz_failed">ListenBrainz couldn’t save this playlist. Try again later.</string>
+    <string name="toast_listenbrainz_unknown">ListenBrainz didn’t answer. Check there before you try again.</string>
+    <string name="library_share">Share</string>
+    <string name="library_select_all">Select All</string>
+    <string name="library_queue">Queue</string>
+    <string name="library_playlist">Playlist</string>
+    <string name="library_download">Download</string>
+    <string name="library_cover">Cover</string>
+    <string name="library_liked_songs_title">Liked Songs</string>
+    <string name="library_about_artist">About the Artist</string>
+    <string name="library_delete_song_title">Delete “%1$s”?</string>
+    <string name="library_delete_song_message">Deletes the file from your phone. This can’t be undone.</string>
+    <string name="library_action_download_album">Download Album</string>
+    <string name="library_action_download_folder">Download folder</string>
+    <string name="library_action_download_all_songs">Download all songs</string>
+    <string name="library_share_album">Share Album</string>
+    <string name="library_section_details">DETAILS</string>
+    <string name="library_section_about">ABOUT</string>
+    <string name="library_show_less">Show less</string>
+    <string name="library_read_more">Read more</string>
+    <string name="library_wikipedia_source">Wikipedia</string>
+    <string name="library_wikipedia_license">Description source / CC BY-SA</string>
+    <string name="tag_editor_title">Title</string>
+    <string name="tag_editor_title_placeholder">Song title</string>
+    <string name="tag_editor_artist">Artist</string>
+    <string name="tag_editor_artist_placeholder">Artist name</string>
+    <string name="tag_editor_album">Album</string>
+    <string name="tag_editor_album_placeholder">Album title</string>
+    <string name="tag_editor_genre">Genre</string>
+    <string name="tag_editor_genre_placeholder">e.g. Rock, Pop, Electronic</string>
+    <string name="tag_editor_year">Release Year</string>
+    <string name="tag_editor_year_placeholder">e.g. 2024</string>
+    <string name="tag_editor_revert">Revert to Original Tags</string>
+    <string name="tag_editor_fill_musicbrainz">Fill from MusicBrainz</string>
+    <string name="tag_editor_looking_up">Looking Up…</string>
+    <string name="tag_editor_musicbrainz_filled">MusicBrainz filled in new details. Check them, then save.</string>
+    <string name="tag_editor_musicbrainz_agrees">MusicBrainz agrees with these details.</string>
+    <string name="tag_editor_musicbrainz_no_match">MusicBrainz has no confident match for this song.</string>
+    <string name="tag_editor_musicbrainz_unreachable">Couldn\'t reach MusicBrainz. Check your connection and try again.</string>
+    <string name="tag_editor_musicbrainz_off">MusicBrainz is off. Turn it on in External Services.</string>
+    <string name="tag_editor_heading">Edit Song Details</string>
+    <string name="tag_editor_description">Saved in CassetteCat for this song</string>
+    <string name="tag_editor_description_batch">Only the fields you change are saved to each song</string>
+    <string name="tag_editor_mixed">Mixed</string>
+    <string name="library_edit_tags">Edit Tags</string>
+    <string name="tag_editor_save_changes">Save Changes</string>
+    <string name="playlist_add_songs">Add Songs</string>
+    <string name="playlist_export_skipped_title">Some songs weren’t included</string>
+    <plurals name="playlist_export_skipped">
+        <item quantity="one">%1$d streamed song was not included, only local files can be exported.</item>
+        <item quantity="other">%1$d streamed songs were not included, only local files can be exported.</item>
+    </plurals>
+    <string name="playlist_delete_confirm_title">Delete “%1$s”?</string>
+    <string name="playlist_delete_confirm_message">This can’t be undone.</string>
+    <string name="playlist_action_change_cover">Change Cover</string>
+    <string name="playlist_action_download_all">Download All</string>
+    <string name="playlist_action_export">Export as M3U8</string>
+    <string name="playlist_action_rename">Rename Playlist</string>
+    <string name="playlist_action_delete">Delete Playlist</string>
+    <string name="playlist_search_placeholder">Search songs</string>
+    <string name="playlist_create_smart">Create Smart Playlist</string>
+    <string name="playlist_cover_remove">Remove Cover</string>
+    <string name="cover_tab_photo">Photo</string>
+    <string name="cover_tab_icon">Icon</string>
+    <string name="cover_tab_emoji">Emoji</string>
+    <string name="cover_saving">Saving…</string>
+    <string name="cover_choose_from_photos">Choose from Photos</string>
+    <string name="playlist_smart_name_placeholder">Smart Playlist name (e.g. 90s Favorites)</string>
+    <string name="playlist_name_placeholder">Playlist name</string>
+    <string name="playlist_auto_filter_rules">AUTO-FILTER RULES</string>
+    <string name="smart_rule_recently_added">Recently Added (Last 30 Days)</string>
+    <string name="smart_rule_favorites_only">Favorited Tracks Only</string>
+    <string name="smart_rule_min_duration">Long Jams (&gt; 5 min)</string>
+    <string name="smart_rule_max_duration">Quick Bites (&lt; 3 min)</string>
+    <string name="smart_rule_decade_90s">90s Throwback</string>
+    <string name="smart_rule_decade_2000s">2000s Hits</string>
+    <string name="smart_rule_decade_2010s">2010s Hits</string>
+    <string name="smart_rule_decade_2020s">2020s Contemporary</string>
+    <string name="search_section_top_artists">Top Artists</string>
+    <string name="search_section_explore_genres">Explore Genres</string>
+    <string name="search_section_artists">Artists</string>
+    <string name="search_section_albums">Albums</string>
+    <string name="search_section_songs">Songs</string>
+    <string name="search_section_genres">Genres</string>
+    <string name="search_section_lyrics">Lyrics</string>
+    <string name="search_section_folders">Folders</string>
+    <string name="search_category_all">All</string>
+    <string name="search_recent_searches">Recent Searches</string>
+
+    <string name="search_album_placeholder">Album</string>
+    <string name="search_artist_placeholder">Artist</string>
+    <string name="queue_section_history">History</string>
+    <string name="queue_section_playing_next">Playing Next</string>
+    <string name="queue_remove_from_queue">Remove from queue</string>
+    <string name="queue_drag_to_reorder">Drag to reorder</string>
+    <string name="queue_empty">Queue is empty</string>
+    <string name="desc_download_smart_playlist">Download smart playlist</string>
+    <string name="desc_sort_by">Sort by</string>
+    <string name="desc_playlist_options">Playlist options</string>
+    <string name="desc_download_liked_songs">Download liked songs</string>
+    <string name="desc_download_album">Download album</string>
+    <string name="desc_album_actions">Album actions</string>
+    <string name="desc_search_cover_online">Search album cover online</string>
+    <string name="desc_remove_folder_cover">Remove folder cover</string>
+    <string name="desc_change_folder_cover">Change folder cover</string>
+    <string name="desc_refine_tracks">Refine tracks</string>
+    <string name="desc_downloaded">Downloaded</string>
+    <string name="desc_download_failed">Download failed</string>
+    <string name="cover_choose_album_cover">Choose album cover</string>
+    <string name="cover_unknown_album">Unknown Album</string>
+    <string name="cover_unknown_artist">Unknown Artist</string>
+    <string name="cover_searching_catalogs">Searching catalogs…</string>
+    <plurals name="cover_artworks_found">
+        <item quantity="one">%1$d artwork found</item>
+        <item quantity="other">%1$d artworks found</item>
+    </plurals>
+    <string name="cover_select_prompt">Select a cover to apply</string>
+    <string name="cover_choose_from_device">Choose from device</string>
+    <string name="cover_revert_to_original">Revert to original</string>
+    <string name="cover_no_covers_found">No covers found</string>
+    <string name="cover_search_off">Turn on MusicBrainz or Deezer in External Services to search.</string>
+    <string name="cover_no_covers_suggestion">Try editing the album or artist search terms</string>
+    <string name="cover_applied_toast">Cover applied from device</string>
+    <string name="cover_failed_load_toast">Failed to load image</string>
+    <string name="cover_removed_toast">Custom cover removed</string>
+    <string name="cover_updated_toast">Album cover updated</string>
+    <string name="cover_failed_download_toast">Failed to download cover</string>
+    <string name="smart_playlist_top_50_title">Top 50 Most Played</string>
+    <string name="smart_playlist_top_50_desc">Your most played songs of all time</string>
+    <string name="smart_playlist_recently_added_title">Recently Added</string>
+    <string name="smart_playlist_recently_added_desc">The newest songs in your library</string>
+    <string name="smart_playlist_forgotten_gems_title">Forgotten Gems</string>
+    <string name="smart_playlist_forgotten_gems_desc">Songs you’ve hardly played</string>
+    <string name="smart_playlist_heavy_rotation_title">Heavy Rotation</string>
+    <string name="smart_playlist_heavy_rotation_desc">Songs you repeat and like</string>
+    <string name="smart_playlist_extended_cuts_title">Extended Mixes</string>
+    <string name="smart_playlist_extended_cuts_desc">Songs over 5 minutes</string>
+    <string name="smart_playlist_vintage_hits_title">Vintage Classics</string>
+    <string name="smart_playlist_vintage_hits_desc">Songs from before 2005</string>
+    <string name="smart_playlist_empty_title">No songs found</string>
+    <string name="smart_playlist_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="smart_playlist_duration_minutes">%1$d min</string>
+    <string name="library_filter_all_songs">All songs</string>
+    <string name="library_filter_favorites">Favorites</string>
+    <string name="library_filter_downloaded">Downloaded</string>
+    <string name="library_filter_recently_added">Recently added</string>
+    <string name="library_source_all">All</string>
+    <string name="library_source_local">Local</string>
+    <string name="library_sort_name">Name</string>
+    <string name="library_sort_title">Title</string>
+    <string name="library_sort_artist">Artist</string>
+    <string name="library_sort_album">Album</string>
+    <string name="library_sort_song_count">Song Count</string>
+    <string name="library_sort_year">Year</string>
+    <string name="library_sort_duration">Duration</string>
+    <string name="library_sort_date_added">Date Added</string>
+    <string name="library_sort_playlist_order">Playlist Order</string>
+    <string name="library_sort_a_z">A → Z</string>
+    <string name="library_sort_z_a">Z → A</string>
+    <string name="library_sort_low_high">1 → 9</string>
+    <string name="library_sort_high_low">9 → 1</string>
+    <string name="artist_section_most_played">Your Most Played</string>
+    <string name="artist_like">Like artist</string>
+    <string name="album_more_by">More by %1$s</string>
+    <string name="artist_photo">Artist photo</string>
+    <string name="artist_photo_choose">Choose a photo</string>
+    <string name="artist_photo_find_again">Find the photo again</string>
+    <string name="artist_photo_none">Show no photo</string>
+    <string name="artist_unlike">Unlike artist</string>
+    <string name="artist_section_recently_added">Recently Added</string>
+    <string name="artist_section_all_songs">All Songs</string>
+    <string name="artist_section_albums">Albums</string>
+    <string name="artist_section_singles">Singles &amp; EPs</string>
+    <string name="artist_section_appears_on">Appears On</string>
+    <string name="artist_section_popular">Popular Songs</string>
+    <string name="album_section_tracks">Tracks</string>
+    <string name="album_disc">Disc %1$d</string>
+    <string name="album_options_title">Album Options</string>
+    <plurals name="library_tracks">
+        <item quantity="one">%1$d track</item>
+        <item quantity="other">%1$d tracks</item>
+    </plurals>
+    <string name="library_imported_playlist_name">Imported Playlist</string>
+    <string name="library_no_music_title">No music found</string>
+    <string name="library_no_music_message">Pull down to rescan, or check your library scan folders.</string>
+    <string name="library_server_unreachable">Couldn’t reach the server. Check your connection and refresh.</string>
+    <string name="library_server_unreachable_kept">Couldn’t reach the server. Showing its songs from last time.</string>
+    <plurals name="library_albums_missing">
+        <item quantity="one">%1$d album couldn’t be loaded</item>
+        <item quantity="other">%1$d albums couldn’t be loaded</item>
+    </plurals>
+    <string name="library_no_access_title">CassetteCat can’t see your music</string>
+    <string name="library_no_access_message">Allow access to music to find the songs on your phone.</string>
+    <string name="library_allow_access">Allow access</string>
+    <string name="sort_ascending">Ascending</string>
+    <string name="sort_descending">Descending</string>
+    <string name="library_scan_action">Scan Library</string>
+    <string name="playlist_new_title">New Playlist</string>
+    <string name="playlist_empty_title">No songs yet</string>
+    <string name="playlist_empty_message">Add some tracks to start this playlist.</string>
+    <string name="playlist_smart_empty_message">Songs that match this playlist’s rules will show up here.</string>
+    <string name="playlist_options_title">Playlist Options</string>
+    <string name="playlist_type_standard">Standard</string>
+    <string name="playlist_type_smart">Smart Rules</string>
+    <string name="playlist_add_song">Add to playlist</string>
+    <string name="playlist_remove_song">Remove from playlist</string>
+    <string name="liked_empty_title">No liked songs yet</string>
+    <string name="liked_empty_message">Tap the heart on any track to keep it here.</string>
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">Search songs, artists, albums…</string>
+    <string name="search_start_title">Search your library</string>
+    <string name="search_start_message">Find songs, artists, albums, and more.</string>
+    <string name="search_loading_title">Loading your library…</string>
+    <string name="search_loading_message">Search will work once it is ready.</string>
+    <string name="search_no_matches_title">No matches</string>
+    <string name="search_no_matches_message">Nothing found for “%1$s”.</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_storage_used">%1$s of %2$s used</string>
+    <string name="downloads_remove_all_description">Remove all downloads</string>
+    <string name="downloads_wifi_only">Wi-Fi only</string>
+    <string name="downloads_liked_title">Download Liked Songs</string>
+    <plurals name="downloads_liked_available">
+        <item quantity="one">%d remote liked song available for download</item>
+        <item quantity="other">%d remote liked songs available for download</item>
+    </plurals>
+    <string name="downloads_remove_oldest">Remove oldest download</string>
+    <string name="downloads_storage_limit">Storage limit</string>
+    <string name="downloads_storage_limit_description">Up to %1$s</string>
+    <string name="downloads_empty_title">No downloads yet</string>
+    <string name="downloads_empty_message">Download streamed songs to play them without a connection.</string>
+    <string name="downloads_in_progress">In progress</string>
+    <string name="downloads_downloaded">Downloaded</string>
+    <string name="downloads_remove_all_title">Remove all downloads?</string>
+    <string name="downloads_remove_all_action">Remove All</string>
+    <string name="downloads_remove_oldest_title">Remove oldest download?</string>
+    <string name="downloads_remove_oldest_message">This removes %1$s from offline storage.</string>
+    <string name="downloads_limit_title">Download limit</string>
+    <string name="downloads_limit_message">Choose how much space offline music can use.</string>
+    <string name="downloads_current_limit">Current limit</string>
+    <string name="downloads_offline_storage">Offline music storage</string>
+    <string name="downloads_selected">Selected</string>
+    <string name="downloads_status_downloading_percent">Downloading %1$d%%</string>
+    <string name="downloads_status_downloading">Downloading</string>
+    <string name="downloads_status_restarting">Restarting</string>
+    <string name="downloads_status_queued">Queued</string>
+    <string name="downloads_cancel_download">Cancel download</string>
+    <string name="downloads_song_storage">%1$s · %2$s</string>
+    <string name="downloads_remove_download">Remove download</string>
+
+    <!-- Radio -->
+    <string name="radio_title">Radio</string>
+    <string name="radio_offline_blackout">Offline Blackout Mode</string>
+    <string name="radio_offline">Offline</string>
+    <string name="radio_filtered_stations">Filtered stations</string>
+    <plurals name="radio_stations_found">
+        <item quantity="one">%1$d station found</item>
+        <item quantity="other">%1$d stations found</item>
+    </plurals>
+    <string name="radio_refine_sort">Refine &amp; sort stations</string>
+    <string name="radio_add_custom_station">Add custom station</string>
+    <string name="radio_search_stations">Search stations…</string>
+    <string name="radio_filter_country">Country: %1$s</string>
+    <string name="radio_filter_state">State: %1$s</string>
+    <string name="radio_filter_language">Language: %1$s</string>
+    <string name="radio_filter_tag">Tag: %1$s</string>
+    <string name="radio_clear_all">Clear all</string>
+    <string name="radio_you_are_offline">You’re offline</string>
+    <string name="radio_offline_blackout_message">All network streaming and external radio lookups are disabled.</string>
+    <string name="radio_offline_message">Connect to the internet to browse and play radio stations.</string>
+    <string name="radio_unreachable">Couldn’t reach Radio Browser</string>
+    <string name="radio_searching">Searching…</string>
+    <string name="radio_no_stations">No stations found</string>
+    <string name="radio_loading">Loading stations…</string>
+    <string name="radio_retry_message">Check your connection and tap to retry.</string>
+    <string name="radio_search_empty_message">Try a different search term.</string>
+    <string name="radio_loading_message">Fetching top stations from Radio Browser.</string>
+    <string name="radio_favorites">Favorites</string>
+    <string name="radio_recently_played">Recently played</string>
+    <string name="radio_search_results">Search results</string>
+    <string name="radio_top_stations">Top stations</string>
+    <string name="radio_filter_by_country">Filter by Country</string>
+    <string name="radio_filter_by_state">Filter by State / Province</string>
+    <string name="radio_filter_by_language">Filter by Language</string>
+    <string name="radio_filter_by_tag">Filter by Genre / Tag</string>
+    <string name="radio_remove_filter">Remove filter</string>
+    <string name="radio_filter_by">Filter by</string>
+    <string name="radio_country">Country</string>
+    <string name="radio_state">State / Province</string>
+    <string name="radio_language">Language</string>
+    <string name="radio_genre_tag">Genre / Tag</string>
+    <string name="radio_sort_stations_by">Sort stations by</string>
+    <string name="radio_all">All</string>
+    <string name="radio_search">Search…</string>
+    <string name="radio_clear_search">Clear search</string>
+    <string name="radio_station_name">Station name</string>
+    <string name="radio_stream_url">Stream URL</string>
+    <string name="radio_stream_url_placeholder" translatable="false">https://stream.example.com/live</string>
+    <string name="radio_invalid_stream_url">Must start with http:// or https://</string>
+    <string name="radio_add">Add</string>
+    <string name="radio_sort_popularity">Popularity</string>
+    <string name="radio_sort_trending">Trending</string>
+    <string name="radio_sort_name">Name</string>
+    <string name="radio_sort_country">Country</string>
+    <string name="radio_sort_bitrate">Bitrate</string>
+    <string name="radio_refresh_stations">Refresh stations</string>
+
+    <!-- Now Playing: controls -->
+    <string name="now_playing_shuffle">Shuffle</string>
+    <string name="now_playing_previous">Previous</string>
+    <string name="now_playing_next">Next</string>
+    <string name="now_playing_play_pause">Play or pause</string>
+    <string name="now_playing_menu">Menu</string>
+    <string name="now_playing_click_wheel">Click wheel</string>
+    <string name="now_playing_repeat">Repeat</string>
+    <string name="now_playing_lyrics">Lyrics</string>
+    <string name="now_playing_close_lyrics">Close lyrics</string>
+    <string name="now_playing_queue">Queue</string>
+    <string name="now_playing_close_queue">Close queue</string>
+    <string name="now_playing_back_to_player">Back to player</string>
+    <string name="now_playing_live">LIVE</string>
+    <string name="now_playing_connecting">CONNECTING…</string>
+    <string name="now_playing_paused">PAUSED</string>
+    <string name="now_playing_favorite">Favorite</string>
+    <string name="now_playing_unfavorite">Unfavorite</string>
+    <string name="now_playing_more">More</string>
+    <string name="now_playing_save_queue">Save Queue as Playlist</string>
+    <string name="now_playing_share_preparing">Preparing %1$s to share…</string>
+    <string name="now_playing_share_prepare_failed">Couldn’t prepare %1$s to share</string>
+    <string name="now_playing_share_title">Share %1$s</string>
+
+    <string name="lyrics_sync_tune">Tune lyrics sync</string>
+    <string name="lyrics_sync_label">Sync</string>
+    <string name="lyrics_sync_offset_short">%1$+dms</string>
+    <string name="lyrics_sync_nudge_back">-100ms</string>
+    <string name="lyrics_sync_nudge_forward">+100ms</string>
+    <string name="lyrics_sync_zero">Sync: 0ms</string>
+    <string name="lyrics_sync_value">Sync: %1$+dms</string>
+    <string name="lyrics_sync_close">Close sync tuner</string>
+
+    <string name="audio_quality_hires">Hi-Res Lossless Audio</string>
+    <string name="audio_quality_lossless">Lossless Audio</string>
+    <string name="audio_quality_title">Audio Quality</string>
+    <string name="audio_quality_format">Format</string>
+    <string name="audio_quality_sample_rate">Sample Rate</string>
+    <string name="audio_quality_bit_depth">Bit Depth</string>
+    <string name="audio_quality_bitrate">Bitrate</string>
+    <string name="audio_quality_encoding">Encoding</string>
+    <string name="audio_quality_sample_rate_value">%1$d Hz (%2$.1f kHz)</string>
+    <string name="audio_quality_bit_depth_value">%1$d-bit</string>
+    <string name="audio_quality_bitrate_value">%1$d kbps</string>
+    <string name="audio_quality_lossless_encoding">Lossless</string>
+    <string name="audio_quality_lossy_encoding">Lossy Compressed</string>
+
+    <string name="source_subsonic" translatable="false">Subsonic</string>
+    <string name="source_jellyfin" translatable="false">Jellyfin</string>
+    <string name="source_radio">Radio</string>
+    <string name="source_room">Room</string>
+    <string name="source_desktop">Computer</string>
+
+    <string name="drive_mode_title">Drive Mode</string>
+    <string name="drive_mode_exit">Exit Drive Mode</string>
+    <string name="drive_mode_empty_title">No track playing</string>
+    <string name="drive_mode_empty_message">Play a song from your library to start listening in Drive Mode.</string>
+    <string name="mini_player_live">LIVE · %1$s</string>
+
+    <!-- Now Playing: content -->
+    <string name="now_playing_empty_title">Nothing playing</string>
+    <string name="now_playing_empty_message">Choose a track from your library to start listening.</string>
+    <string name="now_playing_browse_library">Browse Library</string>
+
+    <!-- Now Playing: lyrics -->
+    <string name="lyrics_provider_lrclib">Lyrics provided by LRCLIB</string>
+    <string name="lyrics_provider_file_metadata">Lyrics from file metadata</string>
+    <string name="lyrics_provider_local_file">Lyrics from local file</string>
+    <string name="lyrics_written_by">Written by %1$s</string>
+    <string name="lyrics_search_match">Search &amp; match different lyrics</string>
+    <string name="lyrics_loading">Loading lyrics…</string>
+    <string name="lyrics_select_up_to_five">Select up to 5 lines</string>
+    <plurals name="lyrics_selected_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="lyrics_instrumental">Instrumental</string>
+    <string name="lyrics_composed_by">Composed by %1$s</string>
+    <string name="lyrics_no_lyrics">This track has no lyrics</string>
+    <string name="lyrics_search_online">Search Online</string>
+    <string name="lyrics_album_art">Album Art</string>
+
+    <!-- Now Playing: sheets -->
+    <string name="now_playing_output_bluetooth" translatable="false">Bluetooth</string>
+    <string name="now_playing_output_phone_speaker">Phone Speaker</string>
+    <string name="now_playing_timer_under_minute">&lt; 1 min</string>
+    <plurals name="now_playing_timer_remaining">
+        <item quantity="one">%d min remaining</item>
+        <item quantity="other">%d min remaining</item>
+    </plurals>
+    <string name="now_playing_off">Off</string>
+    <string name="now_playing_source_local">Local</string>
+    <string name="now_playing_source_radio_bitrate">Radio · %1$dk</string>
+    <string name="now_playing_liked">Liked</string>
+    <string name="now_playing_share">Share</string>
+    <string name="now_playing_equalizer">Equalizer</string>
+    <string name="now_playing_sleep">Sleep</string>
+    <string name="now_playing_up_next">Up Next</string>
+    <string name="now_playing_mix">Mix</string>
+    <string name="now_playing_share_song_file">Share Song File</string>
+    <string name="now_playing_send_original_audio">Send original audio</string>
+    <string name="now_playing_edit_details">Edit Details</string>
+    <string name="now_playing_download">Download</string>
+    <string name="now_playing_credits_details">Credits &amp; details</string>
+    <string name="now_playing_search_cover">Search Album Cover Online</string>
+    <string name="now_playing_search_cover_short">Search Cover Online</string>
+    <string name="now_playing_moving_cover">Add Moving Cover</string>
+    <string name="now_playing_moving_cover_description">Video, GIF or WebP</string>
+    <string name="now_playing_remove_moving_cover">Remove Moving Cover</string>
+    <string name="now_playing_audio_output">Audio output</string>
+    <string name="now_playing_eq_badge" translatable="false">EQ</string>
+    <string name="now_playing_playback_speed">Playback Speed</string>
+    <string name="now_playing_speed_value">%1$sx</string>
+    <string name="now_playing_speed_normal_badge" translatable="false">1.0x</string>
+    <string name="now_playing_listening_room">Listening Room</string>
+    <string name="now_playing_active">Active</string>
+    <string name="now_playing_wifi_audio_sharing">Wi-Fi audio sharing</string>
+    <string name="now_playing_listening_room_hosting">Hosting · %1$s</string>
+    <plurals name="now_playing_listening_room_connected_count">
+        <item quantity="one">%d connected</item>
+        <item quantity="other">%d connected</item>
+    </plurals>
+    <string name="now_playing_listening_room_following">Following %1$s</string>
+    <string name="now_playing_listening_room_fallback_room">a room</string>
+    <string name="now_playing_sleep_timer">Sleep Timer</string>
+    <string name="now_playing_section_track">Track &amp; Metadata</string>
+    <string name="now_playing_section_playback">Playback &amp; Output</string>
+    <string name="now_playing_section_features">Features &amp; Modes</string>
+
+    <string name="playback_tuning_title">Tempo &amp; Pitch Tuning</string>
+    <string name="playback_speed_section">PLAYBACK SPEED</string>
+    <string name="playback_speed_normal">1.0x (Normal)</string>
+    <string name="playback_speed_value">%1$sx</string>
+    <string name="playback_pitch_section">PITCH SHIFT</string>
+    <string name="playback_pitch_multiplier">Pitch Multiplier</string>
+    <string name="playback_pitch_normal">Normal (1.0x)</string>
+    <plurals name="playback_pitch_semitones">
+        <item quantity="one">%1$+d semitone (%2$.2fx)</item>
+        <item quantity="other">%1$+d semitones (%2$.2fx)</item>
+    </plurals>
+
+    <string name="listening_room_description">Listen together with people on this Wi-Fi. No account needed.</string>
+    <plurals name="listening_room_host_status">
+        <item quantity="one">Room controls are on this phone • %d connected</item>
+        <item quantity="other">Room controls are on this phone • %d connected</item>
+    </plurals>
+    <string name="listening_room_code">Room code: %1$s</string>
+    <string name="listening_room_manual_address">If a guest can’t find this room, have them enter: %1$s</string>
+    <string name="listening_room_end">End nearby room</string>
+    <string name="listening_room_following_host">Following the host’s playback and queue</string>
+    <string name="listening_room_leave">Leave room</string>
+    <string name="listening_room_sound_timing">Sound Timing</string>
+    <string name="listening_room_sound_timing_value">%1$+d ms</string>
+    <string name="listening_room_sound_timing_description">• Sounds later than the host? Move it right\n• Sounds earlier? Move it left\n• Takes a few seconds</string>
+    <string name="party_join">Join a Party</string>
+    <string name="party_join_description">Add songs to a computer\'s Up Next</string>
+    <string name="party_pick_computer">Pick the computer having the party. Someone at it has to let you in.</string>
+    <string name="party_ask_to_join">Ask to join</string>
+    <string name="party_looking">Looking for computers on this Wi-Fi…</string>
+    <string name="party_waiting">Waiting for %1$s to let you in</string>
+    <string name="party_not_let_in">%1$s didn\'t let you in</string>
+    <string name="party_off">%1$s isn\'t having a party right now</string>
+    <string name="party_busy">%1$s is answering another phone. Try again in a moment.</string>
+    <string name="party_unreachable">Couldn\'t reach %1$s</string>
+    <string name="party_ended">The party has ended</string>
+    <string name="party_already_queued">Already in Up Next</string>
+    <plurals name="party_limit">
+        <item quantity="one">You have %1$d song waiting. Add more once it plays</item>
+        <item quantity="other">You have %1$d songs waiting. Add more once one plays</item>
+    </plurals>
+    <string name="party_song_gone">That song isn\'t on the computer any more</string>
+    <string name="party_add">Add %1$s</string>
+    <string name="party_added">%1$s added</string>
+    <string name="party_added_by">Added by %1$s</string>
+    <string name="party_up_next_empty">Nothing in Up Next yet</string>
+    <string name="party_waiting_count">%1$d of %2$d songs waiting</string>
+    <string name="party_leave">Leave the Party</string>
+    <string name="listening_room_start">Start a nearby room</string>
+    <string name="listening_room_start_description">For people on this Wi-Fi</string>
+    <string name="listening_room_nearby">Nearby rooms</string>
+    <string name="listening_room_join_wifi">Join on this Wi-Fi</string>
+    <string name="listening_room_searching">Looking for nearby rooms on this Wi-Fi…</string>
+    <string name="listening_room_join_address">Join by address</string>
+    <string name="listening_room_join_address_description">Ask the host for the address and code on their screen.</string>
+    <string name="listening_room_join">Join</string>
+    <string name="listening_room_join_title">Join %1$s?</string>
+    <string name="listening_room_join_code_message">Enter the room code shown on the host’s phone.</string>
+    <string name="listening_room_code_label">Room code</string>
+
+    <string name="credits_source_local">On-device library</string>
+    <string name="credits_source_subsonic">Subsonic server</string>
+    <string name="credits_source_jellyfin">Jellyfin server</string>
+    <string name="credits_source_room">Streamed from Listening Room host</string>
+    <string name="credits_source_desktop">Playing on your computer</string>
+    <string name="credits_source_computer">Streamed from your computer</string>
+    <string name="credits_source_radio">Internet radio</string>
+    <string name="credits_not_supplied">Not supplied</string>
+    <string name="credits_performing_artist">Performing artist</string>
+    <string name="credits_release">Release</string>
+    <string name="credits_unknown_release">Unknown release</string>
+    <string name="credits_year">Year</string>
+    <string name="credits_genre">Genre</string>
+    <string name="credits_source">Source</string>
+    <string name="credits_missing_fields">No writer, producer or engineer credits for this song.</string>
+
+    <string name="audio_output_bluetooth_audio">Bluetooth Audio</string>
+    <string name="audio_output_bluetooth_device">Bluetooth Device</string>
+    <string name="audio_output_active">In use</string>
+    <string name="audio_output_phone_speaker_description">Built-in phone speaker</string>
+    <string name="audio_output_bluetooth_settings">Bluetooth Settings</string>
+    <string name="audio_output_connect_bluetooth">Connect Bluetooth Device</string>
+    <string name="audio_output_manage_bluetooth">Manage paired headsets and speakers</string>
+    <string name="audio_output_connect_bluetooth_description">Pair or connect a wireless device</string>
+
+    <string name="go_to_artist">Go to Artist</string>
+    <string name="go_to_album">Go to Album</string>
+    <string name="go_to_playlist">Go to Playlist</string>
+    <string name="go_to_no_playlists">No saved playlists yet</string>
+    <string name="go_to_choose_playlist">Choose a playlist</string>
+    <string name="go_to_no_playlists_sentence">No saved playlists yet.</string>
+    <plurals name="playlist_song_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+
+    <string name="sleep_timer_end_status">Stopping after current song finishes</string>
+    <plurals name="sleep_timer_minutes_remaining">
+        <item quantity="one">%d minute remaining</item>
+        <item quantity="other">%d minutes remaining</item>
+    </plurals>
+    <string name="sleep_timer_end_current">End of current song</string>
+    <string name="sleep_timer_selected">Selected</string>
+    <string name="sleep_timer_duration_section">DURATION</string>
+    <plurals name="sleep_timer_duration_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <string name="listening_room_name">Listening Room</string>
+    <string name="listening_room_default_name">Listening Room %1$s</string>
+    <string name="listening_room_blackout_closed">Offline Blackout Mode activated. Room closed.</string>
+    <string name="listening_room_blackout_disabled">Listening Room is disabled while Offline Blackout Mode is active.</string>
+    <string name="listening_room_nobody_joined">No one joined within 2 minutes. Room closed.</string>
+    <string name="listening_room_start_failed">Couldn’t start a nearby room. Check your Wi-Fi and try again.</string>
+    <string name="listening_room_discovery_unavailable">Nearby room discovery is unavailable on this network.</string>
+    <string name="listening_room_enter_address_code">Enter the address and room code as shown by the host.</string>
+    <string name="listening_room_enter_address">Enter the address as shown on the host, such as 192.168.1.1:12345</string>
+    <string name="listening_room_join_failed">Couldn’t join. Check you’re on the same Wi-Fi as the host.</string>
+    <string name="listening_room_following_notice">Following the host on this Wi-Fi network.</string>
+    <string name="listening_room_reconnecting">Reconnecting…</string>
+    <string name="listening_room_code_refused">Couldn’t join. Check the code with the host, or the room may be full.</string>
+    <string name="listening_room_host_ended">The host ended the room.</string>
+    <string name="listening_room_lost_host">Lost connection to the host.</string>
+
+    <!-- Lyrics search -->
+    <string name="lrclib_add_custom_lyrics">Add Custom Lyrics</string>
+    <string name="lrclib_track_artist">%1$s • %2$s</string>
+    <string name="lrclib_search">Search</string>
+    <string name="lrclib_editor_placeholder">Paste synchronized LRC or plain lyrics here…\n\nExample synced format:\n[00:12.30]First line of the song\n[00:16.80]Second line of the song…</string>
+    <string name="lrclib_contribute">Contribute to LRCLIB</string>
+    <string name="lrclib_contribute_description">Share with the open-source global lyrics database</string>
+    <string name="lrclib_applied_and_contributed">Lyrics applied and contributed to LRCLIB</string>
+    <string name="lrclib_applied_locally">Lyrics saved</string>
+    <string name="lrclib_publishing">Publishing…</string>
+    <string name="lrclib_save_apply">Save &amp; Apply Lyrics</string>
+    <string name="lrclib_add_custom">Add Custom</string>
+    <string name="lrclib_track_title_hint">Track title…</string>
+    <string name="lrclib_off">LrcLib is turned off. Turn it on in External Services to search.</string>
+    <string name="lrclib_no_results">No lyrics found for this query</string>
+    <string name="offline_blackout_search">Offline Blackout Mode is on. Turn it off to search online.</string>
+    <string name="lrclib_add_contribute">Add &amp; Contribute Lyrics</string>
+    <string name="lrclib_result_artist_album">%1$s • %2$s</string>
+    <string name="lrclib_badge_synced">SYNCED</string>
+    <string name="lrclib_badge_plain">PLAIN</string>
+    <string name="lrclib_choose_lyrics">Choose lyrics</string>
+    <string name="lrclib_artist_optional_hint">Artist (optional)</string>
+    <string name="lrclib_choose_closest_match">Choose the closest match</string>
+    <plurals name="lrclib_versions_count">
+        <item quantity="one">%d version found</item>
+        <item quantity="other">%d versions found</item>
+    </plurals>
+
+    <!-- Sleep timer -->
+    <string name="sleep_timer_title">Sleep timer</string>
+    <string name="sleep_timer_description">Stop music after a set time</string>
+    <string name="sleep_timer_set_section">Set a timer</string>
+    <string name="sleep_timer_end_of_song">End of current song</string>
+    <plurals name="sleep_timer_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="sleep_timer_behavior_section">Behavior</string>
+    <string name="sleep_timer_fade_title">Gentle volume fade out</string>
+    <string name="sleep_timer_fade_description">Fades out over the last %1$ds</string>
+    <string name="sleep_timer_fade_duration">Fade-out Duration</string>
+    <string name="sleep_timer_seconds_short">%1$ds</string>
+    <string name="sleep_timer_finish_song">Wait for song to finish</string>
+    <string name="sleep_timer_active_section">Active timer</string>
+    <string name="sleep_timer_active">Sleep timer is on</string>
+    <string name="sleep_timer_turn_off">Turn off</string>
+
+    <!-- Equalizer -->
+    <string name="equalizer_title">Equalizer</string>
+    <string name="equalizer_reset">Reset EQ</string>
+    <string name="equalizer_reset_value">Reset %1$s</string>
+
+    <string name="equalizer_headphone_calibration_section">HEADPHONE CALIBRATION (AUTOEQ)</string>
+    <string name="equalizer_select_headphone">Select Headphone Model</string>
+    <string name="equalizer_autoeq_applied">AutoEq target curve applied</string>
+    <string name="equalizer_calibrated_models">%1$d+ calibrated models</string>
+
+    <string name="equalizer_presets_section">PRESETS</string>
+    <string name="equalizer_preset_flat">Flat</string>
+    <string name="equalizer_preset_bass_boost">Bass Boost</string>
+    <string name="equalizer_preset_treble_boost">Treble Boost</string>
+    <string name="equalizer_preset_vocal">Vocal</string>
+    <string name="equalizer_preset_loudness">Loudness</string>
+    <string name="equalizer_preamp">Preamp</string>
+    <string name="equalizer_mode">Mode</string>
+    <string name="equalizer_mode_simple">Simple</string>
+    <string name="equalizer_mode_advanced">Advanced</string>
+    <string name="equalizer_mode_simple_description">Ten sliders and presets</string>
+    <string name="equalizer_mode_advanced_description">Up to ten filters</string>
+    <string name="equalizer_per_output">Separate for Each Output</string>
+    <string name="equalizer_curve_hint">Drag a point to move it. Pinch to make it narrower or wider.</string>
+    <string name="equalizer_curve_empty">No filters yet. Add one, or import a headphone correction file.</string>
+    <plurals name="equalizer_curve_description">
+        <item quantity="one">Equalizer curve with %1$d filter</item>
+        <item quantity="other">Equalizer curve with %1$d filters</item>
+    </plurals>
+    <string name="equalizer_filter_number">FILTER %1$d</string>
+    <string name="equalizer_select_filter">Select filter %1$d</string>
+    <string name="equalizer_filters_section">FILTERS</string>
+    <string name="equalizer_filter_remove">Remove Filter</string>
+    <string name="equalizer_filter_type">Type</string>
+    <string name="equalizer_filter_frequency">Frequency</string>
+    <string name="equalizer_filter_gain">Gain</string>
+    <string name="equalizer_filter_width">Width</string>
+    <string name="equalizer_filter_peak">Peak</string>
+    <string name="equalizer_filter_low_shelf">Low Shelf</string>
+    <string name="equalizer_filter_high_shelf">High Shelf</string>
+    <string name="equalizer_prevent_clipping">Prevent Clipping</string>
+    <string name="equalizer_prevent_clipping_description">Turns down to avoid distortion</string>
+    <string name="equalizer_clipping_beyond_preamp">The boost is too big for the preamp, so loud songs may distort.</string>
+    <string name="equalizer_add_filter">Add Filter</string>
+    <string name="equalizer_import">Import Filters</string>
+    <string name="equalizer_export">Export Filters</string>
+    <string name="equalizer_clear">Clear All Filters</string>
+    <string name="equalizer_import_no_filters">That file has no Filter lines to import.</string>
+    <string name="equalizer_import_too_large">That file is too large to be an equalizer file.</string>
+    <string name="equalizer_exported">Filters exported.</string>
+    <string name="equalizer_export_failed">Couldn’t write to that file.</string>
+    <string name="equalizer_save_preset">Save Preset</string>
+    <string name="equalizer_frequency_bands_section">FREQUENCY BANDS</string>
+    <string name="equalizer_audio_enhancements_section">AUDIO ENHANCEMENTS</string>
+    <string name="equalizer_bass_boost">Bass Boost</string>
+    <string name="equalizer_surround_virtualizer">Surround Virtualizer</string>
+    <string name="equalizer_loudness_dynamics_section">LOUDNESS &amp; DYNAMICS</string>
+    <string name="equalizer_loudness_normalization">Loudness Normalization</string>
+    <string name="equalizer_loudness_normalization_description">Keep sources at a similar volume</string>
+
+    <string name="equalizer_save_dialog_title">Save Equalizer Preset</string>
+    <string name="equalizer_save_dialog_message">Saves the bands, bass boost and preamp.</string>
+    <string name="equalizer_save_dialog_placeholder">e.g. Bass Boost Max, Vocal Clarity</string>
+
+    <string name="equalizer_calibration_title">Headphone Calibration</string>
+    <string name="equalizer_calibration_description">From AutoEq</string>
+    <string name="equalizer_search_placeholder">Search brand or model (e.g. Sony, HD 600)…</string>
+    <string name="equalizer_selected">Selected</string>
+    <string name="equalizer_delete_preset">Delete preset</string>
+    <string name="equalizer_delete_title">Delete “%1$s”?</string>
+    <string name="equalizer_delete_message">The preset can’t be brought back. The sound stays as it is now.</string>
+
+    <!-- Scrobbling -->
+    <string name="scrobbling_title">Scrobbling</string>
+    <string name="scrobbling_services_label">Scrobbler Services</string>
+    <string name="scrobbling_description">Sends what you play and like to your accounts.</string>
+
+    <string name="scrobbling_listenbrainz_name" translatable="false">ListenBrainz</string>
+    <string name="scrobbling_listenbrainz_section" translatable="false">LISTENBRAINZ</string>
+    <string name="scrobbling_librefm_name" translatable="false">Libre.fm</string>
+    <string name="scrobbling_librefm_section" translatable="false">LIBRE.FM</string>
+    <string name="scrobbling_lastfm_name" translatable="false">Last.fm</string>
+    <string name="scrobbling_lastfm_section" translatable="false">LAST.FM</string>
+    <string name="queue_removed">Removed %1$s</string>
+    <string name="queue_undo">Undo</string>
+    <string name="scrobbling_lastfm_no_likes">Last.fm only takes plays from this app, not likes.</string>
+    <string name="scrobbling_lastfm_unavailable">This version doesn’t include Last.fm. ListenBrainz and Libre.fm work.</string>
+    <string name="scrobbling_connected">Connected</string>
+    <string name="scrobbling_connected_as">Connected as %1$s</string>
+    <string name="scrobbling_not_connected">Not connected</string>
+    <string name="scrobbling_sign_in_again">Sign in again. Plays and likes are kept here until you do.</string>
+    <string name="scrobbling_sign_in_again_action">Sign in again</string>
+    <string name="scrobbling_connect_account">Connect Account</string>
+    <string name="scrobbling_listenbrainz_connect_description">Use your token from listenbrainz.org</string>
+    <string name="scrobbling_librefm_connect_description">Sign in with your Libre.fm account</string>
+    <string name="scrobbling_lastfm_connect_description">Sign in with your Last.fm account</string>
+    <string name="scrobbling_disconnect_listenbrainz">Disconnect ListenBrainz account</string>
+    <string name="scrobbling_disconnect_librefm">Disconnect Libre.fm account</string>
+    <string name="scrobbling_disconnect_lastfm">Disconnect Last.fm account</string>
+    <string name="scrobbling_disconnect_message">New plays and likes won’t be sent. What’s on your account stays.</string>
+
+    <string name="scrobbling_listenbrainz_dialog_title">Connect ListenBrainz</string>
+    <string name="scrobbling_listenbrainz_dialog_description">Paste your user token from ListenBrainz.</string>
+    <string name="scrobbling_user_token">User Token</string>
+    <string name="scrobbling_get_listenbrainz_token">Get user token from ListenBrainz website</string>
+    <string name="scrobbling_token_invalid">Invalid user token</string>
+    <string name="scrobbling_unreachable">Couldn\'t reach the service. Check your connection and try again.</string>
+    <string name="scan_folder_unsupported">Choose a folder on your phone or SD card.</string>
+    <string name="downloads_not_in_library">Not in your library right now</string>
+
+    <string name="scrobbling_librefm_dialog_title">Connect Libre.fm</string>
+    <string name="scrobbling_librefm_dialog_description">Sign in with your Libre.fm account.</string>
+    <string name="scrobbling_lastfm_dialog_title">Connect Last.fm</string>
+    <string name="scrobbling_lastfm_dialog_description">Sign in with your Last.fm account.</string>
+    <string name="scrobbling_username">Username</string>
+    <string name="scrobbling_password">Password</string>
+    <string name="scrobbling_auth_failed">Authentication failed. Check your username and password.</string>
+    <string name="scrobbling_log_in">Log In</string>
+
+    <!-- Stats and Listening Record -->
+    <string name="stats_listening_record">Listening Record</string>
+    <string name="stats_tab_overview">Overview</string>
+    <string name="stats_tab_tracks">Songs</string>
+    <string name="stats_tab_artists">Artists</string>
+    <string name="stats_tab_albums">Albums</string>
+    <string name="stats_tab_history">History</string>
+    <string name="stats_tab_rewind">Rewind</string>
+    <string name="stats_recently_played">RECENTLY PLAYED</string>
+    <string name="stats_see_all_history">See all</string>
+    <string name="stats_period_pick_days">Pick dates</string>
+    <string name="stats_period_dates">Dates</string>
+    <string name="share_card_unit_days">days with music</string>
+    <string name="share_card_unit_minutes">minutes of music</string>
+    <string name="share_card_unit_plays">plays</string>
+    <string name="share_card_year_label">Cassette Rewind ’%1$02d</string>
+    <string name="share_card_minutes_in">minutes in %1$s</string>
+    <string name="share_card_listened_for">You listened for</string>
+    <string name="share_card_video">Video</string>
+    <string name="share_card_video_progress">%1$d%%</string>
+    <string name="share_card_video_failed">Couldn’t make the video. You can still share the pictures.</string>
+    <!-- Under the opening number, what the minutes come to: 45-minute albums, two-hour films, ten-hour flights, days,
+         forty-hour weeks, weeks, 30-day months, and past those a share of the year. -->
+    <plurals name="share_card_line_albums">
+        <item quantity="one">About %1$s album, start to finish</item>
+        <item quantity="other">About %1$s albums, start to finish</item>
+    </plurals>
+    <plurals name="share_card_line_films">
+        <item quantity="one">As long as %1$s film</item>
+        <item quantity="other">As long as %1$s films, back to back</item>
+    </plurals>
+    <plurals name="share_card_line_flights">
+        <item quantity="one">Enough for %1$s ten-hour flight</item>
+        <item quantity="other">Enough for %1$s ten-hour flights</item>
+    </plurals>
+    <plurals name="share_card_line_days">
+        <item quantity="one">%1$s whole day of music, no breaks</item>
+        <item quantity="other">%1$s whole days of music, no breaks</item>
+    </plurals>
+    <plurals name="share_card_line_work_weeks">
+        <item quantity="one">More than %1$s forty-hour week of music</item>
+        <item quantity="other">More than %1$s forty-hour weeks of music</item>
+    </plurals>
+    <plurals name="share_card_line_weeks">
+        <item quantity="one">%1$s full week of music, day and night</item>
+        <item quantity="other">%1$s full weeks of music, day and night</item>
+    </plurals>
+    <plurals name="share_card_line_months">
+        <item quantity="one">Over %1$s month of music, day and night</item>
+        <item quantity="other">Over %1$s months of music, day and night</item>
+    </plurals>
+    <string name="share_card_line_year">%1$s%% of a whole year, all music</string>
+    <!-- Under the whole record's number: its pace since its first month, such as "About 2 hours a day since November 2022". -->
+    <plurals name="share_card_line_since_hours">
+        <item quantity="one">About %1$s hour a day since %2$s</item>
+        <item quantity="other">About %1$s hours a day since %2$s</item>
+    </plurals>
+    <plurals name="share_card_line_since_minutes">
+        <item quantity="one">About %1$s minute a day since %2$s</item>
+        <item quantity="other">About %1$s minutes a day since %2$s</item>
+    </plurals>
+    <string name="share_card_month_label">Cassette Rewind · %1$s ’%2$02d</string>
+    <string name="share_card_top_genre">Your sound</string>
+    <string name="share_card_top_genres">Your genres, ranked</string>
+    <string name="share_card_top_artist">The artist you kept coming back to</string>
+    <string name="share_card_top_song">The song you couldn\'t skip</string>
+    <string name="share_card_top_album">The album you lived in</string>
+    <string name="share_card_peak_hour">Your hour</string>
+    <string name="share_card_artists">Artists you played</string>
+    <string name="share_card_on_repeat">On repeat in %1$s</string>
+    <plurals name="share_card_minutes">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <plurals name="share_card_plays">
+        <item quantity="one">%1$s play</item>
+        <item quantity="other">%1$s plays</item>
+    </plurals>
+    <string name="share_card_first_of_artists">#1 of %1$s artists</string>
+    <string name="share_card_first_of_songs">#1 of %1$s songs</string>
+    <string name="share_card_first_of_albums">#1 of %1$s albums</string>
+    <string name="share_card_days_label">Days with music</string>
+    <string name="share_card_highlights">The highlights</string>
+    <string name="share_card_busiest_day">Your biggest day</string>
+    <string name="share_card_longest_streak">Longest streak</string>
+    <string name="share_card_new_artists">New artists found</string>
+    <string name="share_card_busiest_unit">your busiest month of %1$d</string>
+    <string name="share_card_month_minutes">%1$s of music in it</string>
+    <string name="share_card_hour_unit">is when you listen most</string>
+    <string name="share_card_stat_minutes">minutes</string>
+    <string name="share_card_stat_plays">plays</string>
+    <string name="share_card_stat_share">of your listening</string>
+    <string name="share_card_percent">%1$s%%</string>
+    <string name="rewind_short_title">Rewind ’%1$02d</string>
+    <string name="rewind_month_short_title">Rewind · %1$s ’%2$02d</string>
+    <string name="rewind_intro_title">Your %1$s,\nrewound.</string>
+    <string name="rewind_intro_all_time">Your whole record,\nrewound.</string>
+    <string name="rewind_ready_title">Your %1$d Rewind is ready</string>
+    <string name="rewind_ready_detail">Your top artists, songs and albums, with the music playing.</string>
+    <string name="rewind_ready_open">Open Rewind</string>
+    <string name="rewind_intro_label">Cassette Rewind</string>
+    <string name="rewind_watch_again">Watch again</string>
+    <string name="share_card_pick">Pick a card to share</string>
+    <string name="share_card_save_failed">Couldn\'t save the card. Check there\'s space and try again.</string>
+    <string name="rewind_start">Start Rewind</string>
+    <string name="share_card_mute">Mute the song</string>
+    <string name="share_card_unmute">Play the song</string>
+    <string name="stats_calendar_previous_month">Previous month</string>
+    <string name="stats_calendar_next_month">Next month</string>
+    <string name="stats_calendar_previous_year">Previous year</string>
+    <string name="stats_calendar_next_year">Next year</string>
+    <string name="stats_pick_days_hint">Tap the first day, then the last.</string>
+    <string name="stats_rewind_year_desc">Show %1$d</string>
+    <string name="stats_rank_plays">Plays</string>
+    <string name="stats_rank_minutes">Minutes</string>
+    <string name="stats_listening_by_month">Listening in %1$d</string>
+    <string name="stats_today">Today</string>
+    <string name="stats_yesterday">Yesterday</string>
+    <string name="stats_sync_desc">Sync with %1$s</string>
+    <string name="stats_synced">Listening Record synced with %1$s</string>
+    <string name="stats_sync_failed">Couldn\u2019t reach %1$s. Check it\u2019s on the same Wi-Fi.</string>
+    <string name="stats_clear_confirm_title">Clear listening stats?</string>
+    <string name="stats_clear_confirm_message">This can’t be undone.</string>
+    <string name="stats_empty_title">No plays yet</string>
+    <string name="stats_empty_message">Play a song nearly to the end and it’ll show up here.</string>
+    <string name="stats_most_played_artists">MOST PLAYED ARTISTS</string>
+    <string name="stats_most_played_tracks">MOST PLAYED TRACKS</string>
+    <string name="stats_most_played_albums">MOST PLAYED ALBUMS</string>
+    <string name="stats_top_genres">TOP GENRES</string>
+    <plurals name="stats_plays">
+        <item quantity="one">%1$d play</item>
+        <item quantity="other">%1$d plays</item>
+    </plurals>
+    <string name="stats_milestones">MILESTONES</string>
+    <string name="stats_view_all_most_played">View all most played</string>
+    <string name="stats_save_as_playlist">Save these tracks as a playlist</string>
+    <string name="stats_playlist_title">Listening Record: %1$s %2$d</string>
+    <string name="stats_rewind_title">Cassette Rewind %1$d</string>
+    <string name="stats_share_rewind">Share Rewind</string>
+    <string name="stats_share_record">Share Listening Record</string>
+    <string name="stats_share_milestone">Share Milestone</string>
+    <string name="stats_all_time">All time</string>
+    <string name="poster_top_songs_by_month">Top Songs by Month</string>
+    <string name="poster_this_week">This Week</string>
+    <string name="stats_this_week">THIS WEEK</string>
+    <string name="stats_week_of">Week of %1$s</string>
+    <string name="stats_streak_current">Current streak</string>
+    <string name="stats_streak_longest">Longest streak</string>
+    <plurals name="stats_streak_longest_detail">
+        <item quantity="one">Longest %1$d day</item>
+        <item quantity="other">Longest %1$d days</item>
+    </plurals>
+    <plurals name="stats_days_listened_detail">
+        <item quantity="one">%1$d day with music</item>
+        <item quantity="other">%1$d days with music</item>
+    </plurals>
+    <string name="stats_since_date">SINCE %1$s</string>
+    <string name="stats_busiest_in">BUSIEST IN %1$s</string>
+    <plurals name="stats_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="stats_listening_clock">WHEN YOU LISTEN</string>
+    <string name="stats_listening_peak">Mostly around %1$s</string>
+    <string name="stats_play_rewind">Play your %1$s Rewind</string>
+    <string name="stats_all_time_rewind">All time Rewind</string>
+    <string name="stats_compared_with">COMPARED WITH %1$d</string>
+    <string name="stats_compare_with_friend">COMPARE WITH A FRIEND</string>
+    <string name="stats_save_my_year">Save My Year</string>
+    <string name="stats_open_friend_year">Open a Friend’s Year</string>
+    <string name="stats_save_year_failed">Couldn’t save your year. Free up some space and try again.</string>
+    <string name="stats_friend_file_invalid">That file isn’t a year saved from CassetteCat</string>
+    <string name="stats_friend_year_no_listening">Their file is for %1$d, and you have no listening from that year</string>
+    <string name="stats_you_and_a_friend">YOU AND A FRIEND</string>
+    <string name="stats_your_year_beside_theirs">Your %1$d beside theirs</string>
+    <string name="stats_you">You</string>
+    <string name="stats_friend">Friend</string>
+    <string name="stats_plays_label">Plays</string>
+    <string name="stats_top_artist">Top artist</string>
+    <string name="stats_new_this_year">NEW THIS YEAR</string>
+    <string name="stats_new_this_month">NEW THIS MONTH</string>
+    <plurals name="stats_new_artists_count">
+        <item quantity="one">%1$d artist you hadn\'t played before</item>
+        <item quantity="other">%1$d artists you hadn\'t played before</item>
+    </plurals>
+    <string name="stats_first_played">First played %1$s</string>
+    <string name="stats_milestones_title">Milestones</string>
+    <string name="stats_milestones_recorded">MILESTONES // %1$s</string>
+    <string name="stats_working_out">WINDING THROUGH YOUR RECORD</string>
+    <string name="milestones_reached_unit">REACHED</string>
+    <string name="milestones_none_yet">The first one comes at 100 minutes or plays</string>
+    <string name="milestone_not_yet">Still to come</string>
+    <plurals name="stats_milestones_view_all">
+        <item quantity="one">See your %1$d milestone</item>
+        <item quantity="other">See all %1$d milestones</item>
+    </plurals>
+    <string name="milestone_tier_bronze">Bronze</string>
+    <string name="milestone_tier_silver">Silver</string>
+    <string name="milestone_tier_gold">Gold</string>
+    <string name="milestone_tier_platinum">Platinum</string>
+    <string name="milestone_tier_diamond">Diamond</string>
+    <string name="milestones_highest">Highest: %1$s, %2$s</string>
+    <string name="milestone_tier_on">%1$s · %2$s</string>
+    <string name="milestone_next_at">Next · %1$d%% there</string>
+    <string name="milestone_progress_of">%1$s / %2$s</string>
+    <string name="stats_show_minutes">Show in minutes</string>
+    <string name="stats_unit_minutes">MIN</string>
+    <string name="lyrics_provider_your_server">Your server</string>
+    <string name="stats_unit_hours_short">H</string>
+    <string name="stats_unit_minutes_short">M</string>
+    <plurals name="stats_minutes_spoken">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <string name="stats_show_hours">Show in hours and minutes</string>
+    <string name="stats_share_artist_milestone">Share Artist Milestone</string>
+    <string name="stats_milestones_artists">ARTISTS</string>
+    <string name="milestone_artist_plays">%1$s plays</string>
+    <string name="stats_view_year">Open %1$d in Rewind</string>
+    <string name="stats_import">Import listening history</string>
+    <string name="stats_import_message">• Ask your music service for a copy of your data\n• Choose the zip or files it sends</string>
+    <string name="stats_import_note">Read only on this phone. Plays you already have are skipped.</string>
+    <string name="import_spotify">Spotify</string>
+    <string name="import_spotify_where">Account, Privacy settings, Extended streaming history</string>
+    <string name="import_apple_music">Apple Music</string>
+    <string name="import_apple_music_where">privacy.apple.com, Get a copy of your data, Apple Media Services</string>
+    <string name="import_youtube_music">YouTube Music</string>
+    <string name="import_youtube_music_where">Google Takeout, YouTube and YouTube Music, history</string>
+    <string name="import_listenbrainz">ListenBrainz</string>
+    <string name="import_listenbrainz_where">Settings, Export, including a history brought in from Last.fm</string>
+    <string name="stats_import_choose">Choose files</string>
+    <plurals name="stats_import_added">
+        <item quantity="one">Added %1$s listen to your record</item>
+        <item quantity="other">Added %1$s listens to your record</item>
+    </plurals>
+    <string name="stats_import_nothing_new">Everything in these files is already in your record</string>
+    <string name="stats_import_unreadable">No listening history found in these files</string>
+    <string name="stats_import_too_large">This file is too large to import.</string>
+    <string name="stats_import_failed">Couldn\'t add these listens. Try again.</string>
+    <plurals name="stats_import_playlists_title">
+        <item quantity="one">Import %1$d playlist too?</item>
+        <item quantity="other">Import %1$d playlists too?</item>
+    </plurals>
+    <string name="stats_import_playlists_message">• %1$s of their %2$s songs are in your library, and only those are added\n• A playlist with the same name here gains its missing songs, unless it’s a smart playlist</string>
+    <string name="stats_import_playlists_confirm">Import playlists</string>
+    <plurals name="stats_import_playlists_added">
+        <item quantity="one">Imported %1$d playlist</item>
+        <item quantity="other">Imported %1$d playlists</item>
+    </plurals>
+    <string name="stats_share_months">Share top songs by month</string>
+    <string name="milestone_unit_minutes">minutes listened</string>
+    <string name="milestone_unit_plays">songs played through</string>
+    <string name="milestone_reached_on">Reached %1$s</string>
+    <string name="milestone_listening_time">Listening time</string>
+    <string name="milestone_tracks_completed">Tracks completed</string>
+    <string name="stats_library_explored">EXPLORED</string>
+    <plurals name="stats_library_explored_detail">
+        <item quantity="one">%1$s of %2$s song</item>
+        <item quantity="other">%1$s of %2$s songs</item>
+    </plurals>
+    <string name="stats_replay_depth">REPLAY DEPTH</string>
+    <string name="stats_replay_depth_detail">plays per song</string>
+    <string name="poster_top_artists">Top Artists</string>
+    <string name="poster_top_songs">Top Songs</string>
+    <string name="poster_top_albums">Top Albums</string>
+    <string name="stats_under_a_minute">&lt; 1 min</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_recorded_all_time">RECORDED // ALL TIME</string>
+    <string name="stats_recorded_days">RECORDED // %1$s</string>
+    <string name="stats_recorded_rewind">CASSETTE REWIND // ANNUAL RECAP %1$d</string>
+    <string name="stats_recorded_month">CASSETTE REWIND // MONTHLY RECAP %1$s %2$d</string>
+    <string name="stats_time_under_minute">Under a minute of listening</string>
+    <string name="stats_time_none">No listening time has been recorded yet.</string>
+    <string name="stats_time_total">Total listening time</string>
+    <string name="stats_time_year">Total listening time for %1$d</string>
+    <string name="stats_time_month">Listening time for this month</string>
+
+    <!-- Share cards -->
+    <string name="share_card_title">Share Card</string>
+    <string name="share_lyric_quote_title">Share Lyric Quote</string>
+    <string name="share_mode_song">Song</string>
+    <string name="share_mode_lyrics">Lyrics</string>
+    <string name="share_theme_atmosphere">Atmosphere</string>
+    <string name="share_theme_obsidian">Obsidian</string>
+    <string name="share_select_different_lyrics">Select different lyrics</string>
+    <string name="share_copy_text">Copy text</string>
+    <string name="share_copied">Copied to clipboard</string>
+    <string name="share_lyrics_copied">Lyrics copied to clipboard</string>
+    <string name="share_track_credit">%1$s - %2$s</string>
+    <string name="share_to_stories">Share to Stories</string>
+
+    <!-- Device sync -->
+    <string name="device_sync_title">Library Sync</string>
+    <plurals name="device_sync_summary">
+        <item quantity="one">%1$d of %2$d song on device</item>
+        <item quantity="other">%1$d of %2$d songs on device</item>
+    </plurals>
+    <string name="device_sync_empty_title">No local songs</string>
+    <string name="device_sync_empty_message">Only songs stored on this phone can be synced to the player.</string>
+    <string name="device_sync_all_missing">Sync All Missing (%1$d)</string>
+    <string name="device_sync_uploading">Uploading</string>
+    <string name="device_sync_queued">Queued</string>
+    <string name="device_sync_on_device">On device</string>
+    <string name="device_sync_not_synced">Not synced</string>
+    <string name="pairing_not_found_wifi">No CassetteCat device found on this Wi-Fi network.</string>
+    <string name="pairing_not_found_hotspot">No CassetteCat device found on Wi-Fi hotspot.</string>
+    <string name="pairing_hotspot_no_response">Connected to the hotspot, but the player didn’t respond.</string>
+    <string name="pairing_hotspot_join_failed">Couldn’t join the CassetteCat hotspot. Check the player is on.</string>
+    <string name="pairing_hotspot_lost">Lost connection to the CassetteCat hotspot.</string>
+    <string name="pairing_player_stopped">The player stopped responding.</string>
+    <string name="pairing_discovery_failed">Network discovery failed (%1$d)</string>
+    <string name="device_sync_upload_failed">Upload failed</string>
+
+    <!-- Device firmware -->
+    <string name="action_retry">Retry</string>
+    <string name="action_update">Update</string>
+
+    <string name="device_firmware_title">Firmware Update</string>
+    <string name="device_firmware_current_version_section">CURRENT VERSION</string>
+    <string name="device_firmware_updates_section">UPDATES</string>
+    <string name="device_firmware_checking">Checking GitHub for the latest release…</string>
+    <string name="device_firmware_up_to_date">You’re on the latest version</string>
+    <string name="device_firmware_available">Update available</string>
+    <string name="device_firmware_version_on_github">v%1$s on GitHub</string>
+    <string name="device_firmware_update_now">Update Now</string>
+    <string name="device_firmware_no_releases">No firmware releases yet</string>
+    <string name="device_firmware_no_releases_description">Nothing has been published to GitHub Releases.</string>
+    <string name="device_firmware_check_failed">Couldn’t check for updates</string>
+    <string name="device_firmware_check_connection">Check your internet connection.</string>
+    <string name="device_firmware_manual_section">MANUAL UPDATE</string>
+    <string name="device_firmware_choose_file">Choose Firmware File</string>
+    <string name="device_firmware_choose_file_description">Sideload a local .bin for builds that aren’t a GitHub release yet.</string>
+    <string name="device_firmware_updating">Updating firmware, don’t close the app…</string>
+    <string name="device_firmware_remote_confirm_title">Update to v%1$s?</string>
+    <string name="device_firmware_remote_confirm_message">The player downloads the update from GitHub and restarts. Don’t disconnect it or close the app.</string>
+    <string name="device_firmware_local_confirm_title">Update firmware?</string>
+    <string name="device_firmware_local_confirm_message">The player installs “%1$s” and restarts. Don’t disconnect it or close the app.</string>
+    <string name="device_firmware_remote_started">Update started. The player will restart when it’s done.</string>
+    <string name="device_firmware_local_done">Firmware updated. The player will restart.</string>
+    <string name="device_firmware_update_failed">Update failed. Make sure the player is still connected and try again.</string>
+    <string name="device_firmware_not_firmware">That file isn’t firmware for the player, so nothing was sent.</string>
+
+    <!-- About and legal -->
+    <string name="about_title">About &amp; Legal</string>
+    <string name="about_version">v%1$s</string>
+
+    <string name="about_audio_engine_title">Audio Engine &amp; Hi-Fi DSP</string>
+    <string-array name="about_audio_engine_points">
+        <item>Bit-perfect local playback, with 32-bit float processing inside the app.</item>
+        <item>Parametric EQ and headphone correction curves from Jaakko Pasanen’s AutoEq database.</item>
+    </string-array>
+
+    <string name="about_data_sources_title">Data Sources</string>
+    <string-array name="about_data_sources_points">
+        <item>Synced and plain lyrics from LRCLIB.</item>
+        <item>Album covers and details from MusicBrainz and the Cover Art Archive.</item>
+        <item>Artist biographies from Wikipedia and Wikimedia (CC BY-SA 4.0).</item>
+        <item>Details and lyrics are saved on your phone, so they work offline.</item>
+    </string-array>
+
+    <string name="about_privacy_title">Privacy &amp; Local-First Data</string>
+    <string-array name="about_privacy_points">
+        <item>Listening history, stats, favorites and playlists stay on your phone.</item>
+        <item>No account, no analytics and no advertising SDKs.</item>
+        <item>Crash logs stay on your phone too. View, share or clear them in Settings → Privacy → Crash Log.</item>
+        <item>Saved server passwords and access tokens are encrypted with the hardware-backed Android Keystore.</item>
+    </string-array>
+
+    <string name="about_permissions_title">Permissions Used</string>
+    <string name="about_permission_music_title">Music &amp; Audio</string>
+    <string name="about_permission_music_description">To find and play your songs</string>
+    <string name="about_permission_notifications_title">Notifications</string>
+    <string name="about_permission_notifications_description">Optional. For playback controls</string>
+    <string name="about_permission_wifi_title">Nearby Wi-Fi Devices</string>
+    <string name="about_permission_wifi_description">Optional. Finds your CassetteCat player</string>
+    <string name="about_permission_local_network_title">Local Network</string>
+    <string name="about_permission_local_network_description">Optional. Connects to your computer, home server and Listening Rooms</string>
+    <string name="about_permission_bluetooth_title">Bluetooth</string>
+    <string name="about_permission_bluetooth_description">Optional. Only shows your speaker’s name</string>
+
+    <string name="about_feedback_title">Feedback &amp; Open Source</string>
+    <string name="about_feedback_body">Free and open source (GNU GPL v3.0). Report bugs or suggest features on GitHub.</string>
+    <string name="about_website">Official Website</string>
+    <string name="about_privacy_policy">Privacy Policy</string>
+    <string name="about_terms">Terms of Service</string>
+    <string name="about_github">GitHub Issues &amp; Source Code</string>
+    <string name="about_discord">Discord Community</string>
+    <string name="discord_invite_title">Join us on Discord</string>
+    <string name="discord_invite_detail">Get help, share ideas and talk to other listeners.</string>
+    <string name="discord_invite_join">Join the server</string>
+
+    <!-- Credits -->
+    <string name="credits_title">Credits &amp; Attribution</string>
+    <string name="credits_brand_prefix" translatable="false">Cassette</string>
+    <string name="credits_brand_accent" translatable="false">Cat</string>
+    <string name="credits_version">v%1$s</string>
+    <string name="credits_intro">An open-source music player for the songs you own.</string>
+
+    <string name="credits_services_section">SERVICES &amp; DATA</string>
+    <string name="credits_lrclib" translatable="false">LRCLIB</string>
+    <string name="credits_lrclib_description">Lyrics (lrclib.net)</string>
+    <string name="credits_deezer" translatable="false">Deezer</string>
+    <string name="credits_deezer_description">Artist photos and album covers (deezer.com)</string>
+    <string name="credits_itunes" translatable="false">Apple iTunes Search API</string>
+    <string name="credits_itunes_description">Album covers (itunes.apple.com)</string>
+    <string name="credits_audiodb" translatable="false">TheAudioDB</string>
+    <string name="credits_audiodb_description">Artist photos and bios (theaudiodb.com)</string>
+    <string name="credits_radio_browser" translatable="false">Radio Browser</string>
+    <string name="credits_radio_browser_description">Radio stations (radio-browser.info)</string>
+    <string name="credits_wikipedia" translatable="false">Wikipedia &amp; Wikimedia</string>
+    <string name="credits_wikipedia_description">Artist and album info (CC BY-SA 4.0)</string>
+    <string name="credits_musicbrainz" translatable="false">MusicBrainz</string>
+    <string name="credits_musicbrainz_description">Song and album details</string>
+    <string name="credits_cover_art_archive" translatable="false">Cover Art Archive</string>
+    <string name="credits_cover_art_archive_description">Album covers (Internet Archive &amp; MusicBrainz)</string>
+    <string name="credits_listenbrainz" translatable="false">ListenBrainz</string>
+    <string name="credits_listenbrainz_description">Scrobbling and listening data (CC0)</string>
+    <string name="credits_librefm" translatable="false">Libre.fm</string>
+    <string name="credits_librefm_description">Scrobbling (GNU FM)</string>
+    <string name="credits_lastfm" translatable="false">Last.fm</string>
+    <string name="credits_lastfm_description">Scrobbling</string>
+    <string name="credits_subsonic" translatable="false">Subsonic API</string>
+    <string name="credits_subsonic_description">Navidrome, gonic and other servers</string>
+    <string name="credits_jellyfin" translatable="false">Jellyfin API</string>
+    <string name="credits_jellyfin_description">Media server</string>
+    <string name="credits_github" translatable="false">GitHub</string>
+    <string name="credits_github_description">App updates (github.com)</string>
+
+    <string name="credits_audio_section">CORE AUDIO &amp; ARCHITECTURE</string>
+    <string name="credits_autoeq" translatable="false">AutoEq</string>
+    <string name="credits_autoeq_description">Headphone corrections by Jaakko Pasanen</string>
+    <string name="credits_media3" translatable="false">AndroidX Media3 (ExoPlayer)</string>
+    <string name="credits_media3_description">Playback and downloads</string>
+    <string name="credits_audiofx" translatable="false">Android AudioFX</string>
+    <string name="credits_audiofx_description">Equalizer and bass boost</string>
+    <string name="credits_kotlinx" translatable="false">KotlinX Coroutines &amp; Serialization</string>
+    <string name="credits_kotlinx_description">Coroutines and JSON</string>
+    <string name="credits_datastore" translatable="false">Jetpack DataStore</string>
+    <string name="credits_datastore_description">Saved settings</string>
+    <string name="credits_okhttp" translatable="false">OkHttp</string>
+    <string name="credits_okhttp_description">Network requests</string>
+
+    <string name="credits_design_section">DESIGN &amp; TYPOGRAPHY</string>
+    <string name="credits_lucide" translatable="false">Lucide Icons</string>
+    <string name="credits_lucide_description">Icons (lucide.dev, ISC License)</string>
+    <string name="credits_simple_icons" translatable="false">Simple Icons</string>
+    <string name="credits_simple_icons_description">Brand icons (simpleicons.org, CC0 1.0)</string>
+    <string name="credits_ibm_plex" translatable="false">IBM Plex (Sans &amp; Mono)</string>
+    <string name="credits_ibm_plex_description">By Mike Abbink and Bold Monday for IBM (OFL 1.1)</string>
+    <string name="credits_space_grotesk" translatable="false">Space Grotesk</string>
+    <string name="credits_space_grotesk_description">By Florian Karsten (OFL 1.1)</string>
+    <string name="credits_compose" translatable="false">Jetpack Compose &amp; Material 3</string>
+    <string name="credits_compose_description">User interface</string>
+
+    <string name="credits_license_section">OPEN SOURCE LICENSE</string>
+    <string name="credits_gpl" translatable="false">GNU General Public License v3.0</string>
+    <string name="credits_gpl_description">View source code and contribute on GitHub</string>
+
+    <string name="credits_easter_egg_title">(=^･ω･^=) Cassette Cat Lounge</string>
+    <string name="credits_easter_egg_message">You found the Cassette Cat Lounge. Tap a cat to make it purr.</string>
+    <string name="credits_easter_egg_cat_description">CassetteCat</string>
+    <string name="credits_easter_egg_footer">Made for audiophiles and tape deck people.</string>
+    <string name="credits_easter_egg_close">Purr &amp; Close</string>
+</resources>

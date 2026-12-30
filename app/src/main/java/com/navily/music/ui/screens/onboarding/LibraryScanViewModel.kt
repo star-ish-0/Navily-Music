@@ -1,0 +1,59 @@
+package com.navily.music.ui.screens.onboarding
+
+import android.app.Application
+import android.net.Uri
+import android.widget.Toast
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.navily.music.R
+import com.navily.music.data.library.FolderFilterConfig
+import com.navily.music.data.library.FolderFilterMode
+import com.navily.music.data.library.LibraryFolderRepository
+import com.navily.music.data.library.resolveFolderPath
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class LibraryScanViewModel(app: Application) : AndroidViewModel(app) {
+    private val repository = LibraryFolderRepository(app)
+
+    val config: StateFlow<FolderFilterConfig> =
+        repository.folderFilterConfig.stateIn(viewModelScope, SharingStarted.Eagerly, FolderFilterConfig())
+
+    fun setMode(mode: FolderFilterMode) = update { it.copy(mode = mode) }
+
+    fun addFolder(treeUri: Uri) {
+        val path = resolveFolderPath(getApplication(), treeUri)
+        if (path == null) {
+            Toast.makeText(getApplication(), R.string.scan_folder_unsupported, Toast.LENGTH_LONG).show()
+            return
+        }
+        update { it.copy(folders = it.folders + path) }
+    }
+
+    fun removeFolder(path: String) = update { it.copy(folders = it.folders - path) }
+
+    private fun update(change: (FolderFilterConfig) -> FolderFilterConfig) {
+        viewModelScope.launch { withContext(NonCancellable) { repository.updateFolderFilter(change) } }
+    }
+
+    fun finish(onSaved: () -> Unit) {
+        viewModelScope.launch {
+            // Waits for the folders picked just before.
+            repository.updateFolderFilter { it }
+            val saved = repository.folderFilterConfig.first()
+            if (saved.mode != FolderFilterMode.WHITELIST || saved.folders.isNotEmpty()) onSaved()
+        }
+    }
+
+    fun skip(onSkipped: () -> Unit) {
+        viewModelScope.launch {
+            repository.setFolderFilter(FolderFilterConfig())
+            onSkipped()
+        }
+    }
+}

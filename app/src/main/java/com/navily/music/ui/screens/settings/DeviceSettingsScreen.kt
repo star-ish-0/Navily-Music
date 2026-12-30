@@ -1,0 +1,241 @@
+package com.navily.music.ui.screens.settings
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.navily.music.ui.components.AppDialog
+import com.navily.music.ui.components.PillStyle
+import com.navily.music.R as AppR
+import com.navily.music.data.device.DeviceConnectionType
+import com.navily.music.data.device.DevicePairingState
+import com.navily.music.ui.components.PageHeader
+import com.navily.music.ui.screens.onboarding.PairingViewModel
+import com.navily.music.ui.util.hapticToggle
+import com.navily.music.ui.util.tapScale
+
+@Composable
+fun DeviceSettingsScreen(
+    pairingViewModel: PairingViewModel,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    listBottomPadding: Dp = 0.dp
+) {
+    val pairingState by pairingViewModel.pairingState.collectAsStateWithLifecycle()
+    val connectedDevice = (pairingState as? DevicePairingState.Connected)?.device
+    val connectionType = connectedDevice?.connectionType ?: DeviceConnectionType.STATION
+    var wifiModeIsSoftAp by remember(connectionType) { mutableStateOf(connectionType == DeviceConnectionType.SOFT_AP) }
+    var nameInput by remember { mutableStateOf(connectedDevice?.name ?: "") }
+    var showResetConfirm by remember { mutableStateOf(false) }
+    var showRestartConfirm by remember { mutableStateOf(false) }
+    var statusMessage by remember { mutableStateOf<String?>(null) }
+
+    val renamedMessage = stringResource(AppR.string.device_settings_renamed, nameInput)
+    val renameFailedMessage = stringResource(AppR.string.device_settings_rename_failed)
+    val wifiChangedMessage = stringResource(AppR.string.device_settings_wifi_changed)
+    val wifiChangeFailedMessage = stringResource(AppR.string.device_settings_wifi_change_failed)
+    val rescanStartedMessage = stringResource(AppR.string.device_settings_rescan_started)
+    val rescanFailedMessage = stringResource(AppR.string.device_settings_rescan_failed)
+    val timeUpdatedMessage = stringResource(AppR.string.device_settings_time_updated)
+    val timeUpdateFailedMessage = stringResource(AppR.string.device_settings_time_update_failed)
+    val restartingMessage = stringResource(AppR.string.device_settings_restarting)
+    val restartFailedMessage = stringResource(AppR.string.device_settings_restart_failed)
+    val resetMessage = stringResource(AppR.string.device_settings_reset_done)
+    val resetFailedMessage = stringResource(AppR.string.device_settings_reset_failed)
+
+    Column(modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        PageHeader(stringResource(AppR.string.pairing_device_settings_title), onBack)
+
+        SettingsSection(title = stringResource(AppR.string.device_settings_name_section)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedTextField(
+                    value = nameInput,
+                    onValueChange = { nameInput = it },
+                    modifier = Modifier.weight(1f),
+                    singleLine = true
+                )
+                Spacer(Modifier.width(12.dp))
+                TextButton(enabled = nameInput.isNotBlank(), onClick = {
+                    pairingViewModel.renameDevice(nameInput) { ok ->
+                        statusMessage = if (ok) renamedMessage else renameFailedMessage
+                    }
+                }) { Text(stringResource(AppR.string.action_save)) }
+            }
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        SettingsSection(title = stringResource(AppR.string.device_settings_wifi_section)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(AppR.string.pairing_direct_hotspot_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(AppR.string.device_settings_hotspot_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = wifiModeIsSoftAp,
+                    onCheckedChange = hapticToggle { enabled ->
+                        val mode = if (enabled) "softap" else "station"
+                        pairingViewModel.setWifiMode(mode) { ok ->
+                            if (ok) wifiModeIsSoftAp = enabled
+                            statusMessage = if (ok) wifiChangedMessage else wifiChangeFailedMessage
+                        }
+                    },
+                    colors = appSwitchColors()
+                )
+            }
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        SettingsSection(title = stringResource(AppR.string.device_settings_maintenance_section)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().tapScale { showRestartConfirm = true }.padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(AppR.string.device_settings_restart_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(AppR.string.device_settings_restart_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            SettingsDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth().tapScale {
+                    pairingViewModel.rescanLibrary { ok ->
+                        statusMessage = if (ok) rescanStartedMessage else rescanFailedMessage
+                    }
+                }.padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(AppR.string.device_settings_rescan_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(AppR.string.device_settings_rescan_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            SettingsDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth().tapScale {
+                    pairingViewModel.syncDeviceTime { ok ->
+                        statusMessage = if (ok) timeUpdatedMessage else timeUpdateFailedMessage
+                    }
+                }.padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(AppR.string.device_settings_sync_time_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(AppR.string.device_settings_sync_time_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        SettingsSection(title = stringResource(AppR.string.device_settings_danger_section)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().tapScale { showResetConfirm = true }.padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(AppR.string.device_settings_factory_reset_title),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    Text(
+                        stringResource(AppR.string.device_settings_factory_reset_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        statusMessage?.let {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp)
+            )
+        }
+
+        Spacer(Modifier.height(listBottomPadding))
+    }
+
+    if (showRestartConfirm) {
+        AppDialog(
+            title = stringResource(AppR.string.device_settings_restart_confirm_title),
+            message = stringResource(AppR.string.device_settings_restart_confirm_message),
+            onDismiss = { showRestartConfirm = false },
+            dismissLabel = stringResource(AppR.string.action_cancel),
+            confirmLabel = stringResource(AppR.string.action_restart),
+            onConfirm = {
+                showRestartConfirm = false
+                pairingViewModel.restartDevice { ok ->
+                    statusMessage = if (ok) restartingMessage else restartFailedMessage
+                }
+            }
+        )
+    }
+
+    if (showResetConfirm) {
+        AppDialog(
+            title = stringResource(AppR.string.device_settings_reset_confirm_title),
+            message = stringResource(AppR.string.device_settings_reset_confirm_message),
+            onDismiss = { showResetConfirm = false },
+            dismissLabel = stringResource(AppR.string.action_cancel),
+            confirmLabel = stringResource(AppR.string.action_reset),
+            confirmStyle = PillStyle.DESTRUCTIVE,
+            onConfirm = {
+                showResetConfirm = false
+                pairingViewModel.factoryReset { ok ->
+                    statusMessage = if (ok) resetMessage else resetFailedMessage
+                }
+            }
+        )
+    }
+}

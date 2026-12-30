@@ -1,0 +1,99 @@
+package com.navily.music.data.device
+
+import android.content.Context
+import android.content.IntentFilter
+import androidx.mediarouter.media.MediaRouteDescriptor
+import androidx.mediarouter.media.MediaRouteProvider
+import androidx.mediarouter.media.MediaRouteProviderDescriptor
+import androidx.mediarouter.media.MediaRouteProviderService
+import androidx.mediarouter.media.MediaRouteSelector
+import androidx.mediarouter.media.MediaRouter
+import androidx.mediarouter.media.MediaRouterParams
+import com.navily.music.R
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+const val DESKTOP_ROUTE_CATEGORY = "com.navily.music.CATEGORY_DESKTOP"
+private const val DESKTOP_ROUTE_ID = "desktop"
+
+/** Never selects the route itself: a session opened on its own route gets no reply and stays pending. */
+fun listDesktopInOutputSwitcher(context: Context) {
+    val router = MediaRouter.getInstance(context)
+    router.setRouterParams(MediaRouterParams.Builder().setOutputSwitcherEnabled(true).setTransferToLocalEnabled(true).build())
+    val selector = MediaRouteSelector.Builder().addControlCategory(DESKTOP_ROUTE_CATEGORY).build()
+    val desktop = DesktopRemoteRepository.getInstance(context)
+    router.addCallback(selector, object : MediaRouter.Callback() {}, MediaRouter.CALLBACK_FLAG_REQUEST_DISCOVERY)
+    MainScope().launch {
+        combine(desktop.state.map { it.controlling }, desktop.transferRequest) { controlling, pending ->
+            pending == null && !controlling
+        }.collect { backOnPhone ->
+            if (backOnPhone && router.selectedRoute.matchesSelector(selector)) router.unselect(MediaRouter.UNSELECT_REASON_STOPPED)
+        }
+    }
+}
+
+class DesktopRouteProviderService : MediaRouteProviderService() {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    override fun onCreateMediaRouteProvider(): MediaRouteProvider = DesktopRouteProvider(this, scope)
+
+    override fun onDestroy() {
+        scope.cancel()
+        super.onDestroy()
+    }
+}
+
+private class DesktopRouteProvider(context: Context, scope: CoroutineScope) : MediaRouteProvider(context) {
+    private val desktop = DesktopRemoteRepository.getInstance(context)
+    private val fallbackName = context.getString(R.string.desktop_remote_your_computer)
+
+    // Re-selecting opens a new session before the old one closes.
+    private var selections = 0
+
+    init {
+        scope.launch {
+            combine(desktop.state, desktop.status) { state, status ->
+                val address = state.address ?: return@combine null
+                if (state.offlineBlackout) return@combine null
+                MediaRouteDescriptor.Builder(DESKTOP_ROUTE_ID, state.name ?: fallbackName)
+                    .setDescription(address.host)
+                    .setDeviceType(MediaRouter.RouteInfo.DEVICE_TYPE_COMPUTER)
+                    .addControlFilter(IntentFilter().apply { addCategory(DESKTOP_ROUTE_CATEGORY) })
+                    .setPlaybackType(MediaRouter.RouteInfo.PLAYBACK_TYPE_REMOTE)
+                    .setVolumeHandling(MediaRouter.RouteInfo.PLAYBACK_VOLUME_VARIABLE)
+                    .setVolumeMax(100)
+                    .setVolume(status?.volumePercent ?: 0)
+                    .setVisibilityRestricted(setOf(context.packageName))
+                    .build()
+            }.collect { route ->
+                descriptor = MediaRouteProviderDescriptor.Builder().apply { route?.let(::addRoute) }.build()
+            }
+        }
+    }
+
+    override fun onCreateRouteController(routeId: String): RouteController? =
+        if (routeId == DESKTOP_ROUTE_ID) DesktopRouteController() else null
+
+    private inner class DesktopRouteController : RouteController() {
+        override fun onSelect() {
+            if (selections++ == 0) desktop.requestTransfer(toDesktop = true)
+        }
+
+        override fun onUnselect(reason: Int) {
+            selections = (selections - 1).coerceAtLeast(0)
+            // A disconnect leaves the computer playing.
+            if (selections == 0 && reason != MediaRouter.UNSELECT_REASON_DISCONNECTED) desktop.requestTransfer(toDesktop = false)
+        }
+
+        override fun onSetVolume(volume: Int) = desktop.setVolume(volume.coerceIn(0, 100))
+
+        override fun onUpdateVolume(delta: Int) =
+            desktop.setVolume(((desktop.status.value?.volumePercent ?: 0) + delta).coerceIn(0, 100))
+    }
+}
