@@ -109,7 +109,7 @@ import com.navily.music.ui.components.MiniPlayerRow
 import com.navily.music.ui.components.loadSongArtwork
 import com.navily.music.ui.components.rememberLocalNetworkAccess
 import com.navily.music.ui.playback.PlaybackViewModel
-import com.navily.music.ui.screens.home.HomeScreen
+import com.navily.music.ui.screens.home.LumaHomeScreen
 import com.navily.music.ui.screens.library.AlbumDetailScreen
 import com.navily.music.ui.screens.library.ArtistDetailScreen
 import com.navily.music.ui.screens.library.ComputerLibraryScreen
@@ -732,20 +732,21 @@ fun MainShell(
                     predictivePopExitTransition = { mechanicalPopExit() }
                 ) {
                     composable(MainRoute.HOME) {
-                        HomeScreen(
-                            playbackViewModel = playbackViewModel,
-                            libraryViewModel = libraryViewModel,
-                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                        val libraryState by libraryViewModel.uiState.collectAsStateWithLifecycle()
+                        val songs = (libraryState as? LibraryUiState.Loaded)?.songs.orEmpty()
+                        LumaHomeScreen(
+                            songs = songs,
                             onNavigateToLibrary = { navigateToTab(MainRoute.LIBRARY) },
                             onNavigateToArtist = { artist -> navController.navigate(MainRoute.artistDetail(artist)) },
-                            onNavigateToDriveMode = { navController.navigate(MainRoute.DRIVE_MODE) },
-                            onNavigateToScanFolders = { navController.navigate(MainRoute.MANAGE_SCAN_FOLDERS) },
-                            onSaveRewindPlaylist = { name, songIds ->
-                                playlistViewModel.create(name, songIds) { playlist -> navController.navigate(MainRoute.playlistDetail(playlist.id)) }
+                            onPlaySong = { song ->
+                                playbackViewModel.play(
+                                    songs = listOf(song),
+                                    startIndex = 0,
+                                    onFirstPlay = { scope.launch { scaffoldState.bottomSheetState.expand() } }
+                                )
                             },
-                            openRewind = rewindOnHome,
-                            onRewindOpened = { rewindOnHome = null },
-                            listBottomPadding = contentPadding.calculateBottomPadding()
+                            onPlayAlbum = { albumId -> navController.navigate(MainRoute.albumDetail(albumId)) },
+                            modifier = Modifier.fillMaxSize()
                         )
                     }
                     composable(MainRoute.LIBRARY) {
