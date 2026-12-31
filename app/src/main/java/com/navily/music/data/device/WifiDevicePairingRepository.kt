@@ -28,7 +28,7 @@ import com.navily.music.R
 
 private const val SOFT_AP_HOST = "192.168.4.1"
 private const val SOFT_AP_PORT = 80
-private const val SOFT_AP_SSID_PREFIX = "CassetteCat"
+private const val SOFT_AP_SSID_PREFIX = "NavilyMusic"
 
 class WifiDevicePairingRepository(private val context: Context) {
     private val nsdManager = context.getSystemService(Context.NSD_SERVICE) as? NsdManager
@@ -217,7 +217,7 @@ class WifiDevicePairingRepository(private val context: Context) {
                     resolvedInfo?.let { info ->
                         val host = info.host?.hostAddress ?: return@let
                         val port = info.port
-                        val name = info.serviceName ?: "CassetteCat Player"
+                        val name = info.serviceName ?: "NavilyMusic Player"
                         val device = DiscoveredDevice(
                             name = name,
                             host = host,

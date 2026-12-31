@@ -183,7 +183,7 @@ class JellyfinApiClient(serverUrl: String, private val deviceId: String) {
 
     private fun authorizationHeader(accessToken: String?): String {
         val tokenPart = accessToken?.let { ", Token=\"$it\"" }.orEmpty()
-        return "MediaBrowser Client=\"CassetteCat\", Device=\"Android\", DeviceId=\"$deviceId\", Version=\"${BuildConfig.VERSION_NAME}\"$tokenPart"
+        return "MediaBrowser Client=\"NavilyMusic\", Device=\"Android\", DeviceId=\"$deviceId\", Version=\"${BuildConfig.VERSION_NAME}\"$tokenPart"
     }
 
     private companion object {

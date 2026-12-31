@@ -20,7 +20,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.navily.music.R
-import com.navily.music.ui.theme.CassetteCatTheme
+import com.navily.music.ui.theme.NavilyMusicTheme
 import com.navily.music.ui.util.hapticClick
 
 @Composable
@@ -69,7 +69,7 @@ fun WelcomeScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun WelcomeScreenPreview() {
-    CassetteCatTheme {
+    NavilyMusicTheme {
         WelcomeScreen(onGetStarted = {})
     }
 }

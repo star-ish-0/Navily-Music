@@ -273,7 +273,7 @@ private val SHARED_THEMES = mapOf(
     AppTheme.SYSTEM to "system", AppTheme.PURE_BLACK to "black", AppTheme.DARK to "dark", AppTheme.LIGHT to "light"
 )
 private val SHARED_ACCENTS = mapOf(
-    ThemeAccent.RECORD_RED to "recordRed", ThemeAccent.CASSETTE_AMBER to "amber", ThemeAccent.ELECTRIC_CYAN to "cyan",
+    ThemeAccent.LUMA_BLUE to "lumaBlue", ThemeAccent.RECORD_RED to "recordRed", ThemeAccent.CASSETTE_AMBER to "amber", ThemeAccent.ELECTRIC_CYAN to "cyan",
     ThemeAccent.NEON_EMERALD to "emerald", ThemeAccent.TAPE_MAGENTA to "magenta", ThemeAccent.MONOCHROME_SILVER to "silver",
     ThemeAccent.CUSTOM to "custom"
 )

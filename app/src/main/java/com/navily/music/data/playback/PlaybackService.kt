@@ -102,7 +102,7 @@ import com.navily.music.data.library.FavoritesRepository
 import com.navily.music.data.library.SongMetadataOverridesRepository
 import com.navily.music.data.stats.ListeningStatsRepository
 import com.navily.music.data.settings.AppPreferencesRepository
-import com.navily.music.ui.widget.CassetteWidgetProvider
+import com.navily.music.ui.widget.NavilyWidgetProvider
 import com.navily.music.ui.widget.PlaybackTileService
 import com.navily.music.data.streaming.blackoutActive
 import com.navily.music.data.streaming.decodeSampledBitmap
@@ -264,7 +264,7 @@ class PlaybackService : MediaLibraryService() {
 
     override fun onCreate() {
         super.onCreate()
-        CassetteWidgetProvider.onWidgetsAdded = { mediaSession?.player?.let(::syncWidgetState) }
+        NavilyWidgetProvider.onWidgetsAdded = { mediaSession?.player?.let(::syncWidgetState) }
         favoritesRepository = FavoritesRepository(this)
         libraryTree = MediaLibraryTree(this)
 
@@ -626,7 +626,7 @@ class PlaybackService : MediaLibraryService() {
             val player = DesktopSessionPlayer(this, desktop) { commands.tryEmit(Unit) }
             // Nothing plays on the phone, so some phones suspend the app once locked.
             val wakeLock = getSystemService(PowerManager::class.java)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CassetteCat:desktopRemote")
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "NavilyMusic:desktopRemote")
                 .apply { setReferenceCounted(false) }
             val session = MediaSession.Builder(this, player)
                 .setId(DESKTOP_SESSION_ID)
@@ -760,7 +760,7 @@ class PlaybackService : MediaLibraryService() {
     override fun onDestroy() {
         SleepTimer.detach()
         listenTracker.finish(System.currentTimeMillis())
-        CassetteWidgetProvider.onWidgetsAdded = null
+        NavilyWidgetProvider.onWidgetsAdded = null
         cancelFlipTimeout()
         shakeDetector?.stop()
         flipDetector?.stop()
@@ -1141,23 +1141,23 @@ class PlaybackService : MediaLibraryService() {
         val generation = SystemClock.elapsedRealtimeNanos()
         syncWidgetJob?.cancel()
         syncWidgetJob = serviceScope.launch(Dispatchers.Default) {
-            val hasWidgets = CassetteWidgetProvider.hasActiveWidgets(this@PlaybackService)
+            val hasWidgets = NavilyWidgetProvider.hasActiveWidgets(this@PlaybackService)
             val artBitmap = if (hasWidgets) {
                 artworkData?.let { data ->
                     runCatching {
-                        decodeSampledBitmap(data, maxDimension = CassetteWidgetProvider.COVER_SIZE)
-                            ?.scale(CassetteWidgetProvider.COVER_SIZE, CassetteWidgetProvider.COVER_SIZE)
+                        decodeSampledBitmap(data, maxDimension = NavilyWidgetProvider.COVER_SIZE)
+                            ?.scale(NavilyWidgetProvider.COVER_SIZE, NavilyWidgetProvider.COVER_SIZE)
                     }.getOrNull()
                 } ?: resolveArtworkBitmap(this@PlaybackService, artworkUri, artist, album)
-                    ?.scale(CassetteWidgetProvider.COVER_SIZE, CassetteWidgetProvider.COVER_SIZE)
+                    ?.scale(NavilyWidgetProvider.COVER_SIZE, NavilyWidgetProvider.COVER_SIZE)
             } else null
 
             if (hasWidgets) {
                 runCatching {
-                    CassetteWidgetProvider.updateAllWidgets(
+                    NavilyWidgetProvider.updateAllWidgets(
                         this@PlaybackService,
                         generation,
-                        CassetteWidgetProvider.WidgetState(
+                        NavilyWidgetProvider.WidgetState(
                             title = title,
                             artist = artist,
                             isPlaying = isPlaying,

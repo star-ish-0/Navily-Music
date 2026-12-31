@@ -185,7 +185,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import com.navily.music.ui.util.LocalPlayingSong
 import com.navily.music.ui.util.PlayingSong
-import com.navily.music.ui.theme.CassetteCatTheme
+import com.navily.music.ui.theme.NavilyMusicTheme
 import com.navily.music.ui.theme.dominantArtworkAccent
 import com.navily.music.ui.util.DISCORD_INVITE_URL
 import com.navily.music.ui.util.openLink
@@ -613,7 +613,7 @@ fun MainShell(
 
     val backSteps = remember { AppBackSteps() }
 
-    CassetteCatTheme(
+    NavilyMusicTheme(
         accent = if (artworkAccent != null) ThemeAccent.CUSTOM else preferences.themeAccent,
         customAccentColor = artworkAccent ?: preferences.customAccentColor,
         appTheme = preferences.shownTheme(isSystemInDarkTheme()),

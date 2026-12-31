@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import okhttp3.Request
 
-private const val RELEASES_URL = "https://api.github.com/repos/samyyy2311/CassetteCat/releases/latest"
+private const val RELEASES_URL = "https://api.github.com/repos/samyyy2311/NavilyMusic/releases/latest"
 private const val DAY_MS = 24 * 60 * 60 * 1000L
 
 private val Context.updateDataStore by preferencesDataStore(name = "updates", corruptionHandler = resetWhenDamaged)

@@ -26,7 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.R
 import com.navily.music.R as AppR
-import com.navily.music.ui.theme.CassetteCatTheme
+import com.navily.music.ui.theme.NavilyMusicTheme
 import com.navily.music.ui.util.hapticClick
 
 @Composable
@@ -98,7 +98,7 @@ private fun PermissionCard(iconRes: Int, title: String, description: String) {
 @Preview(showBackground = true)
 @Composable
 private fun PermissionsScreenPreview() {
-    CassetteCatTheme {
+    NavilyMusicTheme {
         PermissionsScreen(onContinue = {})
     }
 }

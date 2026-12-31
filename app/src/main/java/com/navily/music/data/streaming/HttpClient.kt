@@ -54,7 +54,7 @@ val sharedHttpClient: OkHttpClient = OkHttpClient.Builder()
     .addInterceptor(ServerAddresses.Rewriter)
     .addInterceptor { chain ->
         val request = chain.request().newBuilder()
-            .header("User-Agent", "CassetteCat/${BuildConfig.VERSION_NAME} (https://github.com/samyyy2311/CassetteCat)")
+            .header("User-Agent", "NavilyMusic/${BuildConfig.VERSION_NAME} (https://github.com/samyyy2311/NavilyMusic)")
             .build()
         chain.proceed(request)
     }

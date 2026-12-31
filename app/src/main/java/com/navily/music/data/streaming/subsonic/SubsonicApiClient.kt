@@ -148,7 +148,7 @@ class SubsonicApiClient(serverUrl: String, private val signIn: SubsonicSignIn) {
 
     companion object {
         private const val API_VERSION = "1.16.1"
-        private val modelName = "CassetteCat Android (${android.os.Build.MODEL})"
+        private val modelName = "NavilyMusic Android (${android.os.Build.MODEL})"
 
         // Saved queues record this as their owner, with a per-install mark so two same-model phones differ.
         @Volatile
@@ -159,7 +159,7 @@ class SubsonicApiClient(serverUrl: String, private val signIn: SubsonicSignIn) {
             val file = File(context.filesDir, "install_mark")
             val mark = file.takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
                 ?: UUID.randomUUID().toString().take(4).also { file.writeText(it) }
-            clientName = "CassetteCat Android (${android.os.Build.MODEL} \u00B7 $mark)"
+            clientName = "NavilyMusic Android (${android.os.Build.MODEL} \u00B7 $mark)"
         }
 
         fun isThisInstall(name: String?) = name == clientName || name == modelName

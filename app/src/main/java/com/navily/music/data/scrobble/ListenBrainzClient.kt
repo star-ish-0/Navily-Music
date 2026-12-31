@@ -205,7 +205,7 @@ class ListenBrainzClient {
                         artistName = song.artist,
                         trackName = song.title,
                         releaseName = song.album.ifBlank { null },
-                        additionalInfo = AdditionalInfo("CassetteCat Android", BuildConfig.VERSION_NAME)
+                        additionalInfo = AdditionalInfo("NavilyMusic Android", BuildConfig.VERSION_NAME)
                     )
                 )
             )

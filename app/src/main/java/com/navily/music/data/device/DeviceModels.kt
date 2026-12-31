@@ -6,7 +6,7 @@ enum class DeviceConnectionType { SOFT_AP, STATION }
 
 @Serializable
 data class CompanionStatus(
-    val deviceName: String = "CassetteCat Player",
+    val deviceName: String = "NavilyMusic Player",
     val firmwareVersion: String = "1.0.0",
     val batteryPercentage: Int? = null,
     val isCharging: Boolean = false,

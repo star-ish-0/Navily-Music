@@ -49,7 +49,7 @@ private object OnboardingRoute {
 }
 
 @Composable
-fun CassetteCatNavHost(
+fun NavilyMusicNavHost(
     onboardingCompleted: Boolean,
     shortcutAction: String? = null,
     shortcutQuery: String? = null,

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">CassetteCat</string>
+    <string name="app_name" translatable="false">Navily Music</string>
     <string name="download_channel_name">Downloads</string>
     <string name="notification_channel_rewind">Rewind</string>
     <string name="notification_channel_rewind_description">When the month’s or the year’s Rewind is ready</string>
@@ -9,7 +9,7 @@
     <string name="notification_rewind_title">Your %1$s Rewind is ready</string>
     <string name="notification_weekly_title">Your week in music</string>
     <string name="notification_channel_updates">App updates</string>
-    <string name="notification_channel_updates_description">When a new version of CassetteCat is out</string>
+    <string name="notification_channel_updates_description">When a new version of Navily Music is out</string>
     <string name="notification_channel_room_description">When someone joins a room you’re hosting</string>
     <string name="notification_room_joined">Someone joined your Listening Room</string>
     <plurals name="notification_weekly_text">
@@ -30,7 +30,7 @@
     <string name="notification_most_played">Most played: %1$s by %2$s</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_notifications_description">Rewind, recap, downloads and rooms</string>
-    <string name="settings_notifications_off">Off for CassetteCat</string>
+    <string name="settings_notifications_off">Off for Navily Music</string>
     <string name="widget_description">The current song, with play, pause and skip</string>
     <string name="widget_not_playing">Not playing</string>
     <string name="widget_previous">Previous</string>
@@ -112,7 +112,7 @@
     <string name="action_download">Download</string>
 
     <string name="whats_new_title">What’s New</string>
-    <string name="whats_new_version">CassetteCat %1$s</string>
+    <string name="whats_new_version">Navily Music %1$s</string>
 
     <string name="onboarding_welcome_headline">Make your library feel like yours.</string>
     <string name="onboarding_welcome_body">Your music, without a subscription.</string>
@@ -120,7 +120,7 @@
     <string name="onboarding_private_body">• Your listening record stays on this phone\n• Covers, lyrics and artist details are looked up online\n• You can turn that off during setup</string>
     <string name="onboarding_setup_library">Set up my library</string>
 
-    <string name="onboarding_permissions_title">Let CassetteCat find your music</string>
+    <string name="onboarding_permissions_title">Let Navily Music find your music</string>
     <string name="onboarding_permissions_body">Only what’s needed to play your music.</string>
     <string name="onboarding_permission_music_title">Music and audio</string>
     <string name="onboarding_permission_music_description">To find and play songs on this phone</string>
@@ -150,7 +150,7 @@
     <string name="onboarding_restore_title">Coming from another phone?</string>
     <string name="onboarding_restore_subtitle">Bring your playlists, likes and settings from a backup.</string>
     <string name="onboarding_restore_choose">Choose backup file</string>
-    <string name="onboarding_restore_failed">Restore failed: the file may not be a valid CassetteCat backup.</string>
+    <string name="onboarding_restore_failed">Restore failed: the file may not be a valid Navily Music backup.</string>
     <string name="onboarding_accent_label">Accent</string>
     <string name="onboarding_typography_title">Font</string>
     <string name="onboarding_start_screen_title">Start screen</string>
@@ -160,7 +160,7 @@
     <string name="onboarding_flip_pause_title">Flip to pause</string>
     <string name="onboarding_wave_skip_title">Wave to skip</string>
 
-    <string name="pairing_player_title">CassetteCat Player</string>
+    <string name="pairing_player_title">Navily Music Player</string>
     <string name="pairing_companion_label">Companion Hardware Sync</string>
     <string name="pairing_companion_description">Pair and monitor your standalone ESP32 audio player device.</string>
     <string name="pairing_connection_mode">CONNECTION MODE</string>
@@ -169,7 +169,7 @@
     <string name="pairing_local_network_title">Local Network (mDNS)</string>
     <string name="pairing_local_network_subtitle">Discover player connected to the same home Wi-Fi router</string>
     <string name="pairing_discovery">DISCOVERY</string>
-    <string name="pairing_searching_hotspot">Searching for CassetteCat hotspot…</string>
+    <string name="pairing_searching_hotspot">Searching for Navily Music hotspot…</string>
     <string name="pairing_searching_local">Looking for devices on local Wi-Fi…</string>
     <string name="pairing_power_hint">Make sure player is powered on</string>
     <string name="pairing_device_found">DEVICE FOUND</string>
@@ -247,7 +247,7 @@
     <string name="backup_restore_put_back">Restore failed. Your previous data was put back.</string>
     <string name="backup_restore_put_back_without_downloads">Restore failed. Your data was put back, but songs from your last server need downloading again.</string>
     <string name="backup_restore_not_put_back">Restore failed, and some of your data couldn’t be put back. Free up some space, then restore again.</string>
-    <string name="backup_restore_failed">Restore failed: the file may not be a valid CassetteCat backup.</string>
+    <string name="backup_restore_failed">Restore failed: the file may not be a valid Navily Music backup.</string>
     <string name="backup_listening_section">LISTENING RECORD</string>
     <string name="backup_export_csv_title">Export as CSV</string>
     <string name="backup_export_csv_subtitle">For spreadsheets</string>
@@ -289,8 +289,8 @@
     <string name="backup_computer_restore_title">Restore from Computer</string>
     <string name="backup_computer_restore_subtitle">Replaces what’s in the app now</string>
     <string name="backup_computer_done">Backed up to your computer.</string>
-    <string name="backup_computer_failed">Couldn’t reach your computer. Open CassetteCat on it and use the same Wi-Fi.</string>
-    <string name="backup_computer_restore_unavailable">Couldn’t get a backup. Open CassetteCat on your computer and check this phone has backed up to it.</string>
+    <string name="backup_computer_failed">Couldn’t reach your computer. Open Navily Music on it and use the same Wi-Fi.</string>
+    <string name="backup_computer_restore_unavailable">Couldn’t get a backup. Open Navily Music on your computer and check this phone has backed up to it.</string>
 
     <string name="server_connect_subsonic">Connect to Subsonic</string>
     <string name="server_connect_jellyfin">Connect to Jellyfin</string>
@@ -326,7 +326,7 @@
     <string name="server_app_key_description">Make a key in your server’s settings. The app never sees your password, and you can revoke the key any time.</string>
     <string name="server_away_no_answer">The away address didn’t answer. It’ll be tried when you’re away.</string>
     <string name="server_away_untrusted_title">Away address certificate not trusted</string>
-    <string name="server_away_untrusted_subtitle">CassetteCat can’t use %1$s until you trust its certificate.</string>
+    <string name="server_away_untrusted_subtitle">Navily Music can’t use %1$s until you trust its certificate.</string>
     <string name="server_trust">Trust</string>
     <string name="server_untrusted_certificate_title">Untrusted certificate</string>
     <string name="server_untrusted_certificate_message">This server’s certificate isn’t from a known authority, which is common for home servers. Continue only if this fingerprint is your server’s:\n\n%1$s</string>
@@ -360,10 +360,10 @@
     <string name="desktop_remote_code_changed">The code on %1$s has changed. Enter the new one from Settings, Phone Remote.</string>
     <string name="desktop_remote_waiting">Asking the computer…</string>
     <string name="desktop_remote_waiting_with_number">On %1$s, click Allow only if it shows %2$s</string>
-    <string name="desktop_remote_waiting_without_number">• On %1$s, click Allow\n• If it shows a number, click Deny\n• Update CassetteCat there to check it’s the right computer</string>
+    <string name="desktop_remote_waiting_without_number">• On %1$s, click Allow\n• If it shows a number, click Deny\n• Update Navily Music there to check it’s the right computer</string>
     <string name="desktop_remote_other_computer">That code doesn’t match this computer, so it wasn’t sent. If this keeps happening, another device on this Wi-Fi may be answering instead.</string>
     <string name="desktop_remote_unchecked_title">Connect without a check?</string>
-    <string name="desktop_remote_unchecked_message">• If the computer shows four more characters after a dash, cancel and type those too. They prove it’s your computer\n• If it doesn’t, update CassetteCat there, or connect anyway on a Wi-Fi you trust</string>
+    <string name="desktop_remote_unchecked_message">• If the computer shows four more characters after a dash, cancel and type those too. They prove it’s your computer\n• If it doesn’t, update Navily Music there, or connect anyway on a Wi-Fi you trust</string>
     <string name="desktop_remote_unchecked_confirm">Connect anyway</string>
     <string name="desktop_remote_wrong_code">That code doesn’t match the one on the computer.</string>
     <string name="desktop_remote_unreachable">Couldn’t reach the computer. Check the Wi-Fi, or wait a minute after several wrong codes.</string>
@@ -485,11 +485,11 @@
     <string name="auto_radio_favorites">Favorites</string>
     <string name="auto_top_stations">Top Stations</string>
     <string name="auto_no_radio_favorites">No favorite radio stations yet</string>
-    <string name="auto_finish_setup">Open CassetteCat on your phone to finish setup</string>
+    <string name="auto_finish_setup">Open Navily Music on your phone to finish setup</string>
     <string-array name="empty_state_cat_taps">
         <item>(=^･ω･^=) Meow!</item>
         <item>🐾 Purrrrr…</item>
-        <item>CassetteCat loves music 🎵</item>
+        <item>Navily Music loves music 🎵</item>
         <item>🎧 Turn up the tape deck!</item>
         <item>✨ Secret Cat Lounge unlocked!</item>
     </string-array>
@@ -497,7 +497,7 @@
         <item>(=^･ω･^=)</item>
         <item>Purr… 🐾</item>
         <item>Meow! 🐱</item>
-        <item>CassetteCat 🎵</item>
+        <item>Navily Music 🎵</item>
         <item>Hi friend! 🐾</item>
     </string-array>
     <string name="nav_home">Home</string>
@@ -521,7 +521,7 @@
         <item quantity="one">%d folder excluded</item>
         <item quantity="other">%d folders excluded</item>
     </plurals>
-    <string name="settings_player_name" translatable="false">CassetteCat Player</string>
+    <string name="settings_player_name" translatable="false">Navily Music Player</string>
     <string name="settings_player_description">Pair, sync music, and hardware telemetry</string>
 
     <string name="settings_customisation">Customisation</string>
@@ -555,7 +555,7 @@
     <string name="settings_privacy_data_section">Privacy &amp; Data</string>
     <string name="settings_clean_up_library">Clean Up Library</string>
     <string name="settings_clean_up_library_description">Fix tags and find duplicate songs</string>
-    <string name="settings_support_cassettecat">Support CassetteCat</string>
+    <string name="settings_support_cassettecat">Support Navily Music</string>
     <string name="settings_privacy_security">Privacy &amp; Security</string>
     <string name="settings_backup_restore">Backup &amp; Restore</string>
 
@@ -603,7 +603,7 @@
     <string name="settings_updates_available">Version %1$s available, tap to view</string>
     <string name="update_prompt_title">Update available</string>
     <string name="update_remind_later">Remind me later</string>
-    <string name="update_prompt_message">CassetteCat %1$s is ready. Your library, playlists and settings stay.</string>
+    <string name="update_prompt_message">Navily Music %1$s is ready. Your library, playlists and settings stay.</string>
     <string name="settings_updates_failed">Couldn’t check, tap to retry</string>
     <string name="connect_error_unknown_host">Couldn\'t find that server. Check the URL.</string>
     <string name="connect_error_unreachable">Couldn\'t reach the server. Check the URL and that it\'s running.</string>
@@ -997,7 +997,7 @@
     <string name="computer_library_search">Search songs, artists, albums</string>
     <string name="computer_library_empty">Your computer’s library is empty.</string>
     <string name="computer_library_no_match">No songs match your search.</string>
-    <string name="computer_library_needs_update">Update CassetteCat on your computer to browse its music from here.</string>
+    <string name="computer_library_needs_update">Update Navily Music on your computer to browse its music from here.</string>
     <string name="computer_library_play_here">Play on This Phone</string>
     <string name="computer_library_play_here_description">Stream it from your computer over Wi-Fi</string>
     <string name="computer_library_play_on_computer">Play on Computer</string>
@@ -1067,7 +1067,7 @@
     <string name="tag_editor_musicbrainz_unreachable">Couldn\'t reach MusicBrainz. Check your connection and try again.</string>
     <string name="tag_editor_musicbrainz_off">MusicBrainz is off. Turn it on in External Services.</string>
     <string name="tag_editor_heading">Edit Song Details</string>
-    <string name="tag_editor_description">Saved in CassetteCat for this song</string>
+    <string name="tag_editor_description">Saved in Navily Music for this song</string>
     <string name="tag_editor_description_batch">Only the fields you change are saved to each song</string>
     <string name="tag_editor_mixed">Mixed</string>
     <string name="library_edit_tags">Edit Tags</string>
@@ -1217,7 +1217,7 @@
         <item quantity="one">%1$d album couldn’t be loaded</item>
         <item quantity="other">%1$d albums couldn’t be loaded</item>
     </plurals>
-    <string name="library_no_access_title">CassetteCat can’t see your music</string>
+    <string name="library_no_access_title">Navily Music can’t see your music</string>
     <string name="library_no_access_message">Allow access to music to find the songs on your phone.</string>
     <string name="library_allow_access">Allow access</string>
     <string name="sort_ascending">Ascending</string>
@@ -1924,7 +1924,7 @@
     <string name="stats_save_my_year">Save My Year</string>
     <string name="stats_open_friend_year">Open a Friend’s Year</string>
     <string name="stats_save_year_failed">Couldn’t save your year. Free up some space and try again.</string>
-    <string name="stats_friend_file_invalid">That file isn’t a year saved from CassetteCat</string>
+    <string name="stats_friend_file_invalid">That file isn’t a year saved from Navily Music</string>
     <string name="stats_friend_year_no_listening">Their file is for %1$d, and you have no listening from that year</string>
     <string name="stats_you_and_a_friend">YOU AND A FRIEND</string>
     <string name="stats_your_year_beside_theirs">Your %1$d beside theirs</string>
@@ -2057,11 +2057,11 @@
     <string name="device_sync_queued">Queued</string>
     <string name="device_sync_on_device">On device</string>
     <string name="device_sync_not_synced">Not synced</string>
-    <string name="pairing_not_found_wifi">No CassetteCat device found on this Wi-Fi network.</string>
-    <string name="pairing_not_found_hotspot">No CassetteCat device found on Wi-Fi hotspot.</string>
+    <string name="pairing_not_found_wifi">No Navily Music device found on this Wi-Fi network.</string>
+    <string name="pairing_not_found_hotspot">No Navily Music device found on Wi-Fi hotspot.</string>
     <string name="pairing_hotspot_no_response">Connected to the hotspot, but the player didn’t respond.</string>
-    <string name="pairing_hotspot_join_failed">Couldn’t join the CassetteCat hotspot. Check the player is on.</string>
-    <string name="pairing_hotspot_lost">Lost connection to the CassetteCat hotspot.</string>
+    <string name="pairing_hotspot_join_failed">Couldn’t join the Navily Music hotspot. Check the player is on.</string>
+    <string name="pairing_hotspot_lost">Lost connection to the Navily Music hotspot.</string>
     <string name="pairing_player_stopped">The player stopped responding.</string>
     <string name="pairing_discovery_failed">Network discovery failed (%1$d)</string>
     <string name="device_sync_upload_failed">Upload failed</string>
@@ -2127,7 +2127,7 @@
     <string name="about_permission_notifications_title">Notifications</string>
     <string name="about_permission_notifications_description">Optional. For playback controls</string>
     <string name="about_permission_wifi_title">Nearby Wi-Fi Devices</string>
-    <string name="about_permission_wifi_description">Optional. Finds your CassetteCat player</string>
+    <string name="about_permission_wifi_description">Optional. Finds your Navily Music player</string>
     <string name="about_permission_local_network_title">Local Network</string>
     <string name="about_permission_local_network_description">Optional. Connects to your computer, home server and Listening Rooms</string>
     <string name="about_permission_bluetooth_title">Bluetooth</string>
@@ -2213,7 +2213,7 @@
 
     <string name="credits_easter_egg_title">(=^･ω･^=) Cassette Cat Lounge</string>
     <string name="credits_easter_egg_message">You found the Cassette Cat Lounge. Tap a cat to make it purr.</string>
-    <string name="credits_easter_egg_cat_description">CassetteCat</string>
+    <string name="credits_easter_egg_cat_description">Navily Music</string>
     <string name="credits_easter_egg_footer">Made for audiophiles and tape deck people.</string>
     <string name="credits_easter_egg_close">Purr &amp; Close</string>
 </resources>

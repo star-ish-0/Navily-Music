@@ -24,7 +24,7 @@ internal fun appNotification(
     return NotificationCompat.Builder(context, channel)
         .setSmallIcon(R.drawable.ic_notification_small)
         .setLargeIcon(Icon.createWithResource(context, R.drawable.ic_app_icon))
-        .setColor(ThemeAccent.RECORD_RED.colorValue.toInt())
+        .setColor(ThemeAccent.LUMA_BLUE.colorValue.toInt())
         .setContentTitle(title)
         .setContentText(text)
         .setStyle(NotificationCompat.BigTextStyle().bigText(text))

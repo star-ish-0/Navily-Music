@@ -197,10 +197,10 @@ fun AboutLegalScreen(
                 )
                 LegalLinkRow(
                     title = stringResource(AppR.string.about_github),
-                    subtitle = "github.com/samyyy2311/CassetteCat",
+                    subtitle = "github.com/samyyy2311/NavilyMusic",
                     iconRes = AppR.drawable.ic_logo_github,
                     iconTint = Color.Unspecified,
-                    onClick = { openUrl("https://github.com/samyyy2311/CassetteCat") }
+                    onClick = { openUrl("https://github.com/samyyy2311/NavilyMusic") }
                 )
                 LegalLinkRow(
                     title = stringResource(AppR.string.about_discord),

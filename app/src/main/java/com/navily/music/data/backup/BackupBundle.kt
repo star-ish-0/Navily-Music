@@ -104,8 +104,8 @@ internal suspend fun applyOrPutBack(apply: suspend () -> Unit, putBack: suspend 
 
 @Serializable
 data class BackupAppPreferences(
-    val themeAccent: String = "RECORD_RED",
-    val customAccentColor: Long = ThemeAccent.RECORD_RED.colorValue,
+    val themeAccent: String = "LUMA_BLUE",
+    val customAccentColor: Long = ThemeAccent.LUMA_BLUE.colorValue,
     // Kept so a backup still restores Pure Black on versions from before the theme choice.
     val amoledDarkTheme: Boolean = false,
     val appTheme: String? = null,

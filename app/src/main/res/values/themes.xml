@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.CassetteCat" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Navily Music" parent="android:Theme.Material.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
@@ -7,10 +7,10 @@
         <item name="android:windowBackground">#0F0D0C</item>
     </style>
     <!-- Android 13+ remembers one of these for the next launch, so the splash opens on the page colour the app will show. -->
-    <style name="Theme.CassetteCat.SplashLight">
+    <style name="Theme.Navily Music.SplashLight">
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">#F1EBE2</item>
     </style>
-    <style name="Theme.CassetteCat.SplashSystem">
+    <style name="Theme.Navily Music.SplashSystem">
         <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/splash_system_background</item>
     </style>
 </resources>

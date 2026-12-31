@@ -65,7 +65,7 @@ class MediaLibraryTree(private val context: Context) {
 
     @Volatile private var cachedRadioResults: Map<String, Song> = emptyMap()
 
-    val rootItem: MediaItem = folderItem(ROOT_ID, "CassetteCat")
+    val rootItem: MediaItem = folderItem(ROOT_ID, "NavilyMusic")
 
     suspend fun item(mediaId: String): MediaItem? = when {
         mediaId == ROOT_ID -> rootItem

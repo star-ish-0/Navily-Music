@@ -177,7 +177,7 @@ fun BackupRestoreScreen(onBack: () -> Unit, modifier: Modifier = Modifier, listB
                 iconRes = R.drawable.lucide_ic_download,
                 onClick = {
                     val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                    createLauncher.launch("CassetteCat_Backup_$date.json")
+                    createLauncher.launch("NavilyMusic_Backup_$date.json")
                 }
             )
             SettingsDivider()
@@ -220,7 +220,7 @@ fun BackupRestoreScreen(onBack: () -> Unit, modifier: Modifier = Modifier, listB
                     title = stringResource(AppR.string.backup_auto_place_title),
                     subtitle = placeName ?: stringResource(AppR.string.backup_auto_place_none),
                     iconRes = R.drawable.lucide_ic_folder,
-                    onClick = { placeLauncher.launch("CassetteCat_Backup.json") }
+                    onClick = { placeLauncher.launch("NavilyMusic_Backup.json") }
                 )
                 if (auto.place != null) {
                     SettingsDivider()
@@ -256,13 +256,13 @@ fun BackupRestoreScreen(onBack: () -> Unit, modifier: Modifier = Modifier, listB
                 title = stringResource(AppR.string.backup_export_csv_title),
                 subtitle = stringResource(AppR.string.backup_export_csv_subtitle),
                 iconRes = R.drawable.lucide_ic_file_spreadsheet,
-                onClick = { csvLauncher.launch("CassetteCat_Listening_Record_$date.csv") }
+                onClick = { csvLauncher.launch("NavilyMusic_Listening_Record_$date.csv") }
             )
             SettingsDivider()
             NavigationRow(
                 title = stringResource(AppR.string.backup_export_listenbrainz_title),
                 iconRes = R.drawable.lucide_ic_file_text,
-                onClick = { jsonlLauncher.launch("CassetteCat_Listening_Record_$date.jsonl") }
+                onClick = { jsonlLauncher.launch("NavilyMusic_Listening_Record_$date.jsonl") }
             )
         }
 

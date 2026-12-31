@@ -30,7 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-class CassetteWidgetProvider : AppWidgetProvider() {
+class NavilyWidgetProvider : AppWidgetProvider() {
 
     data class WidgetState(
         val title: String?,
@@ -119,7 +119,7 @@ class CassetteWidgetProvider : AppWidgetProvider() {
 
         fun hasActiveWidgets(context: Context): Boolean = runCatching {
             val appWidgetManager = AppWidgetManager.getInstance(context) ?: return@runCatching false
-            val componentName = ComponentName(context, CassetteWidgetProvider::class.java)
+            val componentName = ComponentName(context, NavilyWidgetProvider::class.java)
             val appWidgetIds = appWidgetManager.getAppWidgetIds(componentName)
             appWidgetIds != null && appWidgetIds.isNotEmpty()
         }.getOrDefault(false)
@@ -138,7 +138,7 @@ class CassetteWidgetProvider : AppWidgetProvider() {
                 current = state
                 save(context, state)
                 val appWidgetManager = AppWidgetManager.getInstance(context) ?: return
-                val componentName = ComponentName(context, CassetteWidgetProvider::class.java)
+                val componentName = ComponentName(context, NavilyWidgetProvider::class.java)
                 val appWidgetIds = appWidgetManager.getAppWidgetIds(componentName) ?: return
 
                 for (appWidgetId in appWidgetIds) {
@@ -160,12 +160,12 @@ class CassetteWidgetProvider : AppWidgetProvider() {
                 val remoteViews = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     RemoteViews(
                         mapOf(
-                            SizeF(264f, 120f) to views(R.layout.widget_cassette),
-                            SizeF(276f, 170f) to views(R.layout.widget_cassette_tall)
+                            SizeF(264f, 120f) to views(R.layout.widget_navily),
+                            SizeF(276f, 170f) to views(R.layout.widget_navily_tall)
                         )
                     )
                 } else {
-                    views(R.layout.widget_cassette)
+                    views(R.layout.widget_navily)
                 }
                 appWidgetManager.updateAppWidget(appWidgetId, remoteViews)
             }
@@ -185,7 +185,7 @@ class CassetteWidgetProvider : AppWidgetProvider() {
                 views.setInt(R.id.widget_album_art, "setBackgroundResource", 0)
             } else {
                 views.setImageViewResource(R.id.widget_album_art, R.drawable.cat_black_cassette)
-                views.setInt(R.id.widget_album_art, "setBackgroundResource", R.drawable.bg_cassette_window)
+                views.setInt(R.id.widget_album_art, "setBackgroundResource", R.drawable.bg_navily_window)
             }
 
             views.setImageViewResource(
@@ -201,7 +201,7 @@ class CassetteWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_btn_next, actionIntent(context, WidgetActionReceiver.ACTION_NEXT))
             views.setOnClickPendingIntent(R.id.widget_btn_prev, actionIntent(context, WidgetActionReceiver.ACTION_PREVIOUS))
 
-            if (layout == R.layout.widget_cassette_tall) bindTallControls(context, views, state, accent ?: IDLE_ICON_COLOR)
+            if (layout == R.layout.widget_navily_tall) bindTallControls(context, views, state, accent ?: IDLE_ICON_COLOR)
             return views
         }
 

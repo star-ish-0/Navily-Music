@@ -23,11 +23,11 @@ internal data class TypedCode(val code: String, val check: String?) {
 
 /** The code is hashed in, so someone on the Wi-Fi without it can't forge a matching certificate. */
 internal fun codeCheck(code: String, fingerprint: String): String =
-    sha256("CassetteCat code 1\u0000".toByteArray(), code.toByteArray(), fingerprint.fingerprintBytes())
+    sha256("NavilyMusic code 1\u0000".toByteArray(), code.toByteArray(), fingerprint.fingerprintBytes())
         .take(CHECK_LENGTH).joinToString("") { CODE_ALPHABET[it.toInt() and 31].toString() }
 
 internal fun pairingNumber(fingerprint: String, phoneRandom: ByteArray, computerRandom: ByteArray): String {
-    val digest = sha256("CassetteCat number 1\u0000".toByteArray(), fingerprint.fingerprintBytes(), phoneRandom, computerRandom)
+    val digest = sha256("NavilyMusic number 1\u0000".toByteArray(), fingerprint.fingerprintBytes(), phoneRandom, computerRandom)
     val number = digest.take(4).fold(0L) { all, byte -> (all shl 8) or (byte.toLong() and 0xff) } % 1_000_000
     return number.toString().padStart(6, '0').chunked(3).joinToString(" ")
 }

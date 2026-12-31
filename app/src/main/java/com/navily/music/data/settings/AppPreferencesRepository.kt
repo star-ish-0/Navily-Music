@@ -146,14 +146,15 @@ private val RADIO_SELECTED_TAG = stringPreferencesKey("radio_selected_tag")
 private val RADIO_DEFAULT_COUNTRY_APPLIED = booleanPreferencesKey("radio_default_country_applied")
 
 enum class ThemeAccent(val colorValue: Long, val containerValue: Long) {
+    LUMA_BLUE(0xFF0A84FF, 0xFF0E1A30),
     RECORD_RED(0xFFC23B30, 0xFF3A1512),
     CASSETTE_AMBER(0xFFF59E0B, 0xFF3D2606),
     ELECTRIC_CYAN(0xFF06B6D4, 0xFF082F3B),
     NEON_EMERALD(0xFF10B981, 0xFF062E20),
     TAPE_MAGENTA(0xFFEC4899, 0xFF3B0D24),
     MONOCHROME_SILVER(0xFFC4C4C0, 0xFF262624),
-    WALLPAPER(0xFFC23B30, 0xFF3A1512),
-    CUSTOM(0xFFC23B30, 0xFF3A1512)
+    WALLPAPER(0xFF0A84FF, 0xFF0E1A30),
+    CUSTOM(0xFF0A84FF, 0xFF0E1A30)
 }
 
 enum class AppTheme { SYSTEM, PURE_BLACK, DARK, LIGHT }
@@ -240,8 +241,8 @@ enum class EffectsLevel { LITE, BALANCED, FULL }
 enum class NowPlayingBackdropStyle { ATMOSPHERE_BLUR, LIQUID_GRADIENT, AMBIENT_GLOW, OLED_BLACK }
 
 data class AppPreferences(
-    val themeAccent: ThemeAccent = ThemeAccent.RECORD_RED,
-    val customAccentColor: Long = ThemeAccent.RECORD_RED.colorValue,
+    val themeAccent: ThemeAccent = ThemeAccent.LUMA_BLUE,
+    val customAccentColor: Long = ThemeAccent.LUMA_BLUE.colorValue,
     val appTheme: AppTheme = AppTheme.DARK,
     val systemDarkTheme: AppTheme = AppTheme.DARK,
     val matchComputerLook: Boolean = false,
@@ -345,7 +346,7 @@ fun wallpaperAccentColor(context: Context): Long? =
 
 fun AppPreferences.accentColor(wallpaperAccent: Long?): Long = when (themeAccent) {
     ThemeAccent.CUSTOM -> customAccentColor
-    ThemeAccent.WALLPAPER -> wallpaperAccent ?: ThemeAccent.RECORD_RED.colorValue
+    ThemeAccent.WALLPAPER -> wallpaperAccent ?: ThemeAccent.LUMA_BLUE.colorValue
     else -> themeAccent.colorValue
 }
 
@@ -353,11 +354,11 @@ class AppPreferencesRepository(private val context: Context) {
     val preferences: Flow<AppPreferences> = context.appPreferencesDataStore.data.map { prefs ->
         AppPreferences(
             themeAccent = try {
-                ThemeAccent.valueOf(prefs[THEME_ACCENT] ?: ThemeAccent.RECORD_RED.name)
+                ThemeAccent.valueOf(prefs[THEME_ACCENT] ?: ThemeAccent.LUMA_BLUE.name)
             } catch (_: Exception) {
-                ThemeAccent.RECORD_RED
+                ThemeAccent.LUMA_BLUE
             },
-            customAccentColor = prefs[THEME_ACCENT_CUSTOM_COLOR] ?: ThemeAccent.RECORD_RED.colorValue,
+            customAccentColor = prefs[THEME_ACCENT_CUSTOM_COLOR] ?: ThemeAccent.LUMA_BLUE.colorValue,
             appTheme = prefs[APP_THEME]?.let { runCatching { AppTheme.valueOf(it) }.getOrNull() }
                 ?: if (prefs[AMOLED_DARK_THEME] == true) AppTheme.PURE_BLACK else AppTheme.DARK,
             systemDarkTheme = systemDarkTheme(prefs),

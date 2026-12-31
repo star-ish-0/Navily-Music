@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The widget as it looks with nothing playing, for widget pickers before Android 12, which can't show previewLayout.
-     Positions follow layout/widget_cassette.xml at its 264 x 120dp minimum size. -->
+     Positions follow layout/widget_navily.xml at its 264 x 120dp minimum size. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:width="264dp"
         android:height="120dp"
-        android:drawable="@drawable/bg_cassette_widget" />
+        android:drawable="@drawable/bg_navily_widget" />
     <item
         android:width="72dp"
         android:height="72dp"
         android:left="12dp"
         android:top="24dp"
-        android:drawable="@drawable/bg_cassette_window" />
+        android:drawable="@drawable/bg_navily_window" />
     <item
         android:width="72dp"
         android:height="72dp"

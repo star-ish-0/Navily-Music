@@ -39,7 +39,7 @@ import com.navily.music.data.streaming.StreamingProtocol
 import com.navily.music.ui.screens.settings.ServerRow
 import com.navily.music.ui.screens.settings.SettingsDivider
 import com.navily.music.ui.screens.settings.SettingsViewModel
-import com.navily.music.ui.theme.CassetteCatTheme
+import com.navily.music.ui.theme.NavilyMusicTheme
 import com.navily.music.ui.util.hapticClick
 import com.navily.music.ui.util.tapScale
 
@@ -243,7 +243,7 @@ private fun FolderRow(path: String, onRemove: () -> Unit) {
 @Preview(showBackground = true)
 @Composable
 private fun LibraryScanScreenPreview() {
-    CassetteCatTheme {
+    NavilyMusicTheme {
         LibraryScanScreen(onContinue = {}, onSkip = {}, onConnectServer = {})
     }
 }

@@ -26,7 +26,7 @@ import com.navily.music.data.streaming.RemoteAlbumArtLoader
 import com.navily.music.data.device.giveThisInstallItsId
 import com.navily.music.data.streaming.subsonic.SubsonicApiClient
 
-class CassetteCatApplication : Application() {
+class NavilyMusicApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         // Must run before any settings file is read.
@@ -36,7 +36,7 @@ class CassetteCatApplication : Application() {
         CrashLogRepository(this).install()
         HttpsURLConnection.setDefaultSSLSocketFactory(tofuSslSocketFactory)
         HttpsURLConnection.setDefaultHostnameVerifier(pinnedHostnameVerifier)
-        runBlocking { CertificatePinRepository(this@CassetteCatApplication).loadIntoMemory() }
+        runBlocking { CertificatePinRepository(this@NavilyMusicApplication).loadIntoMemory() }
         // Read before any request is made.
         val blackout = ServiceSettingsRepository(this).settings.map { it.offlineBlackoutMode }
         blackoutActive = runBlocking { blackout.first() }
@@ -51,9 +51,9 @@ class CassetteCatApplication : Application() {
         ServerAddresses.start(this)
         RemoteAlbumArtLoader.diskDir = java.io.File(cacheDir, "server_covers")
         CoroutineScope(Dispatchers.IO).launch { RemoteAlbumArtLoader.trimSaved() }
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { runCatching { PlaylistRepository(this@CassetteCatApplication).deleteUnusedCovers() } }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { runCatching { PlaylistRepository(this@NavilyMusicApplication).deleteUnusedCovers() } }
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-            AppPreferencesRepository(this@CassetteCatApplication).preferences.collect {
+            AppPreferencesRepository(this@NavilyMusicApplication).preferences.collect {
                 StreamQuality.wifiKbps = it.streamQualityWifiKbps
                 StreamQuality.mobileKbps = it.streamQualityMobileKbps
             }

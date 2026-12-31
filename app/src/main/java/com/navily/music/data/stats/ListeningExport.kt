@@ -50,7 +50,7 @@ fun writeListensJsonl(listens: List<Listen>, out: Writer) {
 // Names starting like a formula would run in a spreadsheet.
 private fun asText(name: String): String = if (name.firstOrNull() in FORMULA_STARTS) "'$name" else name
 
-internal const val OWN_EXPORT_CLIENT = "CassetteCat"
+internal const val OWN_EXPORT_CLIENT = "NavilyMusic"
 
 private val FORMULA_STARTS = setOf('=', '+', '-', '@', '\t', '\r')
 

@@ -40,7 +40,7 @@ import com.navily.music.ui.screens.settings.appFontFullLabel
 import com.navily.music.ui.screens.settings.appFontShortLabel
 import com.navily.music.ui.screens.settings.startScreenLabel
 import com.navily.music.ui.screens.settings.themeAccentShortLabel
-import com.navily.music.ui.theme.CassetteCatTheme
+import com.navily.music.ui.theme.NavilyMusicTheme
 import com.navily.music.ui.util.hapticClick
 
 @Composable
@@ -146,7 +146,7 @@ fun SetupCustomizationScreen(onFinish: () -> Unit, modifier: Modifier = Modifier
 @Preview(showBackground = true)
 @Composable
 private fun SetupCustomizationScreenPreview() {
-    CassetteCatTheme {
+    NavilyMusicTheme {
         SetupCustomizationScreen(onFinish = {})
     }
 }

@@ -1708,7 +1708,7 @@ internal fun RecordCardSheet(
                                     scope.launch {
                                         try {
                                             saving = story() ?: return@launch
-                                            saveLauncher.launch("CassetteCat_${card?.label.orEmpty().filter { it.isLetterOrDigit() }}.png")
+                                            saveLauncher.launch("NavilyMusic_${card?.label.orEmpty().filter { it.isLetterOrDigit() }}.png")
                                         } finally {
                                             sharing = false
                                         }

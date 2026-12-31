@@ -43,7 +43,7 @@
     <!-- Cleartext allowed app-wide: Subsonic/Jellyfin servers are user-supplied, self-hosted,
     usually plain HTTP on a home LAN, with no fixed domain to scope a network-security-config to. -->
     <application
-        android:name=".CassetteCatApplication"
+        android:name=".Navily MusicApplication"
         android:allowBackup="true"
         android:requestLegacyExternalStorage="@bool/request_legacy_storage"
         android:hasFragileUserData="true"
@@ -52,7 +52,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@style/Theme.CassetteCat"
+        android:theme="@style/Theme.Navily Music"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:enableOnBackInvokedCallback="true"
@@ -70,7 +70,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:theme="@style/Theme.CassetteCat">
+            android:theme="@style/Theme.Navily Music">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -79,7 +79,7 @@
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-            <!-- Lists CassetteCat under Open with for audio files in other apps. -->
+            <!-- Lists Navily Music under Open with for audio files in other apps. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -168,14 +168,14 @@
         </provider>
 
         <receiver
-            android:name=".ui.widget.CassetteWidgetProvider"
+            android:name=".ui.widget.NavilyWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/cassette_widget_info" />
+                android:resource="@xml/navily_widget_info" />
         </receiver>
 
     </application>

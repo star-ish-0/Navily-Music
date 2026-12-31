@@ -332,7 +332,7 @@ fun CreditsScreen(
                 subtitle = stringResource(AppR.string.credits_gpl_description),
                 iconRes = AppR.drawable.ic_logo_gpl,
                 iconTint = Color.Unspecified,
-                onClick = { openUrl("https://github.com/samyyy2311/CassetteCat") }
+                onClick = { openUrl("https://github.com/samyyy2311/NavilyMusic") }
             )
         }
 

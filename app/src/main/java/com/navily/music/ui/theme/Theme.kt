@@ -19,9 +19,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 @Composable
-fun CassetteCatTheme(
-    accent: ThemeAccent = ThemeAccent.RECORD_RED,
-    customAccentColor: Long = ThemeAccent.RECORD_RED.colorValue,
+fun NavilyMusicTheme(
+    accent: ThemeAccent = ThemeAccent.LUMA_BLUE,
+    customAccentColor: Long = ThemeAccent.LUMA_BLUE.colorValue,
     appTheme: AppTheme = AppTheme.DARK,
     appFontFamily: com.navily.music.data.settings.AppFontFamily = com.navily.music.data.settings.AppFontFamily.SPACE_GROTESK,
     content: @Composable () -> Unit
@@ -30,7 +30,7 @@ fun CassetteCatTheme(
     val accentColor = Color(
         when (accent) {
             ThemeAccent.CUSTOM -> customAccentColor
-            ThemeAccent.WALLPAPER -> wallpaperAccentColor(context) ?: ThemeAccent.RECORD_RED.colorValue
+            ThemeAccent.WALLPAPER -> wallpaperAccentColor(context) ?: ThemeAccent.LUMA_BLUE.colorValue
             else -> accent.colorValue
         }
     )
@@ -208,7 +208,7 @@ internal fun normalizeArtworkAccent(initialRed: Double, initialGreen: Double, in
     val high = max(r, max(g, b))
     val low = min(r, min(g, b))
     val saturation = if (high > 0.0) (high - low) / high else 0.0
-    if (!saturation.isFinite() || saturation <= 0.0) return ThemeAccent.RECORD_RED.colorValue
+    if (!saturation.isFinite() || saturation <= 0.0) return ThemeAccent.LUMA_BLUE.colorValue
     val targetSaturation = max(0.58, saturation)
     r = high - (high - r) * targetSaturation / saturation
     g = high - (high - g) * targetSaturation / saturation

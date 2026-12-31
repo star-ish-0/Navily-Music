@@ -39,9 +39,9 @@ import com.navily.music.data.settings.shownTheme
 import androidx.compose.foundation.isSystemInDarkTheme
 import com.navily.music.data.settings.accentColor
 import com.navily.music.data.settings.wallpaperAccentColor
-import com.navily.music.ui.widget.CassetteWidgetProvider
-import com.navily.music.ui.navigation.CassetteCatNavHost
-import com.navily.music.ui.theme.CassetteCatTheme
+import com.navily.music.ui.widget.NavilyWidgetProvider
+import com.navily.music.ui.navigation.NavilyMusicNavHost
+import com.navily.music.ui.theme.NavilyMusicTheme
 import com.navily.music.ui.util.LocalAppPreferences
 import com.navily.music.ui.util.LocalEffectsLevel
 import com.navily.music.ui.util.layoutScale
@@ -124,7 +124,7 @@ class MainActivity : ComponentActivity() {
             AppPreferencesRepository(applicationContext).preferences
                 .map { it.accentColor(wallpaperAccentColor(applicationContext)).toInt() }
                 .distinctUntilChanged()
-                .collect { CassetteWidgetProvider.setAccent(applicationContext, it) }
+                .collect { NavilyWidgetProvider.setAccent(applicationContext, it) }
         }
         setContent {
             val context = LocalContext.current
@@ -142,9 +142,9 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(preferences.appTheme) {
                     splashScreen.setSplashScreenTheme(
                         when (preferences.appTheme) {
-                            AppTheme.LIGHT -> R.style.Theme_CassetteCat_SplashLight
-                            AppTheme.SYSTEM -> R.style.Theme_CassetteCat_SplashSystem
-                            AppTheme.DARK, AppTheme.PURE_BLACK -> R.style.Theme_CassetteCat
+                            AppTheme.LIGHT -> R.style.Theme_NavilyMusic_SplashLight
+                            AppTheme.SYSTEM -> R.style.Theme_NavilyMusic_SplashSystem
+                            AppTheme.DARK, AppTheme.PURE_BLACK -> R.style.Theme_NavilyMusic
                         }
                     )
                 }
@@ -156,14 +156,14 @@ class MainActivity : ComponentActivity() {
                 LocalAppPreferences provides preferences,
                 LocalEffectsLevel provides rememberEffectsLevel(preferences)
             ) {
-                CassetteCatTheme(
+                NavilyMusicTheme(
                     accent = preferences.themeAccent,
                     customAccentColor = preferences.customAccentColor,
                     appTheme = theme,
                     appFontFamily = preferences.appFontFamily
                 ) {
                     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                        CassetteCatNavHost(
+                        NavilyMusicNavHost(
                             onboardingCompleted = completed,
                             shortcutAction = shortcutAction.value,
                             shortcutQuery = shortcutQuery.value,
@@ -216,7 +216,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleShortcutIntent(intent: Intent?) {
-        // Voice assistants send "Play ... on CassetteCat" as a media search in SearchManager.QUERY.
+        // Voice assistants send "Play ... on NavilyMusic" as a media search in SearchManager.QUERY.
         val openedFile = intent?.data?.takeIf { intent.action == Intent.ACTION_VIEW }
         if (openedFile != null) {
             shortcutAction.value = AppShortcutAction.PLAY_FILE

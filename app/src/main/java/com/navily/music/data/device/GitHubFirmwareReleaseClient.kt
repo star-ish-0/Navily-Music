@@ -8,7 +8,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.Request
 
-private const val RELEASES_URL = "https://api.github.com/repos/samyyy2311/CassetteCat/releases?per_page=50"
+private const val RELEASES_URL = "https://api.github.com/repos/samyyy2311/NavilyMusic/releases?per_page=50"
 
 @Serializable
 private data class GitHubReleaseAsset(val name: String, @SerialName("browser_download_url") val browserDownloadUrl: String)
