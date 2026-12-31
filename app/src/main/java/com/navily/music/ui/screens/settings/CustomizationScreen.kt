@@ -1662,6 +1662,7 @@ private fun appThemeLabel(theme: AppTheme): String = stringResource(
 @Composable
 private fun themeAccentLabel(accent: ThemeAccent): String = stringResource(
     when (accent) {
+        ThemeAccent.LUMA_BLUE -> AppR.string.customization_theme_luma_blue
         ThemeAccent.RECORD_RED -> AppR.string.customization_theme_record_red
         ThemeAccent.CASSETTE_AMBER -> AppR.string.customization_theme_cassette_amber
         ThemeAccent.ELECTRIC_CYAN -> AppR.string.customization_theme_electric_cyan
@@ -1676,6 +1677,7 @@ private fun themeAccentLabel(accent: ThemeAccent): String = stringResource(
 @Composable
 internal fun themeAccentShortLabel(accent: ThemeAccent): String = stringResource(
     when (accent) {
+        ThemeAccent.LUMA_BLUE -> AppR.string.customization_theme_luma_blue_short
         ThemeAccent.RECORD_RED -> AppR.string.customization_theme_record_red_short
         ThemeAccent.CASSETTE_AMBER -> AppR.string.customization_theme_cassette_amber_short
         ThemeAccent.ELECTRIC_CYAN -> AppR.string.customization_theme_electric_cyan_short

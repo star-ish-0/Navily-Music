@@ -812,6 +812,7 @@
     <string name="customization_move_up">Move up</string>
     <string name="customization_move_down">Move down</string>
 
+    <string name="customization_theme_luma_blue">Luma Blue</string>
     <string name="customization_theme_record_red">Record Red</string>
     <string name="customization_theme_cassette_amber">Cassette Amber</string>
     <string name="customization_theme_electric_cyan">Electric Cyan</string>
@@ -898,6 +899,7 @@
     <string name="customization_backdrop_oled_description">Pure black background</string>
 
     <!-- Accent colours -->
+    <string name="customization_theme_luma_blue_short">Luma</string>
     <string name="customization_theme_record_red_short">Record</string>
     <string name="customization_theme_cassette_amber_short">Cassette</string>
     <string name="customization_theme_electric_cyan_short">Electric</string>
