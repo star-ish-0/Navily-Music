@@ -5,12 +5,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.navily.music.ui.theme.LumaDesign
@@ -28,7 +26,6 @@ import com.navily.music.ui.theme.LumaDesign
  * Circular liquid glass button (44dp touch target, HIG-compliant).
  * Frosted tint adapts to light/dark mode like Luma's GlassButtonModifier.
  */
-@Composable
 fun Modifier.liquidGlassCircle(
     size: Dp = LumaDesign.GlassButtonSize,
     isDark: Boolean = true,
@@ -46,7 +43,6 @@ fun Modifier.liquidGlassCircle(
 /**
  * Capsule-shaped liquid glass control (pills, tabs, buttons).
  */
-@Composable
 fun Modifier.liquidGlassCapsule(
     isDark: Boolean = true,
     tint: Color? = null
@@ -63,7 +59,6 @@ fun Modifier.liquidGlassCapsule(
 /**
  * Rounded rectangle liquid glass surface (cards, dialogs, sheets).
  */
-@Composable
 fun Modifier.liquidGlassCard(
     cornerRadius: Dp = LumaDesign.CornerLarge,
     isDark: Boolean = true,
@@ -83,7 +78,6 @@ fun Modifier.liquidGlassCard(
  * - Rounded corners (standard = 8dp)
  * - Shadow in light mode, thin border in dark mode
  */
-@Composable
 fun Modifier.lumaCoverStyle(
     cornerRadius: Dp = LumaDesign.CornerStandard,
     isDark: Boolean = true
