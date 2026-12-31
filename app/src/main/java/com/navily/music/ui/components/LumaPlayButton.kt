@@ -6,18 +6,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CapsuleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Play
 import com.navily.music.ui.theme.LumaDesign
+import com.composables.icons.lucide.R
 
 /**
  * The wide Play capsule in album and playlist headers.
@@ -33,17 +33,18 @@ fun LumaPlayButton(
     onClick: () -> Unit
 ) {
     val capsuleFill = if (isDisabled) accentColor.copy(alpha = 0.45f) else accentColor
+    val capsuleShape = RoundedCornerShape(percent = 50)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (height != null) Modifier.height(height) else Modifier)
-            .background(capsuleFill, CapsuleShape),
+            .background(capsuleFill, capsuleShape),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = Lucide.Play,
+            painter = painterResource(R.drawable.lucide_ic_play),
             contentDescription = null,
             tint = labelColor,
             modifier = Modifier.padding(end = LumaDesign.SpacingS)

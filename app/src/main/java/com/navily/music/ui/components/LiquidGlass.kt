@@ -53,7 +53,7 @@ fun Modifier.liquidGlassCapsule(
 ): Modifier {
     val resolvedTint = tint ?: LumaDesign.glassTint(isDark)
     val borderColor = if (isDark) LumaDesign.GlassBorderDark else LumaDesign.GlassBorderLight
-    val shape = androidx.compose.foundation.shape.CapsuleShape
+    val shape = RoundedCornerShape(percent = 50)
     return this
         .clip(shape)
         .background(resolvedTint, shape)
