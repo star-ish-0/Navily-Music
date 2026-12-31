@@ -1,0 +1,107 @@
+package com.navily.music.ui.screens.settings
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.composables.icons.lucide.R
+import com.navily.music.ui.components.AppDialog
+import com.navily.music.ui.components.PillStyle
+import com.navily.music.R as AppR
+import com.navily.music.data.library.MusicSource
+import com.navily.music.data.library.Song
+import com.navily.music.data.library.songMatchKey
+import com.navily.music.ui.components.PageHeader
+import com.navily.music.ui.screens.library.LibraryUiState
+import com.navily.music.ui.screens.library.LibraryViewModel
+import com.navily.music.ui.util.rememberSongDeleter
+
+private const val DUPLICATE_DURATION_TOLERANCE_MS = 3_000L
+
+internal fun findDuplicateGroups(songs: List<Song>): List<List<Song>> =
+    songs.filter { it.source == MusicSource.Local }
+        .groupBy { songMatchKey(it.title, it.artist) }
+        .entries
+        .sortedBy { it.key }
+        .flatMap { (_, group) -> splitByDuration(group) }
+        .filter { it.size > 1 }
+
+private fun splitByDuration(songs: List<Song>): List<List<Song>> {
+    val clusters = mutableListOf<MutableList<Song>>()
+    songs.sortedBy { it.durationMs }.forEach { song ->
+        val cluster = clusters.lastOrNull()
+        if (cluster != null && song.durationMs - cluster.first().durationMs <= DUPLICATE_DURATION_TOLERANCE_MS) cluster.add(song)
+        else clusters.add(mutableListOf(song))
+    }
+    return clusters
+}
+
+@Composable
+fun DuplicatesScreen(libraryViewModel: LibraryViewModel, onBack: () -> Unit, modifier: Modifier = Modifier, listBottomPadding: Dp = 0.dp) {
+    val uiState by libraryViewModel.uiState.collectAsStateWithLifecycle()
+    val songs = (uiState as? LibraryUiState.Loaded)?.songs.orEmpty()
+    val groups = remember(songs) { findDuplicateGroups(songs) }
+    var songToDelete by remember { mutableStateOf<Song?>(null) }
+    val deleteSong = rememberSongDeleter { libraryViewModel.refresh() }
+
+    Column(modifier = modifier.fillMaxSize()) {
+        PageHeader(stringResource(AppR.string.duplicates_title), onBack)
+        if (groups.isEmpty()) {
+            Text(
+                stringResource(AppR.string.duplicates_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+            )
+        } else {
+            LazyColumn(contentPadding = PaddingValues(bottom = listBottomPadding + 32.dp)) {
+                items(groups, key = { it.first().id }) { group ->
+                    SettingsSection(title = "${group.first().title} · ${group.first().artist}") {
+                        group.forEachIndexed { index, song ->
+                            if (index > 0) SettingsDivider()
+                            ActionRow(
+                                title = song.filePath?.substringAfterLast('/') ?: song.title,
+                                subtitle = listOfNotNull(
+                                    song.filePath?.substringBeforeLast('/', ""),
+                                    song.bitrateKbps.takeIf { it > 0 }?.let { stringResource(AppR.string.duplicates_bitrate, it) }
+                                ).filter { it.isNotEmpty() }.joinToString(" · "),
+                                iconRes = R.drawable.lucide_ic_trash_2,
+                                iconTint = MaterialTheme.colorScheme.tertiary,
+                                onClick = { songToDelete = song }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    songToDelete?.let { song ->
+        AppDialog(
+            title = stringResource(AppR.string.duplicates_delete_title),
+            message = stringResource(AppR.string.duplicates_delete_message, song.filePath ?: song.title),
+            onDismiss = { songToDelete = null },
+            dismissLabel = stringResource(AppR.string.action_cancel),
+            confirmLabel = stringResource(AppR.string.action_delete),
+            confirmStyle = PillStyle.DESTRUCTIVE,
+            onConfirm = {
+                songToDelete = null
+                deleteSong(song)
+            }
+        )
+    }
+}

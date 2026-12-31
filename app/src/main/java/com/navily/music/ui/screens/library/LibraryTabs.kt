@@ -1,0 +1,547 @@
+package com.navily.music.ui.screens.library
+
+import androidx.compose.ui.semantics.Role
+import com.navily.music.ui.util.tapScaleChoice
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.navily.music.R as AppR
+import com.navily.music.data.library.Song
+import com.navily.music.data.settings.AppPreferences
+import com.navily.music.data.settings.AppPreferencesRepository
+import com.navily.music.ui.components.EmptyState
+import com.navily.music.ui.components.FastScrollIndexRail
+import kotlinx.coroutines.launch
+
+@Composable
+internal fun <T> UnderlineTabs(
+    modes: List<T>,
+    selected: T,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit
+) {
+    val scrollState = rememberScrollState()
+    val selectedIndex = modes.indexOf(selected).coerceAtLeast(0)
+
+    LaunchedEffect(selectedIndex) {
+        if (modes.size > 4) {
+            val targetOffset = (selectedIndex * 180 - 100).coerceAtLeast(0)
+            scrollState.animateScrollTo(targetOffset)
+        }
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(scrollState)
+            .padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(22.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        modes.forEach { mode ->
+            val isSelected = mode == selected
+            val tint = if (isSelected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+            Column(
+                modifier = Modifier
+                    .tapScaleChoice(isSelected, Role.Tab) { onSelect(mode) }
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = label(mode),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                    ),
+                    color = tint
+                )
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier
+                        .height(2.dp)
+                        .width(if (isSelected) 22.dp else 0.dp)
+                        .clip(RoundedCornerShape(1.dp))
+                        .background(tint)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SongsTabContent(
+    filteredSongs: List<Song>,
+    songFilter: SongFilter,
+    sortOrder: SongSortOrder,
+    collectionLayout: CollectionLayout,
+    selectedIds: Set<String>,
+    selectionMode: Boolean,
+    songGridState: LazyGridState,
+    songListState: LazyListState,
+    listBottomPadding: Dp,
+    onPlaySong: (Song) -> Unit,
+    onToggleSelect: (String) -> Unit,
+    onSongMore: ((Song) -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val appPreferencesRepository = remember { AppPreferencesRepository(context) }
+    val preferences by appPreferencesRepository.preferences.collectAsStateWithLifecycle(initialValue = AppPreferences())
+    val gridColumns = adaptiveColumns(preferences.gridColumnCount)
+
+    if (filteredSongs.isEmpty()) {
+        val emptyTitle = when (songFilter) {
+            SongFilter.ALL -> stringResource(AppR.string.library_no_songs)
+            SongFilter.FAVORITES -> stringResource(AppR.string.library_no_favorite_songs)
+            SongFilter.DOWNLOADED -> stringResource(AppR.string.library_no_downloaded_songs)
+            SongFilter.RECENTLY_ADDED -> stringResource(AppR.string.library_no_recent_songs)
+        }
+        EmptyState(
+            catRes = AppR.drawable.cat_black_cassette,
+            title = emptyTitle,
+            message = stringResource(AppR.string.library_empty_message),
+            modifier = modifier.fillMaxSize()
+        )
+    } else {
+        val firstVisibleIndex by remember(collectionLayout) {
+            derivedStateOf {
+                if (collectionLayout == CollectionLayout.GRID) songGridState.firstVisibleItemIndex else songListState.firstVisibleItemIndex
+            }
+        }
+        Box(modifier = modifier.fillMaxSize()) {
+            if (collectionLayout == CollectionLayout.GRID) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(gridColumns),
+                    modifier = Modifier.fillMaxSize(),
+                    state = songGridState,
+                    contentPadding = PaddingValues(start = 24.dp, end = if (sortOrder.kind.numeric) 24.dp else 28.dp, top = 8.dp, bottom = listBottomPadding + 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp)
+                ) {
+                    items(filteredSongs, key = { it.id }) { song ->
+                        SongGridCard(
+                            song = song,
+                            selected = (song.id in selectedIds).takeIf { selectionMode },
+                            onClick = {
+                                if (selectionMode) {
+                                    onToggleSelect(song.id)
+                                } else {
+                                    onPlaySong(song)
+                                }
+                            },
+                            onLongClick = { onToggleSelect(song.id) }
+                        )
+                    }
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    state = songListState,
+                    contentPadding = PaddingValues(start = 0.dp, end = 24.dp, top = 8.dp, bottom = listBottomPadding)
+                ) {
+                    items(filteredSongs, key = { it.id }) { song ->
+                        SelectableSongRow(
+                            song = song,
+                            selected = song.id in selectedIds,
+                            selectionMode = selectionMode,
+                            onMoreClick = if (onSongMore != null && !selectionMode) { { onSongMore(song) } } else null,
+                            onClick = {
+                                if (selectionMode) {
+                                    onToggleSelect(song.id)
+                                } else {
+                                    onPlaySong(song)
+                                }
+                            },
+                            onLongClick = { onToggleSelect(song.id) }
+                        )
+                    }
+                }
+            }
+
+            if (!sortOrder.kind.numeric) {
+                FastScrollIndexRail(
+                    items = filteredSongs,
+                    labelExtractor = { it.title },
+                    countLabel = AppR.plurals.library_tracks,
+                    bottomPadding = listBottomPadding,
+                    firstVisibleIndex = firstVisibleIndex,
+                    onScrollToIndex = { index ->
+                        coroutineScope.launch {
+                            if (collectionLayout == CollectionLayout.GRID) {
+                                songGridState.scrollToItem(index)
+                            } else {
+                                songListState.scrollToItem(index)
+                            }
+                        }
+                    },
+                    modifier = Modifier.align(Alignment.CenterEnd)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ArtistsTabContent(
+    groups: List<ArtistGroup>,
+    sortOrder: ArtistSortOrder,
+    sortDirection: SortDirection,
+    collectionLayout: CollectionLayout,
+    gridState: LazyGridState,
+    listState: LazyListState,
+    listBottomPadding: Dp,
+    onNavigateToArtist: (String) -> Unit,
+    selectedIds: Set<String> = emptySet(),
+    selectionMode: Boolean = false,
+    onToggleSelect: (String) -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val appPreferencesRepository = remember { AppPreferencesRepository(context) }
+    val preferences by appPreferencesRepository.preferences.collectAsStateWithLifecycle(initialValue = AppPreferences())
+    val gridColumns = adaptiveColumns(preferences.gridColumnCount)
+
+    val artists = remember(groups, sortOrder, sortDirection) {
+        val comparator = sortOrder.comparator()
+            .let { if (sortDirection == SortDirection.DESCENDING) it.reversed() else it }
+        groups.sortedWith(comparator)
+    }
+
+    if (artists.isEmpty()) {
+        EmptyState(
+            catRes = AppR.drawable.cat_calico_player,
+            title = stringResource(AppR.string.library_no_artists),
+            message = stringResource(AppR.string.library_empty_message),
+            modifier = modifier.fillMaxSize()
+        )
+    } else {
+        GroupCollection(
+            groups = artists,
+            key = { it.artist },
+            label = { it.artist },
+            countLabel = AppR.plurals.library_artists,
+            showLetters = !sortOrder.kind.numeric,
+            collectionLayout = collectionLayout,
+            gridColumns = gridColumns,
+            gridState = gridState,
+            listState = listState,
+            listBottomPadding = listBottomPadding,
+            modifier = modifier,
+            card = { group ->
+                ArtistCard(
+                    group = group,
+                    selected = (group.artist in selectedIds).takeIf { selectionMode },
+                    onClick = { if (selectionMode) onToggleSelect(group.artist) else onNavigateToArtist(group.artist) },
+                    onLongClick = { onToggleSelect(group.artist) }
+                )
+            },
+            row = { group ->
+                ArtistListRow(
+                    group = group,
+                    selected = group.artist in selectedIds,
+                    selectionMode = selectionMode,
+                    onClick = { if (selectionMode) onToggleSelect(group.artist) else onNavigateToArtist(group.artist) },
+                    onLongClick = { onToggleSelect(group.artist) }
+                )
+            }
+        )
+    }
+}
+
+@Composable
+internal fun AlbumsTabContent(
+    groups: List<AlbumGroup>,
+    sortOrder: AlbumSortOrder,
+    sortDirection: SortDirection,
+    collectionLayout: CollectionLayout,
+    gridState: LazyGridState,
+    listState: LazyListState,
+    listBottomPadding: Dp,
+    onNavigateToAlbum: (String) -> Unit,
+    selectedIds: Set<String> = emptySet(),
+    selectionMode: Boolean = false,
+    onToggleSelect: (String) -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val appPreferencesRepository = remember { AppPreferencesRepository(context) }
+    val preferences by appPreferencesRepository.preferences.collectAsStateWithLifecycle(initialValue = AppPreferences())
+    val gridColumns = adaptiveColumns(preferences.gridColumnCount)
+
+    val albums = remember(groups, sortOrder, sortDirection) { groups.sortedWith(sortOrder.comparator(sortDirection)) }
+
+    if (albums.isEmpty()) {
+        EmptyState(
+            catRes = AppR.drawable.cat_orange_headphones,
+            title = stringResource(AppR.string.library_no_albums),
+            message = stringResource(AppR.string.library_empty_message),
+            modifier = modifier.fillMaxSize()
+        )
+    } else {
+        GroupCollection(
+            groups = albums,
+            key = { it.albumId },
+            label = { it.album },
+            countLabel = AppR.plurals.library_albums,
+            showLetters = !sortOrder.kind.numeric,
+            collectionLayout = collectionLayout,
+            gridColumns = gridColumns,
+            gridState = gridState,
+            listState = listState,
+            listBottomPadding = listBottomPadding,
+            modifier = modifier,
+            card = { group ->
+                AlbumCard(
+                    group = group,
+                    selected = (group.albumId in selectedIds).takeIf { selectionMode },
+                    onClick = { if (selectionMode) onToggleSelect(group.albumId) else onNavigateToAlbum(group.albumId) },
+                    onLongClick = { onToggleSelect(group.albumId) }
+                )
+            },
+            row = { group ->
+                AlbumListRow(
+                    group = group,
+                    selected = group.albumId in selectedIds,
+                    selectionMode = selectionMode,
+                    onClick = { if (selectionMode) onToggleSelect(group.albumId) else onNavigateToAlbum(group.albumId) },
+                    onLongClick = { onToggleSelect(group.albumId) }
+                )
+            }
+        )
+    }
+}
+
+@Composable
+internal fun GenresTabContent(
+    groups: List<GenreGroup>,
+    sortOrder: GenreSortOrder,
+    sortDirection: SortDirection,
+    collectionLayout: CollectionLayout,
+    gridState: LazyGridState,
+    listState: LazyListState,
+    listBottomPadding: Dp,
+    onNavigateToGenre: (String) -> Unit,
+    onPlayGroup: (List<Song>) -> Unit,
+    selectedIds: Set<String> = emptySet(),
+    selectionMode: Boolean = false,
+    onToggleSelect: (String) -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val appPreferencesRepository = remember { AppPreferencesRepository(context) }
+    val preferences by appPreferencesRepository.preferences.collectAsStateWithLifecycle(initialValue = AppPreferences())
+    val gridColumns = adaptiveColumns(preferences.gridColumnCount)
+
+    val genres = remember(groups, sortOrder, sortDirection) {
+        val comparator = sortOrder.comparator()
+            .let { if (sortDirection == SortDirection.DESCENDING) it.reversed() else it }
+        groups.sortedWith(comparator)
+    }
+
+    if (genres.isEmpty()) {
+        EmptyState(
+            catRes = AppR.drawable.cat_gray_dancing,
+            title = stringResource(AppR.string.library_no_genres),
+            message = stringResource(AppR.string.library_empty_message),
+            modifier = modifier.fillMaxSize()
+        )
+    } else {
+        GroupCollection(
+            groups = genres,
+            key = { it.genre },
+            label = { it.genre },
+            countLabel = AppR.plurals.library_genres,
+            showLetters = !sortOrder.kind.numeric,
+            collectionLayout = collectionLayout,
+            gridColumns = gridColumns,
+            gridState = gridState,
+            listState = listState,
+            listBottomPadding = listBottomPadding,
+            modifier = modifier,
+            card = { group ->
+                GenreCard(
+                    group = group,
+                    selected = (group.genre in selectedIds).takeIf { selectionMode },
+                    onClick = { if (selectionMode) onToggleSelect(group.genre) else onNavigateToGenre(group.genre) },
+                    onLongClick = { onToggleSelect(group.genre) },
+                    onPlay = { onPlayGroup(group.songs) }
+                )
+            },
+            row = { group ->
+                GenreListRow(
+                    group = group,
+                    selected = group.genre in selectedIds,
+                    selectionMode = selectionMode,
+                    onClick = { if (selectionMode) onToggleSelect(group.genre) else onNavigateToGenre(group.genre) },
+                    onLongClick = { onToggleSelect(group.genre) },
+                    onPlay = { onPlayGroup(group.songs) }
+                )
+            }
+        )
+    }
+}
+
+@Composable
+private fun <T> GroupCollection(
+    groups: List<T>,
+    key: (T) -> Any,
+    label: (T) -> String,
+    countLabel: Int,
+    showLetters: Boolean,
+    collectionLayout: CollectionLayout,
+    gridColumns: Int,
+    gridState: LazyGridState,
+    listState: LazyListState,
+    listBottomPadding: Dp,
+    modifier: Modifier,
+    card: @Composable (T) -> Unit,
+    row: @Composable (T) -> Unit
+) {
+    val coroutineScope = rememberCoroutineScope()
+    val firstVisibleIndex by remember(collectionLayout) {
+        derivedStateOf {
+            if (collectionLayout == CollectionLayout.GRID) gridState.firstVisibleItemIndex else listState.firstVisibleItemIndex
+        }
+    }
+    Box(modifier = modifier.fillMaxSize()) {
+        if (collectionLayout == CollectionLayout.GRID) {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(gridColumns),
+                modifier = Modifier.fillMaxSize(),
+                state = gridState,
+                contentPadding = PaddingValues(start = 24.dp, end = if (showLetters) 28.dp else 24.dp, top = 4.dp, bottom = listBottomPadding + 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                items(groups, key = key) { card(it) }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                state = listState,
+                contentPadding = PaddingValues(start = 0.dp, end = 24.dp, top = 4.dp, bottom = listBottomPadding)
+            ) {
+                items(groups, key = key) { row(it) }
+            }
+        }
+
+        if (showLetters) {
+            FastScrollIndexRail(
+                items = groups,
+                labelExtractor = label,
+                countLabel = countLabel,
+                bottomPadding = listBottomPadding,
+                firstVisibleIndex = firstVisibleIndex,
+                onScrollToIndex = { index ->
+                    coroutineScope.launch {
+                        if (collectionLayout == CollectionLayout.GRID) {
+                            gridState.scrollToItem(index)
+                        } else {
+                            listState.scrollToItem(index)
+                        }
+                    }
+                },
+                modifier = Modifier.align(Alignment.CenterEnd)
+            )
+        }
+    }
+}
+
+@Composable
+internal fun FoldersTab(
+    folders: List<FolderGroup>,
+    sortOrder: FolderSortOrder,
+    collectionLayout: CollectionLayout,
+    gridColumns: Int = 2,
+    gridState: LazyGridState,
+    listState: LazyListState,
+    listBottomPadding: Dp,
+    onNavigateToFolder: (String) -> Unit,
+    onPlayGroup: (List<Song>) -> Unit,
+    onChangeCover: (FolderGroup) -> Unit,
+    selectedIds: Set<String> = emptySet(),
+    selectionMode: Boolean = false,
+    onToggleSelect: (String) -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    if (folders.isEmpty()) {
+        EmptyState(
+            catRes = AppR.drawable.cat_calico_player,
+            title = stringResource(AppR.string.library_no_folders),
+            message = stringResource(AppR.string.library_empty_message),
+            modifier = modifier.fillMaxSize()
+        )
+    } else {
+        GroupCollection(
+            groups = folders,
+            key = { it.folderPath },
+            label = { it.folderName },
+            countLabel = AppR.plurals.library_folders,
+            showLetters = !sortOrder.kind.numeric,
+            collectionLayout = collectionLayout,
+            gridColumns = gridColumns,
+            gridState = gridState,
+            listState = listState,
+            listBottomPadding = listBottomPadding,
+            modifier = modifier,
+            card = { group ->
+                FolderCard(
+                    group = group,
+                    selected = group.folderPath in selectedIds,
+                    selectionMode = selectionMode,
+                    onClick = { if (selectionMode) onToggleSelect(group.folderPath) else onNavigateToFolder(group.folderPath) },
+                    onLongClick = { onToggleSelect(group.folderPath) },
+                    onChangeCover = { onChangeCover(group) },
+                    onPlay = { onPlayGroup(group.songs) }
+                )
+            },
+            row = { group ->
+                FolderListRow(
+                    group = group,
+                    selected = group.folderPath in selectedIds,
+                    selectionMode = selectionMode,
+                    onClick = { if (selectionMode) onToggleSelect(group.folderPath) else onNavigateToFolder(group.folderPath) },
+                    onLongClick = { onToggleSelect(group.folderPath) },
+                    onChangeCover = { onChangeCover(group) },
+                    onPlay = { onPlayGroup(group.songs) }
+                )
+            }
+        )
+    }
+}

@@ -1,0 +1,397 @@
+package com.navily.music.ui.screens.settings
+
+import com.navily.music.ui.components.PageHeader
+import androidx.compose.ui.semantics.Role
+import com.navily.music.ui.util.tapScaleChoice
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.exoplayer.offline.Download
+import com.composables.icons.lucide.R
+import com.navily.music.ui.components.AppDialog
+import com.navily.music.ui.components.PillStyle
+import com.navily.music.R as AppR
+import com.navily.music.data.download.DEFAULT_MAX_CACHE_BYTES
+import com.navily.music.data.download.DOWNLOAD_CACHE_LIMIT_OPTIONS_MB
+import com.navily.music.data.download.DownloadSettingsRepository
+import com.navily.music.data.download.SongDownloadRepository
+import com.navily.music.data.library.FavoritesRepository
+import com.navily.music.data.library.MusicSource
+import com.navily.music.data.library.Song
+import com.navily.music.data.settings.AppPreferences
+import com.navily.music.data.settings.AppPreferencesRepository
+import com.navily.music.ui.components.AlbumArt
+import com.navily.music.ui.components.EmptyState
+import com.navily.music.ui.components.PressDepthIconButton
+import com.navily.music.ui.screens.library.LibraryUiState
+import com.navily.music.ui.screens.library.LibraryViewModel
+import kotlinx.coroutines.launch
+
+private val downloadLimitOptions = DOWNLOAD_CACHE_LIMIT_OPTIONS_MB.map { it * 1024L * 1024 }
+
+private val ICON_INSET = 12.dp
+
+@OptIn(ExperimentalMaterial3Api::class)
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@Composable
+fun DownloadsScreen(libraryViewModel: LibraryViewModel, onBack: () -> Unit, modifier: Modifier = Modifier, listBottomPadding: Dp = 0.dp) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val downloadRepository = remember { SongDownloadRepository.getInstance(context) }
+    val downloadSettingsRepository = remember { DownloadSettingsRepository(context) }
+    val appPreferencesRepository = remember { AppPreferencesRepository(context) }
+    val downloads by downloadRepository.downloads.collectAsStateWithLifecycle()
+    val maxCacheBytes by downloadSettingsRepository.maxCacheBytes.collectAsStateWithLifecycle(initialValue = DEFAULT_MAX_CACHE_BYTES)
+    val appPreferences by appPreferencesRepository.preferences.collectAsStateWithLifecycle(initialValue = AppPreferences())
+    val libraryState by libraryViewModel.uiState.collectAsStateWithLifecycle()
+    val librarySongs = (libraryState as? LibraryUiState.Loaded)?.songs.orEmpty()
+
+    val notInLibrary = stringResource(AppR.string.downloads_not_in_library)
+    val trackedDownloads = remember(downloads, libraryState) {
+        val songsById = librarySongs.associateBy { it.id }
+        if (libraryState is LibraryUiState.Loading) emptyList()
+        else downloads.values.map { download ->
+            val id = download.request.id
+            val song = songsById[id] ?: Song(
+                id = id,
+                title = String(download.request.data).ifEmpty { id },
+                artist = notInLibrary,
+                album = "",
+                albumId = "",
+                durationMs = 0L,
+                contentUri = download.request.uri,
+                source = if (id.startsWith("jellyfin:")) MusicSource.Jellyfin else MusicSource.Subsonic
+            )
+            song to download
+        }
+    }
+    val completed = trackedDownloads.filter { (_, download) -> download.state == Download.STATE_COMPLETED }
+    val activeDownloads = trackedDownloads.filter { (_, download) ->
+        download.state == Download.STATE_QUEUED ||
+            download.state == Download.STATE_DOWNLOADING ||
+            download.state == Download.STATE_STOPPED ||
+            download.state == Download.STATE_RESTARTING
+    }
+    val favoritesRepository = remember { FavoritesRepository(context) }
+    val favoriteIds by favoritesRepository.favoriteIds.collectAsStateWithLifecycle(initialValue = emptySet())
+    val undownloadedLiked = remember(librarySongs, favoriteIds, downloads) {
+        librarySongs.filter {
+            (it.isFavorite || it.id in favoriteIds) &&
+                it.source != MusicSource.Local &&
+                downloads[it.id]?.state != Download.STATE_COMPLETED
+        }
+    }
+    val totalBytes = completed.sumOf { it.second.bytesDownloaded }
+    var showRemoveAllConfirm by remember { mutableStateOf(false) }
+    var showRemoveOldestConfirm by remember { mutableStateOf(false) }
+    var showStorageLimitPicker by remember { mutableStateOf(false) }
+
+    Column(modifier = modifier.fillMaxSize()) {
+        PageHeader(
+            stringResource(AppR.string.downloads_title),
+            onBack,
+            subtitle = stringResource(AppR.string.downloads_storage_used, formatBytes(totalBytes), formatBytes(maxCacheBytes))
+        ) {
+            if (completed.isNotEmpty()) {
+                PressDepthIconButton(
+                    iconRes = R.drawable.lucide_ic_trash_2,
+                    contentDescription = stringResource(AppR.string.downloads_remove_all_description),
+                    onClick = { showRemoveAllConfirm = true },
+                    modifier = Modifier.offset(x = ICON_INSET)
+                )
+            }
+        }
+
+        val autoDownloadFavorites by downloadSettingsRepository.autoDownloadFavorites.collectAsStateWithLifecycle(initialValue = false)
+        LazyColumn(modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = listBottomPadding + 24.dp)) {
+            item {
+                SettingsSection {
+                    ToggleRow(
+                        title = stringResource(AppR.string.downloads_wifi_only),
+                        checked = appPreferences.wifiOnlyDownloads,
+                        onCheckedChange = { scope.launch { appPreferencesRepository.setWifiOnlyDownloads(it) } },
+                        iconRes = R.drawable.lucide_ic_wifi
+                    )
+                    SettingsDivider()
+                    ToggleRow(
+                        title = stringResource(AppR.string.download_rules_liked),
+                        subtitle = stringResource(AppR.string.download_rules_liked_description),
+                        checked = autoDownloadFavorites,
+                        onCheckedChange = { scope.launch { downloadSettingsRepository.setAutoDownloadFavorites(it) } },
+                        iconRes = R.drawable.lucide_ic_heart
+                    )
+                    SettingsDivider()
+                    if (undownloadedLiked.isNotEmpty()) {
+                        ActionRow(
+                            title = stringResource(AppR.string.downloads_liked_title),
+                            subtitle = pluralStringResource(
+                                AppR.plurals.downloads_liked_available,
+                                undownloadedLiked.size,
+                                undownloadedLiked.size
+                            ),
+                            iconRes = R.drawable.lucide_ic_download,
+                            onClick = { undownloadedLiked.forEach(downloadRepository::download) }
+                        )
+                        SettingsDivider()
+                    }
+                    if (completed.isNotEmpty()) {
+                        ActionRow(
+                            title = stringResource(AppR.string.downloads_remove_oldest),
+                            iconRes = R.drawable.lucide_ic_trash_2,
+                            onClick = { showRemoveOldestConfirm = true }
+                        )
+                        SettingsDivider()
+                    }
+                    NavigationRow(
+                        title = stringResource(AppR.string.downloads_storage_limit),
+                        subtitle = stringResource(AppR.string.downloads_storage_limit_description, formatBytes(maxCacheBytes)),
+                        iconRes = R.drawable.lucide_ic_hard_drive,
+                        onClick = { showStorageLimitPicker = true }
+                    )
+                }
+            }
+            if (activeDownloads.isEmpty() && completed.isEmpty()) {
+                item {
+                    EmptyState(
+                        catRes = AppR.drawable.cat_calico_player,
+                        title = stringResource(AppR.string.downloads_empty_title),
+                        message = stringResource(AppR.string.downloads_empty_message),
+                        modifier = Modifier.fillParentMaxHeight(0.6f)
+                    )
+                }
+            }
+            if (activeDownloads.isNotEmpty()) {
+                item { DownloadSectionHeader(stringResource(AppR.string.downloads_in_progress)) }
+                items(activeDownloads, key = { (song, _) -> song.id }) { (song, download) ->
+                    ActiveDownloadRow(song = song, download = download, onRemove = { downloadRepository.remove(song.id) })
+                }
+            }
+            if (completed.isNotEmpty()) {
+                item { DownloadSectionHeader(stringResource(AppR.string.downloads_downloaded)) }
+                items(completed, key = { (song, _) -> song.id }) { (song, download) ->
+                    DownloadedSongRow(
+                        song = song,
+                        bytes = download.bytesDownloaded,
+                        onRemove = { downloadRepository.remove(song.id) }
+                    )
+                }
+            }
+        }
+    }
+
+    if (showRemoveAllConfirm) {
+        AppDialog(
+            title = stringResource(AppR.string.downloads_remove_all_title),
+            message = stringResource(AppR.string.download_rules_remove_all_message),
+            onDismiss = { showRemoveAllConfirm = false },
+            dismissLabel = stringResource(AppR.string.action_cancel),
+            confirmLabel = stringResource(AppR.string.downloads_remove_all_action),
+            confirmStyle = PillStyle.DESTRUCTIVE,
+            onConfirm = {
+                showRemoveAllConfirm = false
+                scope.launch { downloadRepository.removeAll() }
+            }
+        )
+    }
+
+    if (showRemoveOldestConfirm) {
+        val oldest = completed.minByOrNull { (_, download) -> download.updateTimeMs }
+        AppDialog(
+            title = stringResource(AppR.string.downloads_remove_oldest_title),
+            message = stringResource(AppR.string.downloads_remove_oldest_message, oldest?.first?.title.orEmpty()),
+            onDismiss = { showRemoveOldestConfirm = false },
+            dismissLabel = stringResource(AppR.string.action_cancel),
+            confirmLabel = stringResource(AppR.string.action_remove),
+            confirmStyle = PillStyle.DESTRUCTIVE,
+            onConfirm = {
+                oldest?.let { (song, _) -> downloadRepository.remove(song.id) }
+                showRemoveOldestConfirm = false
+            }
+        )
+    }
+
+    if (showStorageLimitPicker) {
+        ModalBottomSheet(
+            onDismissRequest = { showStorageLimitPicker = false },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            tonalElevation = 0.dp
+        ) {
+            Column(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 28.dp)) {
+                Text(stringResource(AppR.string.downloads_limit_title), style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    stringResource(AppR.string.downloads_limit_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp, bottom = 20.dp)
+                )
+                downloadLimitOptions.forEach { limit ->
+                    val selected = limit == maxCacheBytes
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                if (selected) MaterialTheme.colorScheme.surfaceContainerHighest
+                                else MaterialTheme.colorScheme.surfaceContainerLow
+                            )
+                            .border(
+                                if (selected) 1.dp else 0.5.dp,
+                                if (selected) MaterialTheme.colorScheme.tertiary
+                                else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                                RoundedCornerShape(16.dp)
+                            )
+                            .tapScaleChoice(selected, Role.RadioButton) {
+                                scope.launch { downloadSettingsRepository.setMaxCacheBytes(limit) }
+                                showStorageLimitPicker = false
+                            }
+                            .padding(horizontal = 18.dp, vertical = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                formatBytes(limit),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = if (selected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                stringResource(
+                                    if (selected) AppR.string.downloads_current_limit
+                                    else AppR.string.downloads_offline_storage
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (selected) {
+                            Icon(
+                                painter = painterResource(R.drawable.lucide_ic_check),
+                                contentDescription = stringResource(AppR.string.downloads_selected),
+                                tint = MaterialTheme.colorScheme.tertiary
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DownloadSectionHeader(label: String) {
+    Spacer(Modifier.height(24.dp))
+    SettingsSectionTitle(label)
+}
+
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@Composable
+private fun ActiveDownloadRow(song: Song, download: Download, onRemove: () -> Unit) {
+    val progress = (download.percentDownloaded / 100f).takeIf { it in 0f..1f }
+    val status = when (download.state) {
+        Download.STATE_DOWNLOADING -> progress?.let {
+            stringResource(AppR.string.downloads_status_downloading_percent, (it * 100).toInt())
+        } ?: stringResource(AppR.string.downloads_status_downloading)
+        Download.STATE_RESTARTING -> stringResource(AppR.string.downloads_status_restarting)
+        else -> stringResource(AppR.string.downloads_status_queued)
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp))) {
+            AlbumArt(song = song, modifier = Modifier.fillMaxSize())
+        }
+        Spacer(Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(status, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (progress != null) {
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    color = MaterialTheme.colorScheme.tertiary,
+                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+            }
+        }
+        PressDepthIconButton(
+            iconRes = R.drawable.lucide_ic_x,
+            contentDescription = stringResource(AppR.string.downloads_cancel_download),
+            onClick = onRemove,
+            modifier = Modifier.offset(x = ICON_INSET)
+        )
+    }
+}
+
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@Composable
+private fun DownloadedSongRow(song: Song, bytes: Long, onRemove: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp))) {
+            AlbumArt(song = song, modifier = Modifier.fillMaxSize())
+        }
+        Spacer(Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(AppR.string.downloads_song_storage, song.artist, formatBytes(bytes)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        PressDepthIconButton(
+            iconRes = R.drawable.lucide_ic_trash_2,
+            contentDescription = stringResource(AppR.string.downloads_remove_download),
+            onClick = onRemove,
+            modifier = Modifier.offset(x = ICON_INSET)
+        )
+    }
+}
+
+private fun formatBytes(bytes: Long): String = when {
+    bytes >= 1024 * 1024 * 1024 -> "%.1f GB".format(bytes / (1024.0 * 1024 * 1024))
+    bytes >= 1024 * 1024 -> "%.0f MB".format(bytes / (1024.0 * 1024))
+    else -> "%.0f KB".format(bytes / 1024.0)
+}

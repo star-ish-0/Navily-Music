@@ -1,0 +1,420 @@
+package com.navily.music.ui.screens.settings
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.navily.music.BuildConfig
+import com.navily.music.data.device.DesktopRemoteRepository
+import com.navily.music.data.device.DesktopRemoteState
+import com.navily.music.data.download.DownloadSettingsRepository
+import com.navily.music.data.download.SongDownloadRepository
+import com.navily.music.data.library.FolderFilterConfig
+import com.navily.music.data.library.LibraryFolderRepository
+import com.navily.music.data.settings.EffectsLevel
+import com.navily.music.data.settings.AppFontFamily
+import com.navily.music.data.settings.AppPreferences
+import com.navily.music.data.settings.AppPreferencesRepository
+import com.navily.music.data.settings.DefaultLibraryTab
+import com.navily.music.data.settings.NavTab
+import com.navily.music.data.settings.DefaultSortMetric
+import com.navily.music.data.settings.DefaultStartScreen
+import com.navily.music.data.settings.ExternalService
+import com.navily.music.data.settings.HomeSection
+import com.navily.music.data.settings.LyricsActiveStyle
+import com.navily.music.data.settings.LyricsAlignment
+import com.navily.music.data.settings.LyricsFontFamily
+import com.navily.music.data.settings.LyricsFontSize
+import com.navily.music.data.settings.MiniPlayerAction
+import com.navily.music.data.settings.VisualizerStyle
+import com.navily.music.data.settings.NowPlayingBackdropStyle
+import com.navily.music.data.settings.PlayerControlsStyle
+import com.navily.music.data.settings.SeekBarStyle
+import com.navily.music.data.settings.ServiceSettings
+import com.navily.music.data.settings.ServiceSettingsRepository
+import com.navily.music.data.settings.AppTheme
+import com.navily.music.data.settings.ThemeAccent
+import com.navily.music.data.settings.TrackRowDensity
+import com.navily.music.data.streaming.StreamingProtocol
+import com.navily.music.data.streaming.StreamingServerConfig
+import com.navily.music.data.streaming.StreamingServerRepository
+import com.navily.music.data.update.GitHubUpdateChecker
+import com.navily.music.data.update.UpdateCheckResult
+import com.navily.music.data.stats.ListeningStatsRepository
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+data class SettingsUiState(
+    val subsonic: StreamingServerConfig = StreamingServerConfig(),
+    val jellyfin: StreamingServerConfig = StreamingServerConfig(),
+    val services: ServiceSettings = ServiceSettings(),
+    val folderFilter: FolderFilterConfig = FolderFilterConfig(),
+    val preferences: AppPreferences = AppPreferences()
+)
+
+class SettingsViewModel(app: Application) : AndroidViewModel(app) {
+    fun deleteListeningRecord(onFailed: () -> Unit) = ListeningStatsRepository(getApplication()).deleteRecord(onFailed)
+
+    val pairedComputer: StateFlow<DesktopRemoteState> = DesktopRemoteRepository.getInstance(app).state
+
+    private val serverRepository = StreamingServerRepository(app)
+    private val serviceSettingsRepository = ServiceSettingsRepository(app)
+    private val libraryFolderRepository = LibraryFolderRepository(app)
+    private val appPreferencesRepository = AppPreferencesRepository(app)
+    private val downloadSettingsRepository = DownloadSettingsRepository(app)
+    private val updateChecker = GitHubUpdateChecker()
+    private val currentVersion = BuildConfig.VERSION_NAME
+
+    val downloadRules = downloadSettingsRepository.rules
+    val downloadPlan = SongDownloadRepository.getInstance(app).plan
+    val downloads = SongDownloadRepository.getInstance(app).downloads
+
+    val uiState: StateFlow<SettingsUiState> = combine(
+        serverRepository.config(StreamingProtocol.SUBSONIC),
+        serverRepository.config(StreamingProtocol.JELLYFIN),
+        serviceSettingsRepository.settings,
+        libraryFolderRepository.folderFilterConfig,
+        appPreferencesRepository.preferences
+    ) { subsonic, jellyfin, services, folderFilter, preferences ->
+        SettingsUiState(subsonic, jellyfin, services, folderFilter, preferences)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsUiState())
+
+    private val _updateCheckResult = MutableStateFlow<UpdateCheckResult?>(null)
+    val updateCheckResult: StateFlow<UpdateCheckResult?> = _updateCheckResult.asStateFlow()
+
+    fun disconnect(protocol: StreamingProtocol) {
+        viewModelScope.launch { withContext(NonCancellable) { serverRepository.disconnect(protocol) } }
+    }
+
+    fun setOfflineBlackoutMode(enabled: Boolean) {
+        viewModelScope.launch { serviceSettingsRepository.setOfflineBlackoutMode(enabled) }
+    }
+
+    fun setServiceEnabled(service: ExternalService, enabled: Boolean) {
+        viewModelScope.launch { serviceSettingsRepository.setEnabled(service, enabled) }
+    }
+
+    fun checkForUpdate() {
+        viewModelScope.launch {
+            if (!serviceSettingsRepository.settings.first().isEnabled(ExternalService.GITHUB_UPDATES)) {
+                _updateCheckResult.value = UpdateCheckResult.UpToDate
+                return@launch
+            }
+            _updateCheckResult.value = null
+            _updateCheckResult.value = updateChecker.checkForUpdate(currentVersion)
+        }
+    }
+
+    fun setDefaultStartScreen(screen: DefaultStartScreen) {
+        viewModelScope.launch { appPreferencesRepository.setDefaultStartScreen(screen) }
+    }
+
+    fun setResumeQueueOnLaunch(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setResumeQueueOnLaunch(enabled) }
+    }
+
+    fun setReplayGainEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setReplayGainEnabled(enabled) }
+    }
+
+    fun setPauseOnHeadphoneDisconnect(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setPauseOnHeadphoneDisconnect(enabled) }
+    }
+
+    fun setKeepPlayingWhenClosed(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setKeepPlayingWhenClosed(enabled) }
+    }
+
+    fun setPauseForOtherApps(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setPauseForOtherApps(enabled) }
+    }
+
+    fun setKeepScreenOnLyrics(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setKeepScreenOnLyrics(enabled) }
+    }
+
+    fun setLyricsFontSize(size: LyricsFontSize) {
+        viewModelScope.launch { appPreferencesRepository.setLyricsFontSize(size) }
+    }
+
+    fun setLocalLrcPriority(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setLocalLrcPriority(enabled) }
+    }
+
+    fun setLyricsForSearch(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setLyricsForSearch(enabled) }
+    }
+
+    fun setLyricsForSearchOnMobileData(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setLyricsForSearchOnMobileData(enabled) }
+    }
+
+    fun setIgnoreShortAudioClips(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setIgnoreShortAudioClips(enabled) }
+    }
+
+    fun setShowHomeRecentlyPlayed(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowHomeRecentlyPlayed(enabled) }
+    }
+
+    fun setShowHomeHeavyRotation(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowHomeHeavyRotation(enabled) }
+    }
+
+    fun setShowHomeRecentlyAdded(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowHomeRecentlyAdded(enabled) }
+    }
+
+    fun setShowHomeForgottenFavorites(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowHomeForgottenFavorites(enabled) }
+    }
+
+    fun setShowHomeOnThisDay(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowHomeOnThisDay(enabled) }
+    }
+
+    fun setShowMiniPlayerProgress(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowMiniPlayerProgress(enabled) }
+    }
+
+    fun moveHomeSection(section: HomeSection, offset: Int) {
+        val order = uiState.value.preferences.homeSectionOrder.toMutableList()
+        val from = order.indexOf(section)
+        val to = (from + offset).coerceIn(order.indices)
+        if (from != -1 && from != to) {
+            order.add(to, order.removeAt(from))
+            viewModelScope.launch { appPreferencesRepository.setHomeSectionOrder(order) }
+        }
+    }
+
+    fun setMiniPlayerButtonShown(id: MiniPlayerAction, shown: Boolean) {
+        viewModelScope.launch {
+            appPreferencesRepository.updateMiniPlayerButtons { buttons -> buttons.map { if (it.id == id) it.copy(shown = shown) else it } }
+        }
+    }
+
+    fun moveMiniPlayerButton(id: MiniPlayerAction, offset: Int) {
+        viewModelScope.launch {
+            appPreferencesRepository.updateMiniPlayerButtons { saved ->
+                val buttons = saved.toMutableList()
+                val from = buttons.indexOfFirst { it.id == id }
+                if (from != -1) buttons.add((from + offset).coerceIn(buttons.indices), buttons.removeAt(from))
+                buttons
+            }
+        }
+    }
+
+    fun setPlayerControlsStyle(style: PlayerControlsStyle) {
+        viewModelScope.launch { appPreferencesRepository.setPlayerControlsStyle(style) }
+    }
+
+    fun setSeekBarStyle(style: SeekBarStyle) {
+        viewModelScope.launch { appPreferencesRepository.setSeekBarStyle(style) }
+    }
+
+    fun setArtworkAccentEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setArtworkAccentEnabled(enabled) }
+    }
+
+    fun setMatchComputerLook(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setMatchComputerLook(enabled) }
+    }
+
+    fun setThemeAccent(accent: ThemeAccent) {
+        viewModelScope.launch { appPreferencesRepository.setThemeAccent(accent) }
+    }
+
+    fun setCustomAccentColor(colorValue: Long) {
+        viewModelScope.launch { appPreferencesRepository.setCustomAccentColorAndAccent(colorValue) }
+    }
+
+    fun setAppTheme(theme: AppTheme) {
+        viewModelScope.launch { appPreferencesRepository.setAppTheme(theme) }
+    }
+
+    fun setDefaultLibraryTab(tab: DefaultLibraryTab) {
+        viewModelScope.launch { appPreferencesRepository.setDefaultLibraryTab(tab) }
+    }
+
+    fun moveLibraryTab(tab: DefaultLibraryTab, offset: Int) {
+        val order = uiState.value.preferences.libraryTabOrder.toMutableList()
+        val from = order.indexOf(tab)
+        val to = (from + offset).coerceIn(order.indices)
+        if (from != -1 && from != to) {
+            order.add(to, order.removeAt(from))
+            viewModelScope.launch { appPreferencesRepository.setLibraryTabOrder(order) }
+        }
+    }
+
+    fun moveNavTab(tab: NavTab, offset: Int) {
+        viewModelScope.launch { appPreferencesRepository.moveNavTab(tab, offset) }
+    }
+
+    fun setNavTabVisible(tab: NavTab, visible: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setNavTabVisible(tab, visible) }
+    }
+
+    fun setLibraryTabVisible(tab: DefaultLibraryTab, visible: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setLibraryTabVisible(tab, visible) }
+    }
+
+    fun setAlbumArtCornerRadiusDp(radius: Int) {
+        viewModelScope.launch { appPreferencesRepository.setAlbumArtCornerRadiusDp(radius) }
+    }
+
+    fun setShowRemainingTime(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowRemainingTime(enabled) }
+    }
+
+    fun setHapticFeedbackEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setHapticFeedbackEnabled(enabled) }
+    }
+
+    fun setCrossfadeSeconds(seconds: Int) {
+        viewModelScope.launch { appPreferencesRepository.setCrossfadeSeconds(seconds) }
+    }
+
+    fun setStreamQualityWifiKbps(kbps: Int) {
+        viewModelScope.launch { appPreferencesRepository.setStreamQualityWifiKbps(kbps) }
+    }
+
+    fun setStreamQualityMobileKbps(kbps: Int) {
+        viewModelScope.launch { appPreferencesRepository.setStreamQualityMobileKbps(kbps) }
+    }
+
+    fun setSkipSilence(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setSkipSilence(enabled) }
+    }
+
+    fun setReplayGainPreAmpDb(db: Int) {
+        viewModelScope.launch { appPreferencesRepository.setReplayGainPreAmpDb(db) }
+    }
+
+    fun setMonoAudio(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setMonoAudio(enabled) }
+    }
+
+    fun setAutoplayEverySource(everySource: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setAutoplayEverySource(everySource) }
+    }
+
+    fun setAutoplayEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setAutoplayEnabled(enabled) }
+    }
+
+    fun setVolumeLimitEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setVolumeLimitEnabled(enabled) }
+    }
+
+    fun setMaxVolumePercent(percent: Int) {
+        viewModelScope.launch { appPreferencesRepository.setMaxVolumePercent(percent) }
+    }
+
+    fun setGridColumnCount(columns: Int) {
+        viewModelScope.launch { appPreferencesRepository.setGridColumnCount(columns) }
+    }
+
+    fun setTrackRowDensity(density: TrackRowDensity) {
+        viewModelScope.launch { appPreferencesRepository.setTrackRowDensity(density) }
+    }
+
+    fun setDefaultSortMetric(metric: DefaultSortMetric) {
+        viewModelScope.launch { appPreferencesRepository.setDefaultSortMetric(metric) }
+    }
+
+    fun setShowAudioQualityBadge(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowAudioQualityBadge(enabled) }
+    }
+
+    fun setEffects(level: EffectsLevel?) {
+        viewModelScope.launch { appPreferencesRepository.setEffects(level) }
+    }
+
+    fun setShowNowPlayingBlur(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShowNowPlayingBlur(enabled) }
+    }
+
+    fun setNowPlayingVisualizer(style: VisualizerStyle) {
+        viewModelScope.launch { appPreferencesRepository.setNowPlayingVisualizer(style) }
+    }
+
+    fun setSwipeUpLyricsEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setSwipeUpLyricsEnabled(enabled) }
+    }
+
+    fun setShakeToSkipEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setShakeToSkipEnabled(enabled) }
+    }
+
+    fun setShakeSensitivity(sensitivity: Int) {
+        viewModelScope.launch { appPreferencesRepository.setShakeSensitivity(sensitivity) }
+    }
+
+    fun setFlipToPauseEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setFlipToPauseEnabled(enabled) }
+    }
+
+    fun setProximityWaveSkipEnabled(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setProximityWaveSkipEnabled(enabled) }
+    }
+
+    fun setMiniPlayerSwipeToSkip(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setMiniPlayerSwipeToSkip(enabled) }
+    }
+
+    fun setNowPlayingBackdropStyle(style: NowPlayingBackdropStyle) {
+        viewModelScope.launch { appPreferencesRepository.setNowPlayingBackdropStyle(style) }
+    }
+
+    fun setLyricsAlignment(alignment: LyricsAlignment) {
+        viewModelScope.launch { appPreferencesRepository.setLyricsAlignment(alignment) }
+    }
+
+    fun setLyricsActiveStyle(style: LyricsActiveStyle) {
+        viewModelScope.launch { appPreferencesRepository.setLyricsActiveStyle(style) }
+    }
+
+    fun setLyricsFontFamily(fontFamily: LyricsFontFamily) {
+        viewModelScope.launch { appPreferencesRepository.setLyricsFontFamily(fontFamily) }
+    }
+
+    fun setAppFontFamily(fontFamily: AppFontFamily) {
+        viewModelScope.launch { appPreferencesRepository.setAppFontFamily(fontFamily) }
+    }
+
+    fun setMaxCacheSizeMb(sizeMb: Int) {
+        viewModelScope.launch { downloadSettingsRepository.setMaxCacheBytes(sizeMb * 1024L * 1024L) }
+    }
+
+    fun setAutoDownloadFavorites(enabled: Boolean) {
+        viewModelScope.launch { downloadSettingsRepository.setAutoDownloadFavorites(enabled) }
+    }
+
+    fun setDownloadMostPlayed(count: Int) {
+        viewModelScope.launch { downloadSettingsRepository.setMostPlayed(count) }
+    }
+
+    fun setDownloadRecentlyPlayed(count: Int) {
+        viewModelScope.launch { downloadSettingsRepository.setRecentlyPlayed(count) }
+    }
+
+    fun setDownloadKbps(kbps: Int) {
+        viewModelScope.launch { downloadSettingsRepository.setDownloadKbps(kbps) }
+    }
+
+    // Rules first, so they don't fetch the songs again.
+    fun removeAllDownloads() {
+        viewModelScope.launch { SongDownloadRepository.getInstance(getApplication()).removeAll() }
+    }
+
+    fun setAutoDriveModeBluetooth(enabled: Boolean) {
+        viewModelScope.launch { appPreferencesRepository.setAutoDriveModeBluetooth(enabled) }
+    }
+}

@@ -1,0 +1,94 @@
+package com.navily.music.ui.screens.onboarding
+
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.R
+import com.navily.music.ui.components.AppDialog
+import com.navily.music.R as AppR
+import com.navily.music.data.backup.BackupRepository
+import com.navily.music.ui.util.hapticClick
+import kotlinx.coroutines.launch
+
+@Composable
+fun RestoreBackupScreen(onContinue: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val backupRepository = remember { BackupRepository(context) }
+    val restoreFailedMessage = stringResource(AppR.string.onboarding_restore_failed)
+    var failureMessage by remember { mutableStateOf<String?>(null) }
+    val musicAccessMessage = stringResource(AppR.string.backup_restore_needs_music)
+    var isRestoring by remember { mutableStateOf(false) }
+
+    val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) {
+            isRestoring = true
+            scope.launch {
+                try {
+                    val result = backupRepository.readBackup(uri)?.let { backupRepository.restoreBackup(it) }
+                    when {
+                        result?.isSuccess == true -> onContinue()
+                        result?.exceptionOrNull() is SecurityException -> failureMessage = musicAccessMessage
+                        else -> failureMessage = restoreFailedMessage
+                    }
+                } finally {
+                    isRestoring = false
+                }
+            }
+        }
+    }
+
+    Column(modifier = modifier.fillMaxSize().padding(24.dp)) {
+        OnboardingHeaderRow(currentStep = 1, totalSteps = 5, onSkip = onContinue.takeUnless { isRestoring })
+        Spacer(Modifier.height(10.dp))
+
+        Text(stringResource(AppR.string.onboarding_restore_title), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            stringResource(AppR.string.onboarding_restore_subtitle),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            verticalArrangement = Arrangement.Center
+        ) {
+            OnboardingHeroIcon(iconRes = R.drawable.lucide_ic_archive_restore)
+        }
+
+        Button(
+            onClick = hapticClick { restoreLauncher.launch(arrayOf("*/*")) },
+            enabled = !isRestoring,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(stringResource(AppR.string.onboarding_restore_choose)) }
+    }
+
+    failureMessage?.let { message ->
+        AppDialog(
+            title = stringResource(AppR.string.onboarding_restore_title),
+            message = message,
+            onDismiss = { failureMessage = null },
+            confirmLabel = stringResource(AppR.string.action_ok)
+        )
+    }
+}

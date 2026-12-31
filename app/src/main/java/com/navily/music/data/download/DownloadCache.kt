@@ -1,0 +1,50 @@
+@file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+
+package com.navily.music.data.download
+
+import android.content.Context
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.database.StandaloneDatabaseProvider
+import androidx.media3.datasource.cache.CacheKeyFactory
+import androidx.media3.datasource.cache.NoOpCacheEvictor
+import androidx.media3.datasource.cache.SimpleCache
+import java.io.File
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+
+// SimpleCache may only be opened once per process for a directory.
+@UnstableApi
+object DownloadCache {
+    @Volatile private var cache: SimpleCache? = null
+    private var database: StandaloneDatabaseProvider? = null
+
+    fun database(context: Context): StandaloneDatabaseProvider = synchronized(this) {
+        database ?: StandaloneDatabaseProvider(context).also { database = it }
+    }
+
+    fun get(context: Context): SimpleCache = cache ?: synchronized(this) {
+        cache ?: run {
+            // The rules keep within the space limit and never remove songs downloaded by hand.
+            SimpleCache(
+                File(context.filesDir, "song_downloads"),
+                NoOpCacheEvictor(),
+                database(context)
+            ).also { cache = it }
+        }
+    }
+}
+
+// Server URLs rotate their sign-in, so cache by song id.
+@UnstableApi
+val StreamCacheKeyFactory = CacheKeyFactory { dataSpec -> streamCacheKey(dataSpec.uri.toString()) }
+
+// Only server streams are keyed by song: other URLs can carry an id that names something else.
+internal fun streamCacheKey(url: String): String {
+    val parsed = url.toHttpUrlOrNull() ?: return url
+    val path = parsed.encodedPath
+    val segments = parsed.pathSegments
+    return when {
+        path.endsWith("/rest/stream.view") -> parsed.queryParameter("id")?.let { "subsonic:$it" }
+        path.contains("/Audio/") && path.endsWith("/universal") -> segments.getOrNull(segments.indexOf("Audio") + 1)?.let { "jellyfin:$it" }
+        else -> null
+    } ?: url
+}

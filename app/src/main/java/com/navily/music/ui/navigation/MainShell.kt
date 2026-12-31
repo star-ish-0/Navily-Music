@@ -1,0 +1,1331 @@
+@file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+
+package com.navily.music.ui.navigation
+
+import com.navily.music.ui.components.AppDialog
+import com.navily.music.data.library.byAlbumInOrder
+import com.navily.music.data.library.FavoritesRepository
+import com.navily.music.data.ResetSettings
+import androidx.core.net.toUri
+import com.navily.music.BuildConfig
+import com.navily.music.data.settings.ExternalService
+import com.navily.music.data.settings.ServiceSettingsRepository
+import com.navily.music.data.update.GitHubUpdateChecker
+import com.navily.music.data.update.UpdateCheckResult
+import com.navily.music.data.update.markUpdatePrompted
+import com.navily.music.data.update.markReleaseNotesSeen
+import com.navily.music.data.update.ReleaseSection
+import com.navily.music.data.update.unseenReleaseNotes
+import com.navily.music.ui.components.UpdateSheet
+import com.navily.music.ui.components.DiscordInviteSheet
+import com.navily.music.ui.components.WhatsNewSheet
+import com.navily.music.ui.components.LoadingBar
+import com.navily.music.data.update.updateToPrompt
+import android.net.Uri
+import android.provider.OpenableColumns
+import android.media.MediaMetadataRetriever
+import android.content.Context
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BottomSheetScaffold
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetScaffoldState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.navily.music.AppShortcutAction
+import com.navily.music.R as AppR
+import com.navily.music.data.library.MusicSource
+import com.navily.music.data.library.Playlist
+import com.navily.music.data.library.Song
+import com.navily.music.data.library.songsIn
+import com.navily.music.data.streaming.StreamingProtocol
+import com.navily.music.data.streaming.ServerAddresses
+import com.navily.music.data.streaming.StreamingServerRepository
+import com.navily.music.data.radio.RadioFavoritesRepository
+import com.navily.music.data.radio.toSong
+import com.navily.music.data.scrobble.ScrobbleAccount
+import com.navily.music.data.scrobble.ScrobbleSettingsRepository
+import com.navily.music.ui.components.MiniPlayerRow
+import com.navily.music.ui.components.loadSongArtwork
+import com.navily.music.ui.components.rememberLocalNetworkAccess
+import com.navily.music.ui.playback.PlaybackViewModel
+import com.navily.music.ui.screens.home.LumaHomeScreen
+import com.navily.music.ui.screens.library.AlbumDetailScreen
+import com.navily.music.ui.screens.library.ArtistDetailScreen
+import com.navily.music.ui.screens.library.ComputerLibraryScreen
+import com.navily.music.ui.screens.library.FolderDetailScreen
+import com.navily.music.ui.screens.library.GenreDetailScreen
+import com.navily.music.ui.screens.library.LibraryScreen
+import com.navily.music.ui.screens.library.LikedSongsScreen
+import com.navily.music.ui.screens.library.LibraryUiState
+import com.navily.music.ui.screens.library.LibraryViewModel
+import com.navily.music.ui.screens.library.PlaylistDetailScreen
+import com.navily.music.ui.screens.library.PlaylistViewModel
+import com.navily.music.ui.screens.library.SmartPlaylistScreen
+import com.navily.music.ui.screens.library.SmartPlaylistType
+import com.navily.music.ui.screens.nowplaying.DriveModeScreen
+import com.navily.music.ui.screens.nowplaying.LocalNowPlayingShown
+import com.navily.music.ui.screens.nowplaying.NowPlayingContent
+import com.navily.music.ui.screens.nowplaying.NowPlayingView
+import com.navily.music.ui.screens.onboarding.PairingScreen
+import com.navily.music.ui.screens.onboarding.PairingViewModel
+import com.navily.music.ui.screens.radio.RadioScreen
+import com.navily.music.ui.screens.search.SearchScreen
+import com.navily.music.ui.screens.settings.AboutLegalScreen
+import com.navily.music.ui.screens.settings.BackupRestoreScreen
+import com.navily.music.ui.screens.settings.ConnectServerScreen
+import com.navily.music.ui.screens.settings.DesktopRemoteScreen
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.navily.music.ui.screens.settings.DeviceConnectSheet
+import com.navily.music.data.backup.BackupRepository
+import com.navily.music.data.device.DesktopRemoteRepository
+import com.navily.music.ui.screens.settings.CreditsScreen
+import com.navily.music.ui.screens.settings.DeviceFirmwareScreen
+import com.navily.music.ui.screens.settings.DeviceNowPlayingScreen
+import com.navily.music.ui.screens.settings.DeviceSettingsScreen
+import com.navily.music.ui.screens.settings.DeviceStorageScreen
+import com.navily.music.ui.screens.settings.DeviceSyncScreen
+import com.navily.music.ui.screens.settings.DownloadsScreen
+import com.navily.music.ui.screens.settings.DuplicatesScreen
+import com.navily.music.ui.screens.settings.FixTagsScreen
+import com.navily.music.ui.screens.settings.EqualizerScreen
+import com.navily.music.ui.screens.settings.ExternalServicesScreen
+import com.navily.music.ui.screens.settings.ManageScanFoldersScreen
+import com.navily.music.ui.screens.settings.PlaybackPreferencesScreen
+import com.navily.music.ui.screens.settings.PrivacyScreen
+import com.navily.music.ui.screens.settings.ScrobbleSettingsScreen
+import com.navily.music.ui.screens.settings.SettingsScreen
+import com.navily.music.ui.screens.stats.StatsScreen
+import java.time.LocalDate
+import com.navily.music.data.stats.ListeningStatsRepository
+import com.navily.music.ui.screens.stats.RewindReadySheet
+import androidx.compose.foundation.isSystemInDarkTheme
+import com.navily.music.data.settings.shownTheme
+import com.navily.music.data.settings.AppPreferencesRepository
+import com.navily.music.data.settings.DefaultStartScreen
+import com.navily.music.data.settings.ThemeAccent
+import com.navily.music.ui.screens.settings.CustomizationAudioEngineScreen
+import com.navily.music.ui.screens.settings.CustomizationHomeFeedScreen
+import com.navily.music.ui.screens.settings.CustomizationListsScreen
+import com.navily.music.ui.util.isCarAudioDevice
+import com.navily.music.ui.util.rememberConnectedBluetoothDevice
+import com.navily.music.ui.screens.settings.CustomizationLyricsScreen
+import com.navily.music.ui.screens.settings.CustomizationGesturesScreen
+import com.navily.music.ui.screens.settings.CustomizationLibraryTabsScreen
+import com.navily.music.ui.screens.settings.CustomizationNavTabsScreen
+import com.navily.music.ui.screens.settings.CustomizationPlaybackScreen
+import com.navily.music.ui.screens.settings.CustomizationNowPlayingScreen
+import com.navily.music.ui.screens.settings.CustomizationRoute
+import com.navily.music.ui.screens.settings.CustomizationStartupLibraryScreen
+import com.navily.music.ui.screens.settings.CustomizationScreen
+import com.navily.music.ui.screens.settings.CustomizationStorageScreen
+import com.navily.music.ui.screens.settings.CustomizationThemeScreen
+import com.navily.music.ui.util.LocalAppPreferences
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import com.navily.music.ui.util.LocalPlayingSong
+import com.navily.music.ui.util.PlayingSong
+import com.navily.music.ui.theme.NavilyMusicTheme
+import com.navily.music.ui.theme.dominantArtworkAccent
+import com.navily.music.ui.util.DISCORD_INVITE_URL
+import com.navily.music.ui.util.openLink
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+
+object MainRoute {
+    const val HOME = "main/home"
+    const val LIBRARY = "main/library"
+    const val SEARCH = "main/search"
+    const val RADIO = "main/radio"
+    const val SETTINGS = "main/settings"
+    const val CUSTOMIZATION = "main/settings/customization"
+    const val CONNECT_SERVER = "main/connect/{protocol}"
+    fun connectServer(protocol: StreamingProtocol) = "main/connect/${protocol.name}"
+    const val ARTIST_DETAIL = "main/library/artist/{artist}"
+    fun artistDetail(artist: String) = "main/library/artist/${Uri.encode(artist)}"
+    const val ALBUM_DETAIL = "main/library/album/{albumId}"
+    fun albumDetail(albumId: String) = "main/library/album/${Uri.encode(albumId)}"
+    const val GENRE_DETAIL = "main/library/genre/{genre}"
+    fun genreDetail(genre: String) = "main/library/genre/${Uri.encode(genre)}"
+    val BOTTOM_TABS = listOf(HOME, LIBRARY, RADIO, SEARCH, STATS, SETTINGS)
+    const val FOLDER_DETAIL = "main/library/folder/{folderPath}"
+    fun folderDetail(folderPath: String) = "main/library/folder/${Uri.encode(folderPath)}"
+    const val PLAYLIST_DETAIL = "main/library/playlist/{playlistId}"
+    fun playlistDetail(playlistId: String) = "main/library/playlist/${Uri.encode(playlistId)}"
+    const val SMART_PLAYLIST_DETAIL = "main/library/smart_playlist/{type}"
+    fun smartPlaylistDetail(type: String) = "main/library/smart_playlist/$type"
+    const val LIKED_SONGS = "main/library/liked"
+    const val DRIVE_MODE = "main/drive_mode"
+    const val STATS = "main/stats"
+    const val MANAGE_SCAN_FOLDERS = "main/settings/scan_folders"
+    const val EXTERNAL_SERVICES = "main/settings/external_services"
+    const val EQUALIZER = "main/settings/equalizer"
+    const val BACKUP_RESTORE = "main/settings/backup_restore"
+    const val DOWNLOADS = "main/settings/downloads"
+    const val DUPLICATES = "main/settings/duplicates"
+    const val FIX_TAGS = "main/settings/fix_tags"
+    const val SLEEP_TIMER = "main/settings/sleep_timer"
+    const val PRIVACY = "main/settings/privacy"
+    // Unlinked until the hardware ships.
+    const val COMPANION_DEVICE = "main/settings/companion"
+    const val DESKTOP_REMOTE = "main/settings/desktop_remote"
+    const val COMPUTER_LIBRARY = "main/computer_library"
+    const val DEVICE_SYNC = "main/settings/companion/sync"
+    const val DEVICE_NOW_PLAYING = "main/settings/companion/now_playing"
+    const val DEVICE_STORAGE = "main/settings/companion/storage"
+    const val DEVICE_FIRMWARE = "main/settings/companion/firmware"
+    const val DEVICE_SETTINGS = "main/settings/companion/device_settings"
+    const val ABOUT_LEGAL = "main/settings/about_legal"
+    const val CREDITS = "main/settings/credits"
+    const val SCROBBLING = "main/settings/scrobbling"
+}
+
+private fun tabAwareEnter(tabOrder: List<String>): AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
+    val fromIndex = tabOrder.indexOf(initialState.destination.route)
+    val toIndex = tabOrder.indexOf(targetState.destination.route)
+    slideEnter(fromRight = fromIndex == -1 || toIndex == -1 || toIndex > fromIndex)
+}
+
+private fun tabAwareExit(tabOrder: List<String>): AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = {
+    val fromIndex = tabOrder.indexOf(initialState.destination.route)
+    val toIndex = tabOrder.indexOf(targetState.destination.route)
+    slideExit(toRight = fromIndex != -1 && toIndex != -1 && toIndex < fromIndex)
+}
+
+private fun resolvePlaylistMatch(q: String, songs: List<Song>, playlists: List<Playlist>): List<Song>? {
+    val playlist = playlists.firstOrNull { it.name.equals(q, ignoreCase = true) } ?: return null
+    return playlist.songsIn(songs, songs.filter { it.isFavorite }.mapTo(HashSet()) { it.id })
+}
+
+private suspend fun songForOpenedFile(context: Context, uri: Uri, librarySongs: List<Song>): Song? {
+    // A file manager may pass a file path instead of a content URI.
+    librarySongs.firstOrNull { it.contentUri == uri || (uri.scheme == "file" && it.filePath == uri.path) }?.let { return it }
+    return withContext(Dispatchers.IO) {
+        val name = runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) else null
+            }
+        }.getOrNull() ?: uri.lastPathSegment
+        val retriever = MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(context, uri)
+            fun tag(key: Int) = retriever.extractMetadata(key)?.takeIf { it.isNotBlank() }
+            Song(
+                id = uri.toString(),
+                title = tag(MediaMetadataRetriever.METADATA_KEY_TITLE) ?: name?.substringBeforeLast('.').orEmpty(),
+                artist = tag(MediaMetadataRetriever.METADATA_KEY_ARTIST).orEmpty(),
+                album = tag(MediaMetadataRetriever.METADATA_KEY_ALBUM).orEmpty(),
+                albumId = "",
+                durationMs = tag(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L,
+                contentUri = uri,
+                source = MusicSource.Local
+            )
+        } catch (e: RuntimeException) {
+            null
+        } finally {
+            retriever.release()
+        }
+    }
+}
+
+private fun resolvePlayMediaQueue(
+    query: String?,
+    songs: List<Song>,
+    playlists: List<Playlist>,
+    mediaType: String? = null,
+    artist: String? = null
+): List<Song> {
+    val q = query?.trim().orEmpty()
+    if (q.isEmpty()) return songs
+    when (mediaType?.uppercase()) {
+        "PLAYLIST" -> return resolvePlaylistMatch(q, songs, playlists).orEmpty()
+        "ARTIST" -> return songs.filter { it.artist.contains(q, ignoreCase = true) }
+        "ALBUM" -> return songs.filter { it.album.contains(q, ignoreCase = true) }.byAlbumInOrder()
+        "SONG", "TRACK" -> return songs.filter {
+            it.title.contains(q, ignoreCase = true) && (artist == null || it.artist.contains(artist, ignoreCase = true))
+        }
+    }
+    resolvePlaylistMatch(q, songs, playlists)?.let { return it }
+    songs.filter { it.artist.contains(q, ignoreCase = true) }.takeIf { it.isNotEmpty() }?.let { return it }
+    songs.filter { it.album.contains(q, ignoreCase = true) }.takeIf { it.isNotEmpty() }?.let { return it.byAlbumInOrder() }
+    return songs.filter { it.title.contains(q, ignoreCase = true) }
+}
+
+private val MINI_PLAYER_HEIGHT = 64.dp
+private val SHEET_CORNER_RADIUS = 28.dp
+// Keep in sync with BottomNavBar, or a seam shows under the mini player.
+private val NAV_BAR_TOTAL_HEIGHT = 68.dp
+private val NAV_RAIL_WIDTH = 80.dp
+private const val NAV_RAIL_MIN_WIDTH_DP = 600
+// Lets the saved device choice catch up before the next move.
+private const val TRANSFER_SETTLE_MS = 5_000L
+private const val DISCORD_INVITE_DELAY_MS = 3 * 24 * 60 * 60 * 1000L
+
+// An overlay, to avoid a measurement loop with the sheet scaffold.
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MainShell(
+    playbackViewModel: PlaybackViewModel,
+    modifier: Modifier = Modifier,
+    shortcutAction: String? = null,
+    shortcutQuery: String? = null,
+    shortcutMediaType: String? = null,
+    shortcutArtist: String? = null,
+    onShortcutHandled: () -> Unit = {}
+) {
+    val navController = rememberNavController()
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val context = LocalContext.current
+    val radioArtist = stringResource(AppR.string.source_radio)
+    val appPreferencesRepository = remember { AppPreferencesRepository(context) }
+    val preferences = LocalAppPreferences.current
+    val scope = rememberCoroutineScope()
+
+    var startTab by rememberSaveable { mutableStateOf<String?>(null) }
+    // Pages opened from Home are library pages, so the route can't say which tab they're under.
+    var currentTab by rememberSaveable { mutableStateOf(MainRoute.LIBRARY) }
+    LaunchedEffect(currentRoute) {
+        if (currentRoute in MainRoute.BOTTOM_TABS && (currentRoute != MainRoute.STATS || currentRoute == startTab)) {
+            currentTab = currentRoute ?: return@LaunchedEffect
+        }
+    }
+
+    fun navigateToTab(route: String) {
+        scope.launch { appPreferencesRepository.setLastOpenedRoute(route) }
+        if (route == currentTab) {
+            navController.popBackStack(route, inclusive = false)
+            return
+        }
+        currentTab = route
+        navController.navigate(route) {
+            startTab?.let { popUpTo(it) { saveState = true } }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    val visibleNavTabs = remember(preferences.navTabOrder, preferences.hiddenNavTabs) {
+        preferences.navTabOrder.filterNot { it in preferences.hiddenNavTabs }
+    }
+    val visibleTabRoutes = remember(visibleNavTabs) { visibleNavTabs.map { it.route() } }
+    var pagesReady by remember { mutableStateOf(false) }
+    val libraryViewModel: LibraryViewModel = viewModel()
+    val playlistViewModel: PlaylistViewModel = viewModel()
+    val pairingViewModel: PairingViewModel = viewModel()
+    val radioFavoritesRepository = remember { RadioFavoritesRepository(context) }
+    val libraryState by libraryViewModel.uiState.collectAsStateWithLifecycle()
+    val libraryRefreshing by libraryViewModel.isRefreshing.collectAsStateWithLifecycle()
+    val librarySongs = (libraryState as? LibraryUiState.Loaded)?.songs.orEmpty()
+    val playlists by playlistViewModel.playlists.collectAsStateWithLifecycle()
+    val skipRestoreForLaunchShortcut = remember { shortcutAction != null && shortcutAction != AppShortcutAction.OPEN_REWIND && shortcutAction != AppShortcutAction.OPEN_UPDATE }
+    LaunchedEffect(libraryState) {
+        if (!skipRestoreForLaunchShortcut) {
+            (libraryState as? LibraryUiState.Loaded)?.let { playbackViewModel.restoreIfNeeded(it.songs) }
+        }
+    }
+    val isHeroRoute = currentRoute == MainRoute.ARTIST_DETAIL || currentRoute == MainRoute.ALBUM_DETAIL
+    val showChrome = currentRoute != null && currentRoute != MainRoute.CONNECT_SERVER && currentRoute != MainRoute.DRIVE_MODE
+    val playbackState by playbackViewModel.playbackState.collectAsStateWithLifecycle()
+    val hasSong = playbackState.currentSong != null
+    val desktopRemote = remember { DesktopRemoteRepository.getInstance(context) }
+    val desktopState by desktopRemote.state.collectAsStateWithLifecycle()
+    val nearbyDesktops by desktopRemote.found.collectAsStateWithLifecycle()
+    val showDevicesButton = desktopState.address != null || (nearbyDesktops.isNotEmpty() && !desktopState.offlineBlackout)
+    var showDevices by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
+        desktopRemote.setInFront(true)
+        onPauseOrDispose { desktopRemote.setInFront(false) }
+    }
+    LifecycleResumeEffect(desktopState.controlling) {
+        if (desktopState.controlling) desktopRemote.startPolling()
+        onPauseOrDispose { if (desktopState.controlling) desktopRemote.stopPolling() }
+    }
+    var updatePrompt by remember { mutableStateOf<UpdateCheckResult.UpdateAvailable?>(null) }
+    var whatsNew by remember { mutableStateOf(emptyList<ReleaseSection>()) }
+    var discordInvite by remember { mutableStateOf(false) }
+    var resetSettings by remember { mutableStateOf(emptySet<String>()) }
+    var rewindOffer by rememberSaveable { mutableStateOf<Int?>(null) }
+    var rewindToOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    var rewindOnHome by rememberSaveable { mutableStateOf<String?>(null) }
+    fun openRewind(key: String) {
+        rewindToOpen = key
+        if (MainRoute.STATS in visibleTabRoutes) navigateToTab(MainRoute.STATS) else navController.navigate(MainRoute.STATS) { launchSingleTop = true }
+    }
+    LaunchedEffect(Unit) {
+        val today = LocalDate.now()
+        // The saved setting, as the first composition only has defaults.
+        if (today.monthValue == 12 && today.dayOfMonth == 31 && appPreferencesRepository.preferences.first().listeningStatsEnabled &&
+            appPreferencesRepository.rewindOfferedYear() != today.year &&
+            ListeningStatsRepository(context).monthlyStats.first().any { (month, stats) -> month.startsWith("${today.year}-") && stats.listeningMs > 0 }
+        ) {
+            rewindOffer = today.year
+            // Saved as shown, so it's offered once even if the app closes first.
+            appPreferencesRepository.setRewindOfferedYear(today.year)
+        }
+    }
+    LaunchedEffect(Unit) {
+        // A damaged file is only found by reading it.
+        FavoritesRepository(context).favoriteIds.first()
+        resetSettings = withContext(Dispatchers.IO) { ResetSettings.read() }
+        whatsNew = unseenReleaseNotes(context, BuildConfig.VERSION_NAME)
+        if (BuildConfig.UPDATE_CHECKS && ServiceSettingsRepository(context).settings.first().isEnabled(ExternalService.GITHUB_UPDATES)) {
+            updateToPrompt(context, BuildConfig.VERSION_NAME)?.let { updatePrompt = it }
+        }
+        val installedAt = context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
+        val now = System.currentTimeMillis()
+        if (resetSettings.isEmpty() && whatsNew.isEmpty() && updatePrompt == null && rewindOffer == null &&
+            appPreferencesRepository.discordInviteDue(installedAt + DISCORD_INVITE_DELAY_MS, now)
+        ) {
+            discordInvite = true
+            appPreferencesRepository.setDiscordInviteShown(now)
+        }
+    }
+    val localNetwork = rememberLocalNetworkAccess()
+    LaunchedEffect(desktopRemote) {
+        val remote = desktopRemote.state.first { it.loaded }
+        val servers = StreamingProtocol.entries.map { StreamingServerRepository(context).config(it).first() }
+            .filter { it.connected }.flatMap { listOf(it.serverUrl, it.awayUrl) }
+        if (if (remote.address != null) localNetwork.ask() else localNetwork.askFor(servers)) {
+            ServerAddresses.checkAgain()
+            libraryViewModel.refresh()
+        }
+        if (!remote.offlineBlackout) desktopRemote.refind()
+        desktopRemote.backUpIfDue { BackupRepository(context).createBackup() }
+        desktopRemote.syncLikes()
+        desktopRemote.syncListens()
+    }
+    val currentLibrarySongs by rememberUpdatedState(librarySongs)
+    val scrobbleAccounts by remember {
+        ScrobbleSettingsRepository(context).settings.map { settings ->
+            val listenBrainz = settings.listenBrainz.userToken.takeIf { settings.listenBrainz.enabled }
+            (listOf(listenBrainz) + ScrobbleAccount.entries.map { settings.account(it).run { sessionKey.takeIf { enabled } } })
+                .filterNot { it.isNullOrBlank() }
+        }
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
+    val librarySongIds = remember(librarySongs) { librarySongs.mapTo(HashSet()) { it.id } }
+    LaunchedEffect(scrobbleAccounts, librarySongIds) {
+        if (librarySongIds.isNotEmpty() && scrobbleAccounts.isNotEmpty()) playbackViewModel.syncLikes(currentLibrarySongs)
+    }
+    LaunchedEffect(desktopRemote) {
+        // A request made meanwhile runs next, so the last pick wins.
+        desktopRemote.transferRequest.filterNotNull().collect { toDesktop ->
+            val controlling = desktopRemote.state.value.controlling
+            val moved = when {
+                toDesktop && !controlling -> playbackViewModel.transferToDesktop()
+                !toDesktop && controlling -> true.also { playbackViewModel.transferToPhone(currentLibrarySongs) }
+                else -> false
+            }
+            if (moved) withTimeoutOrNull(TRANSFER_SETTLE_MS) { desktopRemote.state.first { it.controlling == toDesktop } }
+            desktopRemote.transferDone(toDesktop)
+        }
+    }
+    var artworkAccent by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(preferences.artworkAccentEnabled, playbackState.currentSong?.id) {
+        artworkAccent = if (preferences.artworkAccentEnabled) {
+            playbackState.currentSong?.let { song ->
+                runCatching {
+                    loadSongArtwork(context, song, thumbnail = true)?.let { bitmap ->
+                        withContext(Dispatchers.Default) { dominantArtworkAccent(bitmap) }
+                    }
+                }.getOrNull()
+            }
+        } else {
+            null
+        }
+    }
+    val density = LocalDensity.current
+    val imeVisible = WindowInsets.ime.getBottom(density) > 0
+    val navigationBarInset = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+
+    val useRail = LocalConfiguration.current.screenWidthDp >= NAV_RAIL_MIN_WIDTH_DP
+    val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
+    val layoutDirection = LocalLayoutDirection.current
+    val startInset = safeDrawing.calculateStartPadding(layoutDirection)
+    val endInset = safeDrawing.calculateEndPadding(layoutDirection)
+    val railReservation = if (showChrome && useRail) NAV_RAIL_WIDTH + startInset else startInset
+
+    val navBarReservation = when {
+        !showChrome || imeVisible -> 0.dp
+        useRail -> navigationBarInset
+        else -> NAV_BAR_TOTAL_HEIGHT + navigationBarInset
+    }
+    // Fixed, not animated, to avoid a feedback loop with fraction.
+    val peekHeight = if (showChrome) navBarReservation + (if (hasSong) MINI_PLAYER_HEIGHT else 0.dp) else 0.dp
+    val scaffoldState = rememberBottomSheetScaffoldState()
+
+    var fraction by remember { mutableFloatStateOf(0f) }
+    // State, not by: drag updates shouldn't recompose MainShell.
+    val collapsedArtRect = remember { mutableStateOf<Rect?>(null) }
+    var nowPlayingView by remember { mutableStateOf(NowPlayingView.PLAYER) }
+    var searchFocusRequestId by remember { mutableIntStateOf(0) }
+
+    val btDevice = rememberConnectedBluetoothDevice()
+    val isCarConnected = remember(btDevice) { isCarAudioDevice(btDevice, context) }
+    var previousCarConnected by remember { mutableStateOf(isCarConnected) }
+    LaunchedEffect(isCarConnected, preferences.autoDriveModeBluetooth, pagesReady) {
+        // Pages can't be opened before the start tab is known.
+        if (!pagesReady) return@LaunchedEffect
+        if (preferences.autoDriveModeBluetooth && isCarConnected && !previousCarConnected) {
+            if (currentRoute != MainRoute.DRIVE_MODE) {
+                navController.navigate(MainRoute.DRIVE_MODE)
+            }
+        }
+        previousCarConnected = isCarConnected
+    }
+
+    LaunchedEffect(Unit) {
+        if (startTab != null) return@LaunchedEffect
+        // The composition starts with defaults.
+        val saved = appPreferencesRepository.preferences.first()
+        val wantedRoute = when (saved.defaultStartScreen) {
+            DefaultStartScreen.HOME -> MainRoute.HOME
+            DefaultStartScreen.LIBRARY -> MainRoute.LIBRARY
+            DefaultStartScreen.LAST_OPENED -> saved.lastOpenedRoute
+        }
+        val visible = saved.navTabOrder.filterNot { it in saved.hiddenNavTabs }.map { it.route() }
+        val tab = wantedRoute.takeIf { it in MainRoute.BOTTOM_TABS && it in visible } ?: MainRoute.LIBRARY
+        currentTab = tab
+        startTab = tab
+    }
+
+    LaunchedEffect(shortcutAction, libraryState, pagesReady) {
+        val action = shortcutAction ?: return@LaunchedEffect
+        // Pages can't be opened before the start tab is known.
+        if (!pagesReady) return@LaunchedEffect
+        if (action == AppShortcutAction.OPEN_UPDATE) {
+            // Outside this effect, which clearing the shortcut restarts.
+            scope.launch {
+                if (BuildConfig.UPDATE_CHECKS && ServiceSettingsRepository(context).settings.first().isEnabled(ExternalService.GITHUB_UPDATES)) {
+                    updatePrompt = GitHubUpdateChecker().checkForUpdate(BuildConfig.VERSION_NAME) as? UpdateCheckResult.UpdateAvailable
+                }
+            }
+            onShortcutHandled()
+            return@LaunchedEffect
+        }
+        if (action == AppShortcutAction.OPEN_REWIND) {
+            rewindOnHome = shortcutQuery
+            onShortcutHandled()
+            if (MainRoute.HOME in visibleTabRoutes) navigateToTab(MainRoute.HOME) else navController.navigate(MainRoute.HOME) { launchSingleTop = true }
+            return@LaunchedEffect
+        }
+        if (libraryState is LibraryUiState.Loading) return@LaunchedEffect
+        val (songs, isShuffle) = when (action) {
+            AppShortcutAction.SHUFFLE_ALL -> librarySongs to true
+            AppShortcutAction.PLAY_FAVORITES -> librarySongs.filter { it.isFavorite } to false
+            AppShortcutAction.PLAY_RADIO_FAVORITES -> radioFavoritesRepository.favoriteStations.first().shuffled().take(1).map { it.toSong(radioArtist) } to false
+            AppShortcutAction.PLAY_MEDIA -> resolvePlayMediaQueue(shortcutQuery, librarySongs, playlists, shortcutMediaType, shortcutArtist) to false
+            AppShortcutAction.PLAY_FILE -> listOfNotNull(shortcutQuery?.let { songForOpenedFile(context, it.toUri(), librarySongs) }) to false
+            else -> emptyList<Song>() to false
+        }
+        onShortcutHandled()
+        if (songs.isEmpty()) {
+            Toast.makeText(context, AppR.string.toast_nothing_to_play, Toast.LENGTH_SHORT).show()
+        } else {
+            if (isShuffle) {
+                playbackViewModel.shuffleAll(songs)
+            } else {
+                playbackViewModel.playQueue(songs, 0, shuffle = false)
+            }
+            nowPlayingView = NowPlayingView.PLAYER
+            scaffoldState.bottomSheetState.expand()
+        }
+    }
+    val queueSavedMessageFormat = stringResource(AppR.string.toast_queue_saved)
+
+    val isSheetExpanded = scaffoldState.bottomSheetState.currentValue == SheetValue.Expanded ||
+            scaffoldState.bottomSheetState.targetValue == SheetValue.Expanded ||
+            fraction > 0.4f
+
+    val focusManager = LocalFocusManager.current
+    LaunchedEffect(isSheetExpanded) { if (isSheetExpanded) focusManager.clearFocus() }
+
+    // Only when fully collapsed, so views don't flip mid-animation.
+    LaunchedEffect(fraction) {
+        if (fraction <= 0.01f && nowPlayingView != NowPlayingView.PLAYER) {
+            nowPlayingView = NowPlayingView.PLAYER
+        }
+    }
+
+    val backSteps = remember { AppBackSteps() }
+
+    NavilyMusicTheme(
+        accent = if (artworkAccent != null) ThemeAccent.CUSTOM else preferences.themeAccent,
+        customAccentColor = artworkAccent ?: preferences.customAccentColor,
+        appTheme = preferences.shownTheme(isSystemInDarkTheme()),
+        appFontFamily = preferences.appFontFamily
+    ) {
+    CompositionLocalProvider(
+        LocalPlayingSong provides PlayingSong(playbackState.currentSong?.id, playbackState.isPlaying),
+        LocalAppBackSteps provides backSteps
+    ) {
+    Box(modifier.fillMaxSize()) {
+        BoxWithConstraints(
+            Modifier.fillMaxSize()
+        ) {
+            val scaffoldHeight = maxHeight
+
+            BottomSheetScaffold(
+                modifier = Modifier.fillMaxSize(),
+                scaffoldState = scaffoldState,
+                sheetPeekHeight = peekHeight,
+                sheetMaxWidth = Dp.Unspecified,
+                sheetShape = RoundedCornerShape(
+                    topStart = lerp(SHEET_CORNER_RADIUS, 0.dp, fraction),
+                    topEnd = lerp(SHEET_CORNER_RADIUS, 0.dp, fraction)
+                ),
+                sheetContainerColor = MaterialTheme.colorScheme.surface,
+                sheetTonalElevation = 0.dp,
+                sheetDragHandle = null,
+                sheetSwipeEnabled = showChrome && hasSong && nowPlayingView == NowPlayingView.PLAYER,
+                containerColor = Color.Transparent,
+                sheetContent = {
+                    var offsetPx by remember { mutableFloatStateOf(Float.NaN) }
+                    LaunchedEffect(scaffoldState.bottomSheetState) {
+                        snapshotFlow { runCatching { scaffoldState.bottomSheetState.requireOffset() }.getOrNull() }
+                            .filterNotNull()
+                            .collect { offsetPx = it }
+                    }
+                    val scaffoldHeightPx = with(density) { scaffoldHeight.toPx() }
+                    val peekHeightPx = with(density) { peekHeight.toPx() }
+                    val peekOffsetPx = (scaffoldHeightPx - peekHeightPx).coerceAtLeast(1f)
+                    fraction = if (offsetPx.isNaN()) {
+                        0f
+                    } else {
+                        (1f - (offsetPx / peekOffsetPx)).coerceIn(0f, 1f)
+                    }
+
+                    Box(Modifier.fillMaxWidth().height(scaffoldHeight)) {
+                        if (hasSong) {
+                            val miniPlayerAlpha = ((1f - fraction) / 0.45f).coerceIn(0f, 1f)
+                            Box(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = railReservation, end = endInset)
+                                    .graphicsLayer { alpha = miniPlayerAlpha }
+                            ) {
+                                MiniPlayerRow(
+                                    playbackViewModel = playbackViewModel,
+                                    onExpand = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                                    onOpenQueue = {
+                                        nowPlayingView = NowPlayingView.QUEUE
+                                        scope.launch { scaffoldState.bottomSheetState.expand() }
+                                    },
+                                    onThumbnailBoundsChange = { collapsedArtRect.value = it },
+                                    onOpenDevices = if (showDevicesButton) { { showDevices = true } } else null
+                                )
+                            }
+                            Box(
+                                Modifier
+                                    .fillMaxSize()
+                                    .graphicsLayer { alpha = fraction }
+                            ) {
+                                fun navigateFromNowPlaying(route: String) {
+                                    nowPlayingView = NowPlayingView.PLAYER
+                                    scope.launch { scaffoldState.bottomSheetState.partialExpand() }
+                                    navController.navigate(route) { launchSingleTop = true }
+                                }
+
+                                CompositionLocalProvider(LocalNowPlayingShown provides (fraction > 0f)) {
+                                    NowPlayingContent(
+                                        playbackViewModel = playbackViewModel,
+                                        fraction = fraction,
+                                        collapsedArtRect = collapsedArtRect,
+                                        activeView = nowPlayingView,
+                                        onActiveViewChange = { nowPlayingView = it },
+                                        onCollapseRequest = { scope.launch { scaffoldState.bottomSheetState.partialExpand() } },
+                                        onNavigateToArtist = { artist -> navigateFromNowPlaying(MainRoute.artistDetail(artist)) },
+                                        onNavigateToAlbum = { albumId -> navigateFromNowPlaying(MainRoute.albumDetail(albumId)) },
+                                        playlists = playlists,
+                                        onSaveQueue = { name, songIds ->
+                                            playlistViewModel.create(name, songIds)
+                                            Toast.makeText(context, String.format(queueSavedMessageFormat, name), Toast.LENGTH_SHORT).show()
+                                        },
+                                        onNavigateToPlaylist = { playlistId -> navigateFromNowPlaying(MainRoute.playlistDetail(playlistId)) },
+                                        onNavigateToEqualizer = { navigateFromNowPlaying(MainRoute.EQUALIZER) },
+                                        onNavigateToDriveMode = { navigateFromNowPlaying(MainRoute.DRIVE_MODE) },
+                                        onOpenDevices = if (showDevicesButton) { { showDevices = true } } else null
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            ) { contentPadding ->
+                val firstTab = startTab ?: return@BottomSheetScaffold
+                NavHost(
+                    navController = navController,
+                    startDestination = firstTab,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(start = railReservation, end = endInset)
+                        .then(if (isHeroRoute) Modifier else Modifier.statusBarsPadding()),
+                    enterTransition = tabAwareEnter(visibleTabRoutes),
+                    exitTransition = tabAwareExit(visibleTabRoutes),
+                    popEnterTransition = mechanicalPopEnter,
+                    popExitTransition = mechanicalPopExit,
+                    predictivePopEnterTransition = { mechanicalPopEnter() },
+                    predictivePopExitTransition = { mechanicalPopExit() }
+                ) {
+                    composable(MainRoute.HOME) {
+                        val libraryState by libraryViewModel.uiState.collectAsStateWithLifecycle()
+                        val songs = (libraryState as? LibraryUiState.Loaded)?.songs.orEmpty()
+                        LumaHomeScreen(
+                            songs = songs,
+                            onNavigateToLibrary = { navigateToTab(MainRoute.LIBRARY) },
+                            onNavigateToArtist = { artist -> navController.navigate(MainRoute.artistDetail(artist)) },
+                            onPlaySong = { song ->
+                                playbackViewModel.play(
+                                    songs = listOf(song),
+                                    startIndex = 0,
+                                    onFirstPlay = { scope.launch { scaffoldState.bottomSheetState.expand() } }
+                                )
+                            },
+                            onPlayAlbum = { albumId -> navController.navigate(MainRoute.albumDetail(albumId)) },
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                    composable(MainRoute.LIBRARY) {
+                        LibraryScreen(
+                            playbackViewModel = playbackViewModel,
+                            onBrowseComputer = { navController.navigate(MainRoute.COMPUTER_LIBRARY) },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            onNavigateToArtist = { artist -> navController.navigate(MainRoute.artistDetail(artist)) },
+                            onNavigateToAlbum = { albumId -> navController.navigate(MainRoute.albumDetail(albumId)) },
+                            onNavigateToGenre = { genre -> navController.navigate(MainRoute.genreDetail(genre)) },
+                            onNavigateToFolder = { folderPath -> navController.navigate(MainRoute.folderDetail(folderPath)) },
+                            onNavigateToPlaylist = { playlistId -> navController.navigate(MainRoute.playlistDetail(playlistId)) },
+                            onNavigateToLikedSongs = { navController.navigate(MainRoute.LIKED_SONGS) },
+                            onNavigateToSmartPlaylist = { type -> navController.navigate(MainRoute.smartPlaylistDetail(type.id)) },
+                            listBottomPadding = contentPadding.calculateBottomPadding(),
+                            viewModel = libraryViewModel,
+                            playlistViewModel = playlistViewModel
+                        )
+                    }
+                    composable(
+                        MainRoute.ARTIST_DETAIL,
+                        arguments = listOf(navArgument("artist") { type = NavType.StringType })
+                    ) { entry ->
+                        val artist = entry.arguments?.getString("artist").orEmpty()
+                        ArtistDetailScreen(
+                            artist = artist,
+                            libraryViewModel = libraryViewModel,
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            onNavigateToAlbum = { albumId -> navController.navigate(MainRoute.albumDetail(albumId)) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(
+                        MainRoute.ALBUM_DETAIL,
+                        arguments = listOf(navArgument("albumId") { type = NavType.StringType })
+                    ) { entry ->
+                        val albumId = entry.arguments?.getString("albumId").orEmpty()
+                        AlbumDetailScreen(
+                            albumId = albumId,
+                            libraryViewModel = libraryViewModel,
+                            playbackViewModel = playbackViewModel,
+                            playlistViewModel = playlistViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            onNavigateToAlbum = { navController.navigate(MainRoute.albumDetail(it)) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(
+                        MainRoute.GENRE_DETAIL,
+                        arguments = listOf(navArgument("genre") { type = NavType.StringType })
+                    ) { entry ->
+                        val genre = entry.arguments?.getString("genre").orEmpty()
+                        GenreDetailScreen(
+                            genre = genre,
+                            libraryViewModel = libraryViewModel,
+                            playlistViewModel = playlistViewModel,
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(
+                        MainRoute.FOLDER_DETAIL,
+                        arguments = listOf(navArgument("folderPath") { type = NavType.StringType })
+                    ) { entry ->
+                        val folderPath = entry.arguments?.getString("folderPath").orEmpty()
+                        FolderDetailScreen(
+                            folderPath = folderPath,
+                            libraryViewModel = libraryViewModel,
+                            playbackViewModel = playbackViewModel,
+                            playlistViewModel = playlistViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(
+                        MainRoute.PLAYLIST_DETAIL,
+                        arguments = listOf(navArgument("playlistId") { type = NavType.StringType })
+                    ) { entry ->
+                        val playlistId = entry.arguments?.getString("playlistId").orEmpty()
+                        PlaylistDetailScreen(
+                            playlistId = playlistId,
+                            libraryViewModel = libraryViewModel,
+                            playlistViewModel = playlistViewModel,
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.LIKED_SONGS) {
+                        LikedSongsScreen(
+                            libraryViewModel = libraryViewModel,
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DRIVE_MODE) {
+                        DriveModeScreen(
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable(
+                        MainRoute.SMART_PLAYLIST_DETAIL,
+                        arguments = listOf(navArgument("type") { type = NavType.StringType })
+                    ) { entry ->
+                        val typeId = entry.arguments?.getString("type").orEmpty()
+                        val type = SmartPlaylistType.fromId(typeId)
+                        SmartPlaylistScreen(
+                            playlistType = type,
+                            libraryViewModel = libraryViewModel,
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.SEARCH) {
+                        SearchScreen(
+                            playbackViewModel = playbackViewModel,
+                            libraryViewModel = libraryViewModel,
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            onNavigateToArtist = { artist -> navController.navigate(MainRoute.artistDetail(artist)) },
+                            onNavigateToAlbum = { albumId -> navController.navigate(MainRoute.albumDetail(albumId)) },
+                            onNavigateToGenre = { genre -> navController.navigate(MainRoute.genreDetail(genre)) },
+                            onNavigateToFolder = { folderPath -> navController.navigate(MainRoute.folderDetail(folderPath)) },
+                            focusRequestId = searchFocusRequestId,
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.RADIO) {
+                        RadioScreen(
+                            playbackViewModel = playbackViewModel,
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.SETTINGS) {
+                        SettingsScreen(
+                            playbackViewModel = playbackViewModel,
+                            libraryViewModel = libraryViewModel,
+                            onConnectServer = { protocol -> navController.navigate(MainRoute.connectServer(protocol)) },
+                            onNavigateToStats = { navController.navigate(MainRoute.STATS) },
+                            onManageScanFolders = { navController.navigate(MainRoute.MANAGE_SCAN_FOLDERS) },
+                            onManageExternalServices = { navController.navigate(MainRoute.EXTERNAL_SERVICES) },
+                            onNavigateToEqualizer = { navController.navigate(MainRoute.EQUALIZER) },
+                            onNavigateToBackupRestore = { navController.navigate(MainRoute.BACKUP_RESTORE) },
+                            onNavigateToDownloads = { navController.navigate(MainRoute.DOWNLOADS) },
+                            onNavigateToStorage = { navController.navigate(CustomizationRoute.STORAGE) },
+                            onNavigateToPrivacy = { navController.navigate(MainRoute.PRIVACY) },
+                            onNavigateToCustomization = { navController.navigate(MainRoute.CUSTOMIZATION) },
+                            onNavigateToDesktopRemote = { navController.navigate(MainRoute.DESKTOP_REMOTE) },
+                            onNavigateToAboutLegal = { navController.navigate(MainRoute.ABOUT_LEGAL) },
+                            onNavigateToCredits = { navController.navigate(MainRoute.CREDITS) },
+                            onNavigateToScrobbling = { navController.navigate(MainRoute.SCROBBLING) },
+                            onOpenSetting = { route -> navController.navigate(route) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.CUSTOMIZATION) {
+                        CustomizationScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            onNavigate = { route -> navController.navigate(route) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.THEME) {
+                        CustomizationThemeScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.STARTUP_LIBRARY) {
+                        CustomizationStartupLibraryScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            onNavigateToLibraryTabs = { navController.navigate(CustomizationRoute.LIBRARY_TABS) },
+                            onNavigateToNavTabs = { navController.navigate(CustomizationRoute.NAV_TABS) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.LIBRARY_TABS) {
+                        CustomizationLibraryTabsScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.NAV_TABS) {
+                        CustomizationNavTabsScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.NOW_PLAYING) {
+                        CustomizationNowPlayingScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.GESTURES) {
+                        CustomizationGesturesScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.PLAYBACK) {
+                        CustomizationPlaybackScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            onOpenSleepTimer = { navController.navigate(MainRoute.SLEEP_TIMER) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.AUDIO_ENGINE) {
+                        CustomizationAudioEngineScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.LYRICS) {
+                        CustomizationLyricsScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.STORAGE) {
+                        CustomizationStorageScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.HOME_FEED) {
+                        CustomizationHomeFeedScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(CustomizationRoute.LISTS) {
+                        CustomizationListsScreen(
+                            viewModel = viewModel(),
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.SCROBBLING) {
+                        ScrobbleSettingsScreen(
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.ABOUT_LEGAL) {
+                        AboutLegalScreen(
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.CREDITS) {
+                        CreditsScreen(
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.COMPANION_DEVICE) {
+                        PairingScreen(
+                            onFinish = { navController.popBackStack() },
+                            onNavigateToSync = { navController.navigate(MainRoute.DEVICE_SYNC) },
+                            onNavigateToNowPlaying = { navController.navigate(MainRoute.DEVICE_NOW_PLAYING) },
+                            onNavigateToStorage = { navController.navigate(MainRoute.DEVICE_STORAGE) },
+                            onNavigateToFirmware = { navController.navigate(MainRoute.DEVICE_FIRMWARE) },
+                            onNavigateToDeviceSettings = { navController.navigate(MainRoute.DEVICE_SETTINGS) },
+                            listBottomPadding = contentPadding.calculateBottomPadding(),
+                            viewModel = pairingViewModel
+                        )
+                    }
+                    composable(MainRoute.DEVICE_SYNC) {
+                        DeviceSyncScreen(
+                            libraryViewModel = libraryViewModel,
+                            pairingViewModel = pairingViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DESKTOP_REMOTE) {
+                        DesktopRemoteScreen(
+                            desktop = desktopRemote,
+                            onBack = { navController.popBackStack() },
+                            onBrowseComputer = { navController.navigate(MainRoute.COMPUTER_LIBRARY) },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.COMPUTER_LIBRARY) {
+                        ComputerLibraryScreen(
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DEVICE_NOW_PLAYING) {
+                        DeviceNowPlayingScreen(
+                            pairingViewModel = pairingViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DEVICE_STORAGE) {
+                        DeviceStorageScreen(
+                            pairingViewModel = pairingViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DEVICE_FIRMWARE) {
+                        DeviceFirmwareScreen(
+                            pairingViewModel = pairingViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DEVICE_SETTINGS) {
+                        DeviceSettingsScreen(
+                            pairingViewModel = pairingViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.MANAGE_SCAN_FOLDERS) {
+                        ManageScanFoldersScreen(onBack = { navController.popBackStack() }, listBottomPadding = contentPadding.calculateBottomPadding())
+                    }
+                    composable(MainRoute.EXTERNAL_SERVICES) {
+                        ExternalServicesScreen(onBack = { navController.popBackStack() }, listBottomPadding = contentPadding.calculateBottomPadding())
+                    }
+                    composable(MainRoute.EQUALIZER) {
+                        EqualizerScreen(
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.BACKUP_RESTORE) {
+                        BackupRestoreScreen(onBack = { navController.popBackStack() }, listBottomPadding = contentPadding.calculateBottomPadding())
+                    }
+                    composable(MainRoute.FIX_TAGS) {
+                        FixTagsScreen(
+                            libraryViewModel = libraryViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DUPLICATES) {
+                        DuplicatesScreen(
+                            libraryViewModel = libraryViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.DOWNLOADS) {
+                        DownloadsScreen(
+                            libraryViewModel = libraryViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.SLEEP_TIMER) {
+                        PlaybackPreferencesScreen(
+                            playbackViewModel = playbackViewModel,
+                            onBack = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                    composable(MainRoute.PRIVACY) {
+                        PrivacyScreen(viewModel = viewModel(), onBack = { navController.popBackStack() }, listBottomPadding = contentPadding.calculateBottomPadding())
+                    }
+                    composable(MainRoute.STATS) {
+                        val openedAsTab = currentTab == MainRoute.STATS &&
+                            (startTab == MainRoute.SETTINGS || navController.previousBackStackEntry?.destination?.route != MainRoute.SETTINGS)
+                        StatsScreen(
+                            libraryViewModel = libraryViewModel,
+                            playlistViewModel = playlistViewModel,
+                            playbackViewModel = playbackViewModel,
+                            onBack = if (openedAsTab) null else { { navController.popBackStack() } },
+                            onNavigateToNowPlaying = { scope.launch { scaffoldState.bottomSheetState.expand() } },
+                            onNavigateToArtist = { artist -> navController.navigate(MainRoute.artistDetail(artist)) },
+                            onNavigateToAlbum = { albumId -> navController.navigate(MainRoute.albumDetail(albumId)) },
+                            onNavigateToPlaylist = { playlistId -> navController.navigate(MainRoute.playlistDetail(playlistId)) },
+                            listBottomPadding = contentPadding.calculateBottomPadding(),
+                            openRewindOf = rewindToOpen,
+                            onRewindOpened = { rewindToOpen = null }
+                        )
+                    }
+                    composable(
+                        MainRoute.CONNECT_SERVER,
+                        arguments = listOf(navArgument("protocol") { type = NavType.StringType })
+                    ) { entry ->
+                        val protocol = StreamingProtocol.valueOf(
+                            entry.arguments?.getString("protocol") ?: StreamingProtocol.SUBSONIC.name
+                        )
+                        ConnectServerScreen(
+                            protocol = protocol,
+                            onDone = {
+                                libraryViewModel.refresh()
+                                navController.popBackStack()
+                            },
+                            onCancel = { navController.popBackStack() },
+                            listBottomPadding = contentPadding.calculateBottomPadding()
+                        )
+                    }
+                }
+                LaunchedEffect(Unit) { pagesReady = true }
+            }
+        }
+
+        AnimatedVisibility(
+            visible = showChrome && (libraryState is LibraryUiState.Loading || libraryRefreshing),
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding()
+        ) {
+            LoadingBar()
+        }
+
+        // Re-added on page changes, as the last handler added wins and the NavHost re-adds its own.
+        val playerStep = backSteps.latest(BackLayer.PLAYER)
+        val pageStep = backSteps.latest(BackLayer.PAGE)
+        key(currentRoute, isSheetExpanded, nowPlayingView, playerStep, pageStep) {
+            BackHandler(enabled = isSheetExpanded || pageStep != null) {
+                when {
+                    isSheetExpanded && playerStep != null -> playerStep.action()
+                    isSheetExpanded && nowPlayingView != NowPlayingView.PLAYER -> nowPlayingView = NowPlayingView.PLAYER
+                    isSheetExpanded -> scope.launch { scaffoldState.bottomSheetState.partialExpand() }
+                    pageStep != null -> pageStep.action()
+                }
+            }
+        }
+
+        val navRoute = currentRoute.takeIf { it in MainRoute.BOTTOM_TABS && it != MainRoute.STATS } ?: currentTab
+        val onSearchLongPress: () -> Unit = {
+            if (currentRoute != MainRoute.SEARCH) navigateToTab(MainRoute.SEARCH)
+            searchFocusRequestId++
+        }
+        if (showChrome && useRail) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .fillMaxHeight()
+                    .width(NAV_RAIL_WIDTH * (1f - fraction) + startInset)
+                    .padding(start = startInset)
+                    .clipToBounds()
+            ) {
+                NavRail(
+                    tabs = visibleNavTabs,
+                    currentRoute = navRoute,
+                    contentAlpha = 1f - fraction,
+                    onNavigate = ::navigateToTab,
+                    onSearchLongPress = onSearchLongPress
+                )
+            }
+        } else if (showChrome && !imeVisible) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(NAV_BAR_TOTAL_HEIGHT * (1f - fraction) + navigationBarInset)
+                    .padding(start = startInset, end = endInset, bottom = navigationBarInset)
+                    .clipToBounds()
+            ) {
+                BottomNavBar(
+                    tabs = visibleNavTabs,
+                    currentRoute = navRoute,
+                    contentAlpha = 1f - fraction,
+                    onNavigate = ::navigateToTab,
+                    onSearchLongPress = onSearchLongPress
+                )
+            }
+        }
+
+        rewindOffer?.let { year ->
+            RewindReadySheet(
+                year = year,
+                onOpen = {
+                    rewindOffer = null
+                    openRewind(year.toString())
+                },
+                onDismiss = { rewindOffer = null }
+            )
+        }
+
+        if (whatsNew.isNotEmpty()) {
+            WhatsNewSheet(notes = whatsNew, onDismiss = {
+                whatsNew = emptyList()
+                scope.launch { markReleaseNotesSeen(context, BuildConfig.VERSION_NAME) }
+            })
+        }
+
+        updatePrompt?.let { update ->
+            UpdateSheet(
+                version = update.version,
+                notes = update.notes,
+                onDownload = {
+                    openLink(context, update.url)
+                    updatePrompt = null
+                    scope.launch { markUpdatePrompted(context, update.version) }
+                },
+                onDismiss = { updatePrompt = null }
+            )
+        }
+
+        if (resetSettings.isNotEmpty()) {
+            fun dismiss() {
+                resetSettings = emptySet()
+                scope.launch(Dispatchers.IO) { ResetSettings.clear() }
+            }
+            val blackoutOn = ResetSettings.SERVICES in resetSettings
+            AppDialog(
+                title = stringResource(AppR.string.settings_reset_title),
+                message = listOfNotNull(
+                    stringResource(AppR.string.settings_reset_message),
+                    stringResource(AppR.string.settings_reset_services).takeIf { blackoutOn },
+                    stringResource(AppR.string.settings_reset_preferences).takeIf { ResetSettings.PREFERENCES in resetSettings },
+                    stringResource(AppR.string.settings_reset_likes).takeIf { ResetSettings.LIKES in resetSettings }
+                ).joinToString("\n\n"),
+                onDismiss = ::dismiss,
+                dismissLabel = stringResource(AppR.string.action_ok).takeIf { blackoutOn },
+                confirmLabel = stringResource(if (blackoutOn) AppR.string.settings_reset_open_services else AppR.string.action_ok),
+                onConfirm = {
+                    dismiss()
+                    if (blackoutOn) navController.navigate(MainRoute.EXTERNAL_SERVICES) { launchSingleTop = true }
+                }
+            )
+        }
+
+        if (discordInvite) {
+            DiscordInviteSheet(
+                onJoin = {
+                    openLink(context, DISCORD_INVITE_URL)
+                    discordInvite = false
+                    scope.launch { appPreferencesRepository.setDiscordInviteJoined() }
+                },
+                onDismiss = { discordInvite = false }
+            )
+        }
+
+        if (showDevices) {
+            DeviceConnectSheet(
+                desktop = desktopRemote,
+                phoneSong = playbackState.currentSong.takeIf { !desktopState.controlling },
+                onSelectPhone = {
+                    desktopRemote.requestTransfer(toDesktop = false)
+                    showDevices = false
+                },
+                onSelectDesktop = {
+                    desktopRemote.requestTransfer(toDesktop = true)
+                    showDevices = false
+                },
+                onSetUpDesktop = {
+                    showDevices = false
+                    if (isSheetExpanded) scope.launch { scaffoldState.bottomSheetState.partialExpand() }
+                    navController.navigate(MainRoute.DESKTOP_REMOTE) { launchSingleTop = true }
+                },
+                onDismiss = { showDevices = false }
+            )
+        }
+    }
+    }
+    }
+}

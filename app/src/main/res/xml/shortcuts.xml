@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <capability android:name="actions.intent.PLAY_MEDIA">
+        <intent
+            android:action="com.navily.music.action.PLAY_MEDIA"
+            android:targetPackage="com.navily.music"
+            android:targetClass="com.navily.music.MainActivity">
+            <parameter
+                android:name="media.name"
+                android:key="query" />
+            <parameter
+                android:name="media.type"
+                android:key="mediaType" />
+        </intent>
+    </capability>
+    <shortcut
+        android:shortcutId="shuffle_all"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_shuffle"
+        android:shortcutShortLabel="@string/shortcut_shuffle_all">
+        <intent
+            android:action="com.navily.music.action.SHUFFLE_ALL"
+            android:targetPackage="com.navily.music"
+            android:targetClass="com.navily.music.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="play_favorites"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_heart"
+        android:shortcutShortLabel="@string/shortcut_play_favorites">
+        <intent
+            android:action="com.navily.music.action.PLAY_FAVORITES"
+            android:targetPackage="com.navily.music"
+            android:targetClass="com.navily.music.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="radio_favorites"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_radio"
+        android:shortcutShortLabel="@string/shortcut_radio_favorites">
+        <intent
+            android:action="com.navily.music.action.PLAY_RADIO_FAVORITES"
+            android:targetPackage="com.navily.music"
+            android:targetClass="com.navily.music.MainActivity" />
+    </shortcut>
+</shortcuts>
