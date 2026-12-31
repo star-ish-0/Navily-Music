@@ -35,9 +35,17 @@ fun NavilyMusicTheme(
         }
     )
     val colorScheme = if (appTheme == AppTheme.LIGHT) {
-        lightScheme(accentColor)
+        if (accent == ThemeAccent.LUMA_BLUE) {
+            lumaLightScheme(accentColor)
+        } else {
+            lightScheme(accentColor)
+        }
     } else {
-        darkScheme(accent, accentColor, isAmoled = appTheme == AppTheme.PURE_BLACK)
+        if (accent == ThemeAccent.LUMA_BLUE && appTheme != AppTheme.PURE_BLACK) {
+            lumaDarkScheme(accentColor)
+        } else {
+            darkScheme(accent, accentColor, isAmoled = appTheme == AppTheme.PURE_BLACK)
+        }
     }
 
     val typography = androidx.compose.runtime.remember(appFontFamily) {
@@ -48,6 +56,82 @@ fun NavilyMusicTheme(
         colorScheme = colorScheme,
         typography = typography,
         content = content
+    )
+}
+
+/**
+ * Luma Music dark color scheme — exact tokens from Luma-Music asset catalog.
+ * BackgroundPrimary #0F1420, BackgroundSecondary #141B2A, BackgroundTertiary #1B2335.
+ */
+private fun lumaDarkScheme(accentColor: Color): ColorScheme {
+    return darkColorScheme(
+        primary = accentColor,
+        onPrimary = LumaDesign.AccentTextDark,
+        primaryContainer = LumaDesign.AccentBackgroundDark,
+        onPrimaryContainer = LumaDesign.AccentForegroundDark,
+        secondary = LumaDesign.AccentSecondaryDark,
+        onSecondary = LumaDesign.AccentTextDark,
+        secondaryContainer = LumaDesign.BackgroundTertiaryDark,
+        onSecondaryContainer = LumaDesign.BackgroundPrimaryLight,
+        tertiary = accentColor,
+        onTertiary = LumaDesign.AccentTextDark,
+        tertiaryContainer = LumaDesign.AccentBackgroundDark,
+        onTertiaryContainer = LumaDesign.AccentForegroundDark,
+        background = LumaDesign.BackgroundPrimaryDark,
+        onBackground = LumaDesign.BackgroundPrimaryLight,
+        surface = LumaDesign.BackgroundSecondaryDark,
+        onSurface = LumaDesign.BackgroundPrimaryLight,
+        surfaceVariant = LumaDesign.BackgroundTertiaryDark,
+        onSurfaceVariant = Color(0xFF8E8E93),
+        surfaceContainerLowest = Color(0xFF0A0E18),
+        surfaceContainerLow = LumaDesign.BackgroundPrimaryDark,
+        surfaceContainer = LumaDesign.BackgroundSecondaryDark,
+        surfaceContainerHigh = LumaDesign.BackgroundTertiaryDark,
+        surfaceContainerHighest = Color(0xFF232D42),
+        outline = LumaDesign.BorderDark,
+        outlineVariant = LumaDesign.SeparatorDark,
+        error = Color(0xFFFF453A),
+        onError = Color.White,
+        errorContainer = Color(0xFF5A1F1A),
+        onErrorContainer = Color(0xFFFFDAD6)
+    )
+}
+
+/**
+ * Luma Music light color scheme — exact tokens from Luma-Music asset catalog.
+ * BackgroundPrimary #F5F7FF, BackgroundSecondary #ECF0FB, BackgroundTertiary #FFFFFF.
+ */
+private fun lumaLightScheme(accentColor: Color): ColorScheme {
+    return lightColorScheme(
+        primary = accentColor,
+        onPrimary = LumaDesign.AccentTextLight,
+        primaryContainer = LumaDesign.AccentBackgroundLight,
+        onPrimaryContainer = LumaDesign.AccentForegroundLight,
+        secondary = LumaDesign.AccentSecondaryLight,
+        onSecondary = LumaDesign.AccentTextLight,
+        secondaryContainer = LumaDesign.BackgroundTertiaryLight,
+        onSecondaryContainer = LumaDesign.BackgroundPrimaryDark,
+        tertiary = accentColor,
+        onTertiary = LumaDesign.AccentTextLight,
+        tertiaryContainer = LumaDesign.AccentBackgroundLight,
+        onTertiaryContainer = LumaDesign.AccentForegroundLight,
+        background = LumaDesign.BackgroundPrimaryLight,
+        onBackground = LumaDesign.BackgroundPrimaryDark,
+        surface = LumaDesign.BackgroundSecondaryLight,
+        onSurface = LumaDesign.BackgroundPrimaryDark,
+        surfaceVariant = LumaDesign.BackgroundTertiaryLight,
+        onSurfaceVariant = Color(0xFF6E6E73),
+        surfaceContainerLowest = Color.White,
+        surfaceContainerLow = LumaDesign.BackgroundPrimaryLight,
+        surfaceContainer = LumaDesign.BackgroundSecondaryLight,
+        surfaceContainerHigh = LumaDesign.BackgroundTertiaryLight,
+        surfaceContainerHighest = Color(0xFFE5EAF5),
+        outline = LumaDesign.BorderLight,
+        outlineVariant = LumaDesign.SeparatorLight,
+        error = Color(0xFFFF3B30),
+        onError = Color.White,
+        errorContainer = Color(0xFFFFDAD6),
+        onErrorContainer = Color(0xFF5A1F1A)
     )
 }
 
