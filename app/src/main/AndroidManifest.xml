@@ -43,7 +43,7 @@
     <!-- Cleartext allowed app-wide: Subsonic/Jellyfin servers are user-supplied, self-hosted,
     usually plain HTTP on a home LAN, with no fixed domain to scope a network-security-config to. -->
     <application
-        android:name=".Navily MusicApplication"
+        android:name=".NavilyMusicApplication"
         android:allowBackup="true"
         android:requestLegacyExternalStorage="@bool/request_legacy_storage"
         android:hasFragileUserData="true"
